@@ -1,9 +1,12 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Live Ambient Brinjal & Violet Particle Constellation
+    // Live Ambient Blue & Black Particle Constellation
     initLiveAmbientBackground();
 
-    // Full-Screen Intro Splash Screen Preloader (Session-based)
+    // Full-Screen Intro Splash Screen ("hello" only)
     initIntroSplash();
+
+    // Live Matrix / Cyber Text-Shuffling for "Parikshit Thakur"
+    initHeroNameShuffle();
 
     // Typewriter Greeting
     initTypewriterGreeting();
@@ -167,9 +170,9 @@ function initLiveAmbientBackground() {
         draw() {
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(192, 132, 252, ${this.baseAlpha})`;
-            ctx.shadowBlur = 10;
-            ctx.shadowColor = '#c084fc';
+            ctx.fillStyle = `rgba(56, 189, 248, ${this.baseAlpha})`;
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = '#38bdf8';
             ctx.fill();
         }
     }
@@ -213,11 +216,11 @@ function initLiveAmbientBackground() {
         const cy = currentParallaxY * 0.04;
         canvas.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
 
-        // Ambient luminous mouse cursor spotlight aura
+        // Ambient luminous mouse cursor spotlight aura (Cyan & Sapphire)
         if (mouse.x !== null && mouse.y !== null) {
-            const aura = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 200);
-            aura.addColorStop(0, 'rgba(192, 132, 252, 0.12)');
-            aura.addColorStop(0.5, 'rgba(147, 51, 234, 0.05)');
+            const aura = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 220);
+            aura.addColorStop(0, 'rgba(56, 189, 248, 0.16)');
+            aura.addColorStop(0.5, 'rgba(37, 99, 235, 0.06)');
             aura.addColorStop(1, 'transparent');
             ctx.fillStyle = aura;
             ctx.fillRect(0, 0, width, height);
@@ -235,7 +238,7 @@ function initLiveAmbientBackground() {
                     ctx.beginPath();
                     ctx.moveTo(particles[i].x, particles[i].y);
                     ctx.lineTo(particles[j].x, particles[j].y);
-                    ctx.strokeStyle = `rgba(168, 85, 247, ${alpha})`;
+                    ctx.strokeStyle = `rgba(6, 182, 212, ${alpha})`;
                     ctx.lineWidth = 0.9;
                     ctx.stroke();
                 }
@@ -253,7 +256,7 @@ function initLiveAmbientBackground() {
     requestAnimationFrame(animate);
 }
 
-/* Cursive Handwriting Intro Splash Screen Sequence (Session-based) */
+/* Cursive Handwriting Intro Splash Screen Sequence ("hello" only) */
 function initIntroSplash() {
     const splashOverlay = document.getElementById('introSplash');
     const splashText = document.getElementById('splashText');
@@ -264,6 +267,8 @@ function initIntroSplash() {
     // Check if intro has already been seen in this session
     if (sessionStorage.getItem('parikshit_intro_seen')) {
         splashOverlay.style.display = 'none';
+        // Run live shuffle directly if splash was already viewed
+        setTimeout(triggerHeroNameShuffle, 200);
         return;
     }
 
@@ -277,6 +282,9 @@ function initIntroSplash() {
         setTimeout(() => {
             splashOverlay.style.display = 'none';
         }, 850);
+
+        // Trigger the live text shuffle for "Parikshit Thakur" as the main interface reveals!
+        setTimeout(triggerHeroNameShuffle, 250);
     }
 
     // Safety timeout: dismisses automatically within 3.5s so it never freezes
@@ -296,47 +304,73 @@ function initIntroSplash() {
         }
     });
 
-    const phase1 = "hello";
-    const phase2 = "parikshit";
-
+    const phrase = "hello";
     let charIdx = 0;
-    const typeSpeed = 80;
-    const deleteSpeed = 50;
+    const typeSpeed = 95;
 
-    function typePhase1() {
+    function typeHello() {
         if (hasExited) return;
-        if (charIdx < phase1.length) {
-            splashText.textContent += phase1.charAt(charIdx);
+        if (charIdx < phrase.length) {
+            splashText.textContent += phrase.charAt(charIdx);
             charIdx++;
-            setTimeout(typePhase1, typeSpeed);
+            setTimeout(typeHello, typeSpeed);
         } else {
-            setTimeout(deletePhase1, 700);
+            // Once "hello" is fully typed, pause gracefully, then reveal main interface!
+            setTimeout(exitSplash, 750);
         }
     }
 
-    function deletePhase1() {
-        if (hasExited) return;
-        if (splashText.textContent.length > 0) {
-            splashText.textContent = splashText.textContent.slice(0, -1);
-            setTimeout(deletePhase1, deleteSpeed);
-        } else {
-            charIdx = 0;
-            setTimeout(typePhase2, 300);
-        }
-    }
+    setTimeout(typeHello, 350);
+}
 
-    function typePhase2() {
-        if (hasExited) return;
-        if (charIdx < phase2.length) {
-            splashText.textContent += phase2.charAt(charIdx);
-            charIdx++;
-            setTimeout(typePhase2, typeSpeed);
-        } else {
-            setTimeout(exitSplash, 900);
-        }
+/* Live Matrix / Cyber Text-Shuffling for "Parikshit Thakur" */
+function initHeroNameShuffle() {
+    const heroTitle = document.getElementById('heroNameTitle');
+    if (heroTitle) {
+        // Re-shuffle on mouse hover for interactive wow factor
+        heroTitle.addEventListener('mouseenter', () => {
+            triggerHeroNameShuffle();
+        });
     }
+}
 
-    setTimeout(typePhase1, 300);
+function triggerHeroNameShuffle() {
+    const wordElements = document.querySelectorAll('.hero-shuffle-word');
+    if (!wordElements || wordElements.length === 0) return;
+
+    const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!<>-_/[]{}—=+*^?#';
+
+    wordElements.forEach((wordEl, wordIdx) => {
+        const targetText = wordEl.getAttribute('data-text') || wordEl.textContent.trim();
+        let iteration = 0;
+        wordEl.classList.add('is-shuffling');
+
+        // Slightly stagger the second line ("Thakur")
+        const delay = wordIdx * 140;
+
+        setTimeout(() => {
+            const interval = setInterval(() => {
+                wordEl.textContent = targetText
+                    .split('')
+                    .map((char, index) => {
+                        if (char === ' ') return ' ';
+                        if (index < Math.floor(iteration)) {
+                            return targetText[index];
+                        }
+                        return glyphs[Math.floor(Math.random() * glyphs.length)];
+                    })
+                    .join('');
+
+                if (iteration >= targetText.length) {
+                    wordEl.textContent = targetText;
+                    wordEl.classList.remove('is-shuffling');
+                    clearInterval(interval);
+                }
+
+                iteration += 1 / 2.8;
+            }, 30);
+        }, delay);
+    });
 }
 
 /* Live Word-by-Word Typewriter Greeting */
