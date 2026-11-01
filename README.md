@@ -92,17 +92,6 @@ parikshit-portfolio/
 
 ---
 
-## 💻 Run Locally
-
-```bash
-git clone https://github.com/parikshit-thakur25/parikshit-portfolio.git
-cd parikshit-portfolio
-python3 -m http.server 8000
-# Open http://localhost:8000
-```
-
----
-
 ## 📬 Connect
 
 <div align="center">
