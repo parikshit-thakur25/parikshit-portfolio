@@ -702,7 +702,246 @@ body {
     color: #cbd5e1;
 }
 
-/* Project Card */
+/* Flagship Project Showcase Card */
+.project-flagship-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 2.5rem 2rem;
+    backdrop-filter: blur(16px);
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+
+.project-flagship-card:hover {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 45px rgba(6, 182, 212, 0.35);
+    transform: translateY(-2px);
+}
+
+.project-top-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.project-status-cluster {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.live-status-pill {
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #34d399;
+    font-size: 0.76rem;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    letter-spacing: 0.5px;
+}
+
+.pulse-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 8px #34d399;
+    animation: livePulse 2s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.project-headline-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.project-title-large {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4.5vw, 2.7rem);
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+
+.project-subtitle-lead {
+    color: var(--accent-sky);
+    font-size: 1rem;
+    font-family: var(--font-mono);
+    line-height: 1.5;
+}
+
+/* Engineering Metrics Strip */
+.metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin: 0.25rem 0;
+}
+
+.metric-chip {
+    background: rgba(6, 182, 212, 0.08);
+    border: 1px solid rgba(6, 182, 212, 0.25);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    transition: all 0.2s ease;
+}
+
+.metric-chip:hover {
+    background: rgba(6, 182, 212, 0.15);
+    border-color: rgba(56, 189, 248, 0.5);
+    transform: translateY(-2px);
+}
+
+.metric-val {
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(6, 182, 212, 0.6);
+}
+
+.metric-lbl {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+/* Technical Deep Dive Specs */
+.project-specs-body {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    border-radius: 12px;
+    padding: 1.25rem;
+}
+
+.spec-point {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.spec-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    letter-spacing: 1px;
+}
+
+.spec-point p {
+    font-size: 0.94rem;
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+/* Tech Stack Pills */
+.tech-pills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tech-pill {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(6, 182, 212, 0.25);
+    color: #e2e8f0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.tech-pill:hover {
+    border-color: var(--accent-cyan);
+    background: rgba(6, 182, 212, 0.16);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+/* Work In Progress / Upcoming Project Card */
+.project-wip-card {
+    background: rgba(6, 12, 26, 0.55);
+    border: 1px dashed rgba(6, 182, 212, 0.4);
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: all 0.3s ease;
+}
+
+.project-wip-card:hover {
+    border-color: var(--accent-cyan);
+    background: rgba(6, 12, 26, 0.75);
+    box-shadow: 0 0 25px rgba(6, 182, 212, 0.15);
+}
+
+.wip-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.wip-badge {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+.wip-course {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
+.wip-title {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.wip-desc {
+    color: #94a3b8;
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+/* Standard Project Card Legacy Support */
 .project-card-cyber {
     background: var(--card-bg);
     border: 1px solid var(--card-border);
@@ -755,6 +994,7 @@ body {
 .project-actions-row {
     display: flex;
     gap: 10px;
+    flex-wrap: wrap;
 }
 
 /* Resume Cyber Card */
