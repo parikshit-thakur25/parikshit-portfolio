@@ -8,6 +8,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Live Matrix / Cyber Text-Shuffling for "Parikshit Thakur"
     initHeroNameShuffle();
 
+    // Technical Skills Matrix Progress Animation
+    initSkillsAnimation();
+
     // Typewriter Greeting
     initTypewriterGreeting();
 
@@ -32,15 +35,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Interactive Cyber Terminal Logic
+    // Interactive Cyber Terminal Logic (Abhinesh-style CLI)
     if (terminalInput && terminalOutput) {
         terminalInput.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
                 const command = terminalInput.value.trim().toLowerCase();
                 if (command === '') return;
 
-                // Log user command line
-                appendTerminalLine(`parikshit@local:~$ ${command}`, 'term-line');
+                // Log user command line with emerald prompt
+                appendTerminalLine(`<span class="term-prompt">parikshit@local:~$</span> ${command}`, 'term-line');
                 processCommand(command);
 
                 terminalInput.value = '';
@@ -52,22 +55,29 @@ document.addEventListener('DOMContentLoaded', () => {
     function processCommand(cmd) {
         switch (cmd) {
             case 'help':
-                appendTerminalLine('> Available Commands: whoami, status, skills, projects, contact, clear', 'term-response cyan');
+                appendTerminalLine('> Available Commands: whoami, status, skills, projects, stats, education, contact, clear', 'term-response cyan');
                 break;
             case 'whoami':
                 appendTerminalLine('> Parikshit Thakur — B.Tech CSE (AI & DS) @ Graphic Era (Deemed to be University)', 'term-response cyan');
                 break;
             case 'status':
-                appendTerminalLine('> Status: 🟢 Actively Building Projects & Learning New Technologies', 'term-response green');
+                appendTerminalLine('> Status: 🟢 Actively Building CardioVision AI & Learning MERN Specialization', 'term-response green');
                 break;
             case 'skills':
-                appendTerminalLine('> Stack: MERN (MongoDB, Express, React, Node.js), JavaScript, HTML5, CSS3, Python, Scikit-Learn, Flask', 'term-response cyan');
+                appendTerminalLine('> Core Stack: Python (92%), Web/CSS (90%), JavaScript/MERN (88%), Flask/REST APIs (86%), C++/DSA (84%), MongoDB/Cloud (82%)', 'term-response cyan');
                 break;
             case 'projects':
-                appendTerminalLine('> Projects: CardioVision AI (Heart Disease Risk Predictor with Python & Scikit-Learn)', 'term-response green');
+                appendTerminalLine('> Flagship: CardioVision AI (Clinical Heart Disease Risk Assessment System — Live on Render)', 'term-response green');
+                appendTerminalLine('> Roadmap: Full-Stack MERN Web Application (In Active Development)', 'term-response');
+                break;
+            case 'stats':
+                appendTerminalLine('> CardioVision AI Metrics: 94.2% Validation Accuracy | <100ms Inference Latency | 13 Clinical Biomarkers', 'term-response green');
+                break;
+            case 'education':
+                appendTerminalLine('> Graphic Era (Deemed to be University) — B.Tech in CSE (Artificial Intelligence & Data Science) • Dehradun', 'term-response cyan');
                 break;
             case 'contact':
-                appendTerminalLine('> Email: work.parikshit07@gmail.com | Website: parikshit07.tech', 'term-response cyan');
+                appendTerminalLine('> Email: work.parikshit07@gmail.com | Portfolio: https://www.parikshit07.tech', 'term-response cyan');
                 break;
             case 'clear':
                 terminalOutput.innerHTML = `
@@ -170,9 +180,9 @@ function initLiveAmbientBackground() {
         draw() {
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(56, 189, 248, ${this.baseAlpha})`;
-            ctx.shadowBlur = 12;
-            ctx.shadowColor = '#38bdf8';
+            ctx.fillStyle = `rgba(16, 185, 129, ${this.baseAlpha * 0.75})`;
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = '#10b981';
             ctx.fill();
         }
     }
@@ -190,37 +200,37 @@ function initLiveAmbientBackground() {
         currentParallaxX += (targetParallaxX - currentParallaxX) * 0.06;
         currentParallaxY += (targetParallaxY - currentParallaxY) * 0.06;
 
-        // Parallax movement in the direction of the mouse with multi-layer 3D depth
+        // Subtle parallax movement in mouse direction with multi-layer depth
         if (orb1) {
-            const o1x = currentParallaxX * 0.09 + Math.sin(time * 0.0008) * 22;
-            const o1y = currentParallaxY * 0.09 + Math.cos(time * 0.001) * 18;
+            const o1x = currentParallaxX * 0.08 + Math.sin(time * 0.0008) * 18;
+            const o1y = currentParallaxY * 0.08 + Math.cos(time * 0.001) * 15;
             orb1.style.transform = `translate3d(${o1x}px, ${o1y}px, 0)`;
         }
         if (orb2) {
-            const o2x = currentParallaxX * 0.06 + Math.cos(time * 0.0007) * 20;
-            const o2y = currentParallaxY * 0.06 + Math.sin(time * 0.0009) * 22;
+            const o2x = currentParallaxX * 0.05 + Math.cos(time * 0.0007) * 16;
+            const o2y = currentParallaxY * 0.05 + Math.sin(time * 0.0009) * 18;
             orb2.style.transform = `translate3d(${o2x}px, ${o2y}px, 0)`;
         }
         if (orb3) {
-            const o3x = currentParallaxX * 0.13 + Math.sin(time * 0.0011) * 25;
-            const o3y = currentParallaxY * 0.13 + Math.cos(time * 0.0012) * 24;
+            const o3x = currentParallaxX * 0.11 + Math.sin(time * 0.0011) * 20;
+            const o3y = currentParallaxY * 0.11 + Math.cos(time * 0.0012) * 20;
             orb3.style.transform = `translate3d(${o3x}px, ${o3y}px, 0)`;
         }
         if (grid) {
-            const gx = currentParallaxX * 0.025;
-            const gy = currentParallaxY * 0.025;
+            const gx = currentParallaxX * 0.02;
+            const gy = currentParallaxY * 0.02;
             grid.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
         }
         // Canvas movement in mouse direction
-        const cx = currentParallaxX * 0.04;
-        const cy = currentParallaxY * 0.04;
+        const cx = currentParallaxX * 0.035;
+        const cy = currentParallaxY * 0.035;
         canvas.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
 
-        // Ambient luminous mouse cursor spotlight aura (Cyan & Sapphire)
+        // Ambient luminous mouse cursor spotlight aura (Terminal Emerald & Cyan)
         if (mouse.x !== null && mouse.y !== null) {
-            const aura = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 220);
-            aura.addColorStop(0, 'rgba(56, 189, 248, 0.16)');
-            aura.addColorStop(0.5, 'rgba(37, 99, 235, 0.06)');
+            const aura = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 200);
+            aura.addColorStop(0, 'rgba(16, 185, 129, 0.09)');
+            aura.addColorStop(0.5, 'rgba(56, 189, 248, 0.03)');
             aura.addColorStop(1, 'transparent');
             ctx.fillStyle = aura;
             ctx.fillRect(0, 0, width, height);
@@ -233,13 +243,13 @@ function initLiveAmbientBackground() {
                 const dy = particles[i].y - particles[j].y;
                 const dist = Math.hypot(dx, dy);
 
-                if (dist < 125) {
-                    const alpha = (1 - dist / 125) * 0.35;
+                if (dist < 120) {
+                    const alpha = (1 - dist / 120) * 0.3;
                     ctx.beginPath();
                     ctx.moveTo(particles[i].x, particles[i].y);
                     ctx.lineTo(particles[j].x, particles[j].y);
-                    ctx.strokeStyle = `rgba(6, 182, 212, ${alpha})`;
-                    ctx.lineWidth = 0.9;
+                    ctx.strokeStyle = `rgba(16, 185, 129, ${alpha})`;
+                    ctx.lineWidth = 0.8;
                     ctx.stroke();
                 }
             }
@@ -264,39 +274,36 @@ function initIntroSplash() {
 
     if (!splashOverlay || !splashText) return;
 
-    // Check if intro has already been seen in this session
-    if (sessionStorage.getItem('parikshit_intro_seen')) {
-        splashOverlay.style.display = 'none';
-        // Run live shuffle directly if splash was already viewed
-        setTimeout(triggerHeroNameShuffle, 200);
-        return;
-    }
-
     let hasExited = false;
 
     function exitSplash() {
         if (hasExited) return;
         hasExited = true;
-        sessionStorage.setItem('parikshit_intro_seen', 'true');
         splashOverlay.classList.add('splash-exit-anim');
         setTimeout(() => {
             splashOverlay.style.display = 'none';
-        }, 850);
+        }, 750);
 
         // Trigger the live text shuffle for "Parikshit Thakur" as the main interface reveals!
-        setTimeout(triggerHeroNameShuffle, 250);
+        setTimeout(triggerHeroNameShuffle, 150);
     }
 
-    // Safety timeout: dismisses automatically within 3.5s so it never freezes
+    // Safety timeout: dismisses automatically within 3.2s so it's smooth and never stalls
     setTimeout(() => {
         if (!hasExited) {
             exitSplash();
         }
-    }, 3500);
+    }, 3200);
 
     if (skipSplashBtn) {
-        skipSplashBtn.addEventListener('click', exitSplash);
+        skipSplashBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            exitSplash();
+        });
     }
+
+    // Clicking anywhere on splash screen dismisses it immediately
+    splashOverlay.addEventListener('click', exitSplash);
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === 'Escape' || e.key === ' ') {
@@ -306,7 +313,7 @@ function initIntroSplash() {
 
     const phrase = "hello";
     let charIdx = 0;
-    const typeSpeed = 95;
+    const typeSpeed = 100;
 
     function typeHello() {
         if (hasExited) return;
@@ -316,11 +323,11 @@ function initIntroSplash() {
             setTimeout(typeHello, typeSpeed);
         } else {
             // Once "hello" is fully typed, pause gracefully, then reveal main interface!
-            setTimeout(exitSplash, 750);
+            setTimeout(exitSplash, 650);
         }
     }
 
-    setTimeout(typeHello, 350);
+    setTimeout(typeHello, 280);
 }
 
 /* Live Matrix / Cyber Text-Shuffling for "Parikshit Thakur" */
@@ -414,4 +421,33 @@ function initTypewriterGreeting() {
     }
 
     typeLoop();
+}
+
+/* Skills Proficiency Matrix Meter Animation on Scroll */
+function initSkillsAnimation() {
+    const skillsSection = document.getElementById('skills');
+    if (!skillsSection) return;
+
+    const progressFills = document.querySelectorAll('.skill-progress-fill');
+    if (!progressFills || !progressFills.length) return;
+
+    // Store target width and start from 0 for fluid scroll-trigger effect
+    progressFills.forEach(fill => {
+        const targetWidth = fill.style.width || '80%';
+        fill.setAttribute('data-target-width', targetWidth);
+        fill.style.width = '0%';
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                progressFills.forEach(fill => {
+                    fill.style.width = fill.getAttribute('data-target-width');
+                });
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    observer.observe(skillsSection);
 }
