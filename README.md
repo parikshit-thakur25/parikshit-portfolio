@@ -1,17 +1,17 @@
-<div align="center">
+ <div align="center">
 
 # ⚡ Parikshit Thakur
 ### *Full-Stack Developer & Machine Learning Learner*
 
-[![Live Portfolio](https://img.shields.io/badge/Live_Site-parikshit07.tech-7e22ce?style=for-the-badge&logo=google-chrome&logoColor=white)](https://www.parikshit07.tech)
-[![GitHub](https://img.shields.io/badge/GitHub-parikshit--portfolio-a855f7?style=for-the-badge&logo=github&logoColor=white)](https://github.com/parikshit-thakur25/parikshit-portfolio)
-[![University](https://img.shields.io/badge/University-Graphic_Era_(Deemed_to_be_University)-2563eb?style=for-the-badge&logo=graduation-cap&logoColor=white)](https://www.geu.ac.in/)
-[![License](https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge)](LICENSE)
+[![Live Portfolio](https://img.shields.io/badge/Live_Site-parikshit07.tech-00B8D4?style=for-the-badge&logo=google-chrome&logoColor=white)](https://www.parikshit07.tech)
+[![GitHub](https://img.shields.io/badge/GitHub-parikshit--portfolio-008BFF?style=for-the-badge&logo=github&logoColor=white)](https://github.com/parikshit-thakur25/parikshit-portfolio)
+[![University](https://img.shields.io/badge/University-Graphic_Era_(Deemed_to_be_University)-008BFF?style=for-the-badge&logo=graduation-cap&logoColor=white)](https://www.geu.ac.in/)
+[![License](https://img.shields.io/badge/License-MIT-00D6A0?style=for-the-badge)](LICENSE)
 
 <br/>
 
 > **Welcome to the source repository of my personal portfolio & engineering lab!**  
-> Designed and handcrafted with a **Deep Brinjal Obsidian & Electric Violet** aesthetic, an interactive particle constellation canvas, and a terminal command simulator.
+> Designed and handcrafted with a **Midnight Obsidian & Electric Cyan** aesthetic, an interactive particle constellation canvas, and a terminal command simulator.
 
 </div>
 
@@ -37,8 +37,8 @@
 
 | Feature | Type | Description |
 | :--- | :---: | :--- |
-| 🌌 **Live Particle Constellation** | `Canvas API` | 60 FPS lightweight HTML5 `<canvas>` rendering floating lavender particles that connect with violet threads based on cursor position. |
-| 🍆 **Deep Brinjal Obsidian Theme** | `CSS3 Design` | Custom high-contrast theme featuring velvet aubergine (`#07020d`), luminescent violet borders (`#a855f7`), and drifting ambient orbs. |
+| 🌌 **Live Particle Constellation** | `Canvas API` | 60 FPS lightweight HTML5 `<canvas>` rendering floating cyan particles that connect with electric-blue threads based on cursor position. |
+| 🌌 **Midnight Obsidian Theme** | `CSS3 Design` | Custom high-contrast theme featuring midnight black (`#020817`), deep navy surfaces (`#071426`), electric cyan borders (`#00B8D4`), and drifting ambient orbs. |
 | 💻 **Cyber Terminal Simulator** | `JavaScript` | Interactive CLI widget (`parikshit@local:~$`) responding to `whoami`, `skills`, `projects`, `status`, and `clear`. |
 | ✍️ **Cursive Handwriting Intro** | `Session UX` | Handwriting splash screen (`"hello ,"` ➔ `"parikshit"`) with `sessionStorage` persistence (plays only once per visit). |
 | 📑 **Direct PDF Resume Vault** | `HTML5 API` | Instant one-click buttons to view and download my software engineering resume (`resume.pdf`). |
@@ -63,9 +63,9 @@
       </p>
     </td>
     <td width="35%" align="center">
-      <img src="https://img.shields.io/badge/Accuracy-94.2%25-10b981?style=for-the-badge" alt="Accuracy Badge"/><br/><br/>
-      <img src="https://img.shields.io/badge/Model-SVM-8b5cf6?style=for-the-badge" alt="Model Badge"/><br/><br/>
-      <img src="https://img.shields.io/badge/Backend-Flask_API-f43f5e?style=for-the-badge" alt="Backend Badge"/>
+      <img src="https://img.shields.io/badge/Accuracy-94.2%25-00D6A0?style=for-the-badge" alt="Accuracy Badge"/><br/><br/>
+      <img src="https://img.shields.io/badge/Model-SVM-00B8D4?style=for-the-badge" alt="Model Badge"/><br/><br/>
+      <img src="https://img.shields.io/badge/Backend-Flask_API-008BFF?style=for-the-badge" alt="Backend Badge"/>
     </td>
   </tr>
 </table>
@@ -93,8 +93,9 @@ parikshit-portfolio/
 ├── 📜 LICENSE                 # MIT License
 ├── 📖 README.md               # Portfolio documentation & placement guide
 ├── 📄 index.html              # Semantic HTML markup, terminal, and project cards
-├── 🎨 style.css               # Deep Brinjal Obsidian design system & glassmorphism
+├── 🎨 style.css               # Midnight Obsidian design system & glassmorphism
 ├── ⚡ script.js               # Live canvas particles, terminal CLI, & splash screen
 ├── 📑 resume.pdf              # Official Software Engineering resume
 └── 📁 scripts/
     └── setup.sh               # Local development server helper script
+```
