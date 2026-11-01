@@ -927,6 +927,143 @@ body {
     line-height: 1.5;
 }
 
+/* Project Interface Preview Frame (Modern Browser Mockup) */
+.project-interface-preview {
+    display: block;
+    text-decoration: none;
+    background: #0d0e11;
+    border: 1px solid #23252a;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
+    position: relative;
+    margin: 0.35rem 0;
+}
+
+.project-interface-preview:hover {
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7), 0 0 30px rgba(16, 185, 129, 0.2);
+    transform: translateY(-2px);
+}
+
+.interface-mockup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #141519;
+    padding: 9px 14px;
+    border-bottom: 1px solid #23252a;
+    gap: 12px;
+}
+
+.mockup-window-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mockup-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.mockup-dot.red { background: #ef4444; }
+.mockup-dot.yellow { background: #eab308; }
+.mockup-dot.green { background: #22c55e; }
+
+.mockup-address-bar {
+    flex: 1;
+    max-width: 420px;
+    margin: 0 auto;
+    background: #090a0c;
+    border: 1px solid #27272a;
+    border-radius: 6px;
+    padding: 3px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: #a1a1aa;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mockup-address-bar svg {
+    color: #10b981;
+    flex-shrink: 0;
+}
+
+.mockup-action-hint {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: #10b981;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: transform 0.2s ease;
+}
+
+.project-interface-preview:hover .mockup-action-hint {
+    transform: translateX(2px);
+    color: #34d399;
+}
+
+.interface-image-wrapper {
+    position: relative;
+    width: 100%;
+    background: #0a0b0e;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.interface-screenshot {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.project-interface-preview:hover .interface-screenshot {
+    transform: scale(1.015);
+}
+
+.interface-overlay-badge {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    background: rgba(13, 14, 17, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid #27272a;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #e4e4e7;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    pointer-events: none;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 600px) {
+    .mockup-action-hint {
+        display: none;
+    }
+    .interface-overlay-badge {
+        font-size: 0.65rem;
+        bottom: 8px;
+        right: 8px;
+        padding: 4px 8px;
+    }
+}
+
 /* Engineering Metrics Strip */
 .metrics-strip {
     display: grid;
