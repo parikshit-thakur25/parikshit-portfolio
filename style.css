@@ -249,7 +249,7 @@ body {
 }
 
 .nav-container {
-    max-width: 860px;
+    max-width: 1080px;
     margin: 0 auto;
     padding: 1rem 1.5rem;
     display: flex;
@@ -303,7 +303,7 @@ body {
 .main-wrapper {
     position: relative;
     z-index: 1;
-    max-width: 860px;
+    max-width: 1080px;
     margin: 0 auto;
     padding: 4rem 1.5rem 6rem;
     display: flex;
@@ -843,23 +843,52 @@ body {
     transition: width 1s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* Dual Projects Grid (Side-by-Side with Proper Boundaries as in Abhinesh) */
+.projects-dual-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+    align-items: stretch;
+}
+
+@media (max-width: 980px) {
+    .projects-dual-grid {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+    }
+}
+
 /* Flagship Project Showcase Card (Abhinesh Minimalist Terminal Layout) */
 .project-flagship-card {
     background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 14px;
-    padding: 2.25rem 2rem;
+    padding: 2rem 1.75rem;
     backdrop-filter: blur(14px);
-    transition: all 0.25s ease;
+    transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
     display: flex;
     flex-direction: column;
-    gap: 1.35rem;
+    gap: 1.25rem;
+    position: relative;
+    overflow: hidden;
+    height: 100%;
 }
 
 .project-flagship-card:hover {
-    border-color: #32353d;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+    transform: translateY(-4px);
+    border-color: #383c48;
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.65);
+}
+
+.project-flagship-card.codelens-card:hover {
+    border-color: rgba(59, 130, 246, 0.5);
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.65), 0 0 35px rgba(59, 130, 246, 0.12);
+}
+
+.project-flagship-card.cardiovision-card:hover {
+    border-color: rgba(16, 185, 129, 0.5);
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.65), 0 0 35px rgba(16, 185, 129, 0.12);
 }
 
 .project-top-meta {
@@ -873,7 +902,7 @@ body {
 .project-status-cluster {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
 }
 
@@ -890,6 +919,17 @@ body {
     align-items: center;
     gap: 7px;
     letter-spacing: 0.5px;
+}
+
+.live-status-pill.blue {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.35);
+    color: #60a5fa;
+}
+
+.live-status-pill.blue .pulse-dot {
+    background: #3b82f6;
+    box-shadow: 0 0 8px #3b82f6;
 }
 
 .pulse-dot {
@@ -914,7 +954,7 @@ body {
 
 .project-title-large {
     font-family: var(--font-heading);
-    font-size: clamp(2rem, 4.5vw, 2.5rem);
+    font-size: clamp(1.6rem, 2.8vw, 2rem);
     font-weight: 800;
     color: #fafafa;
     letter-spacing: -0.5px;
@@ -922,7 +962,7 @@ body {
 
 .project-subtitle-lead {
     color: #a1a1aa;
-    font-size: 0.95rem;
+    font-size: 0.88rem;
     font-family: var(--font-mono);
     line-height: 1.5;
 }
@@ -938,13 +978,44 @@ body {
     transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
     position: relative;
-    margin: 0.35rem 0;
+    margin: 0.25rem 0;
 }
 
 .project-interface-preview:hover {
     border-color: rgba(16, 185, 129, 0.5);
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7), 0 0 30px rgba(16, 185, 129, 0.2);
     transform: translateY(-2px);
+}
+
+.project-interface-preview.blue-preview:hover {
+    border-color: rgba(59, 130, 246, 0.5);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7), 0 0 30px rgba(59, 130, 246, 0.2);
+    transform: translateY(-2px);
+}
+
+.project-interface-preview.blue-preview .mockup-address-bar svg {
+    color: #60a5fa;
+}
+
+.project-interface-preview.blue-preview .mockup-action-hint {
+    color: #60a5fa;
+}
+
+.project-interface-preview.blue-preview:hover .mockup-action-hint {
+    color: #93c5fd;
+}
+
+.codelens-card .spec-tag {
+    color: #38bdf8;
+}
+
+.codelens-card .tech-pill:hover {
+    border-color: #3b82f6;
+    color: #ffffff;
+}
+
+.codelens-card .btn-outline-action:hover {
+    border-color: #3b82f6;
 }
 
 .interface-mockup-header {
@@ -1273,6 +1344,8 @@ body {
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
+    margin-top: auto;
+    padding-top: 0.5rem;
 }
 
 /* Resume Cyber Card */

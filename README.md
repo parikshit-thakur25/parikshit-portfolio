@@ -40,7 +40,40 @@
 
 ---
 
-## 🫀 Flagship Engineering Project Showcase
+## 🚀 Flagship Engineering Project Showcase
+
+<div align="center">
+
+### 🔍 CodeLens Studio
+**High-Performance Multi-Language Online IDE & Algorithmic Complexity Analyzer**
+
+<p align="center">
+  <a href="https://codelens.parikshit07.tech" target="_blank">
+    <img src="codelens-ui.png" alt="CodeLens Studio Live Web Interface" width="100%" style="border-radius: 12px; border: 1px solid #23252a;" />
+  </a>
+</p>
+
+[![Execution Latency](https://img.shields.io/badge/Execution_Latency-<100ms-3b82f6?style=for-the-badge&logo=speedtest&logoColor=white)](https://codelens.parikshit07.tech)
+[![Supported Languages](https://img.shields.io/badge/Languages-Python_·_C_·_C++_·_Java-10b981?style=for-the-badge)](https://codelens.parikshit07.tech)
+[![AST Diagnostics](https://img.shields.io/badge/Big--O_Engine-Tree--Sitter_AST-8b5cf6?style=for-the-badge)](https://codelens.parikshit07.tech)
+[![Deployment](https://img.shields.io/badge/Frontend-Vercel_Edge-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://codelens.parikshit07.tech)
+
+</div>
+
+### 🔬 Architecture & Problem Context
+* **Problem**: Evaluating runtime execution and Big-O theoretical scaling manually is slow and error-prone, while remote compiler queues often impose multi-second wait times.
+* **Engine Architecture**: Fast asynchronous FastAPI backend integrating Python AST and Tree-Sitter parsers for static Big-O loop and space diagnostics, coupled with a 3-tier sub-second sandbox (Native Subprocess + Judge0 CE + Wandbox).
+* **Zero-Login Studio**: Zero-friction local browser workspace saving code snippets directly to client storage with instant export.
+
+```bash
+# Live App Endpoint
+https://codelens.parikshit07.tech
+
+# Public Source Code
+https://github.com/parikshit-thakur25/CodeLens
+```
+
+---
 
 <div align="center">
 
@@ -111,6 +144,7 @@ parikshit-portfolio/
 ├── 🎨 style.css                      # Stealth dark design tokens, animations, & responsiveness
 ├── ⚡ script.js                      # Particle canvas, matrix shuffler, CLI, & scroll meters
 ├── 🖼️ cardiovision-ui.png            # High-definition CardioVision AI browser mockup showcase
+├── 🖼️ codelens-ui.png                # High-definition CodeLens Studio IDE browser mockup showcase
 ├── 📑 resume.pdf                     # Software Engineering resume
 ├── 📱 site.webmanifest               # PWA configuration for mobile & desktop
 ├── 🔍 google08e48beaca67be1c.html    # Google Search Console domain ownership verification
