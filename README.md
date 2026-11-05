@@ -125,9 +125,9 @@ https://github.com/parikshit-thakur25/heart-disease-prediction
 ## 🛠️ Active Development Roadmap
 
 * [x] **Portfolio v2.0**: Stealth terminal dark theme architecture with interactive matrix and dual-grid project showcase.
+* [x] **CodeLens Studio**: High-performance multi-language compiler & AST Big-O complexity analyzer.
 * [x] **CardioVision AI**: Live clinical machine learning predictor hosted on Render with embedded UI showcase.
 * [x] **SEO & Indexing**: Official verification and indexing on Google Search Console with HTTPS and custom domain.
-* [ ] **Full-Stack MERN Production App**: Architecting a 3-tier MERN web application featuring MongoDB database persistence, JWT authentication, and responsive React frontend.
 * [ ] **LeetCode DSA Milestones**: Advanced problem solving in C++ across arrays, graphs, and dynamic programming.
 
 ---
