@@ -12,7 +12,7 @@
 <br/>
 
 > **"Zero-framework, high-performance developer portfolio built from scratch with pure semantic HTML5, modern CSS3, and vanilla ES6+ JavaScript."**  
-> Features an authentic **Abhinesh-style stealth terminal theme**, an ultra-high-resolution calligraphy cursive splash intro, live cyber matrix text scrambling, an interactive developer CLI terminal, and a dedicated flagship showcase for **CardioVision AI**.
+> Features a high-contrast **stealth terminal developer theme**, an ultra-high-resolution calligraphy cursive splash intro, live cyber matrix text scrambling, an interactive developer CLI terminal, and dedicated flagship showcases for **CodeLens Studio** and **CardioVision AI**.
 
 </div>
 
@@ -124,7 +124,7 @@ https://github.com/parikshit-thakur25/heart-disease-prediction
 
 ## 🛠️ Active Development Roadmap
 
-* [x] **Portfolio v2.0**: Stealth terminal dark theme flip (`abhinesh.codes` aesthetic).
+* [x] **Portfolio v2.0**: Stealth terminal dark theme architecture with interactive matrix and dual-grid project showcase.
 * [x] **CardioVision AI**: Live clinical machine learning predictor hosted on Render with embedded UI showcase.
 * [x] **SEO & Indexing**: Official verification and indexing on Google Search Console with HTTPS and custom domain.
 * [ ] **Full-Stack MERN Production App**: Architecting a 3-tier MERN web application featuring MongoDB database persistence, JWT authentication, and responsive React frontend.

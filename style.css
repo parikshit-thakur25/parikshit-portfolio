@@ -1,5 +1,5 @@
 :root {
-    /* Abhinesh-Style Stealth Obsidian & Terminal Dark Palette */
+    /* Stealth Obsidian & Terminal Dark Palette */
     --bg-dark: #08090a;
     --card-bg: rgba(18, 19, 22, 0.78);
     --card-border: #23252a;
@@ -392,7 +392,7 @@ body {
     }
 }
 
-/* Cyber Terminal Card (Abhinesh CLI Aesthetic) */
+/* Cyber Terminal Card */
 .cyber-terminal-card {
     width: 100%;
     background: #0d0e11;
@@ -501,7 +501,7 @@ body {
     outline: none;
 }
 
-/* Action Buttons (Abhinesh Minimalist High-Contrast) */
+/* Action Buttons (Minimalist High-Contrast) */
 .hero-actions-row {
     display: flex;
     flex-wrap: wrap;
@@ -766,7 +766,7 @@ body {
     color: #a1a1aa;
 }
 
-/* Skills Proficiency Matrix (Abhinesh-Style Metrics) */
+/* Skills Proficiency Matrix */
 .skills-matrix-card {
     background: var(--card-bg);
     border: 1px solid var(--card-border);
@@ -843,7 +843,7 @@ body {
     transition: width 1s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* Dual Projects Grid (Side-by-Side with Proper Boundaries as in Abhinesh) */
+/* Dual Projects Grid (Side-by-Side with Proper Boundaries) */
 .projects-dual-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -858,7 +858,7 @@ body {
     }
 }
 
-/* Flagship Project Showcase Card (Abhinesh Minimalist Terminal Layout) */
+/* Flagship Project Showcase Card (High-Contrast Modern Engineering Layout) */
 .project-flagship-card {
     background: var(--card-bg);
     border: 1px solid var(--card-border);

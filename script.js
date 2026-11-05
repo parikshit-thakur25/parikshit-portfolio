@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Interactive Cyber Terminal Logic (Abhinesh-style CLI)
+    // Interactive Cyber Terminal Logic (Developer CLI)
     if (terminalInput && terminalOutput) {
         terminalInput.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
