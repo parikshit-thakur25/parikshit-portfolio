@@ -293,10 +293,24 @@ body {
     font-size: 0.88rem;
     font-weight: 500;
     transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.nav-links a i {
+    font-size: 0.82rem;
+    color: #71717a;
+    transition: all 0.2s ease;
 }
 
 .nav-links a:hover {
     color: #fafafa;
+}
+
+.nav-links a:hover i {
+    color: var(--accent-cyan);
+    transform: translateY(-1px);
 }
 
 /* Main Layout */
@@ -766,81 +780,144 @@ body {
     color: #a1a1aa;
 }
 
-/* Skills Proficiency Matrix */
-.skills-matrix-card {
+/* Section Header Row with Mono Watermark (Abhinesh Style) */
+.section-header-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.section-header-row .section-title {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+}
+
+.section-tag-mono {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: #52525b;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+/* Two Halves Split Grid (About & Skills Matrix Side-by-Side) */
+.about-split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 1.75rem;
+    align-items: stretch;
+}
+
+@media (max-width: 960px) {
+    .about-split-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+/* Skills Usage Card (Right Half) */
+.skills-usage-card {
     background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 14px;
     padding: 2rem;
     backdrop-filter: blur(14px);
-    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.25s ease;
 }
 
-.skills-matrix-card:hover {
+.skills-usage-card:hover {
     border-color: #32353d;
 }
 
-.skills-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem 2rem;
+.icon-cyan {
+    color: var(--accent-cyan);
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
-@media (max-width: 650px) {
-    .skills-grid {
-        grid-template-columns: 1fr;
-        gap: 1.25rem;
-    }
-}
-
-.skill-meter-item {
+/* Categorized Skills Groups */
+.skills-category-group {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 0.65rem;
 }
 
-.skill-meter-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
-}
-
-.skill-meter-name {
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: #fafafa;
-}
-
-.skill-meter-sub {
-    font-size: 0.78rem;
+.skills-cat-title {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
     color: #71717a;
-    font-family: var(--font-mono);
-    font-weight: 400;
-}
-
-.skill-meter-pct {
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
     font-weight: 700;
-    color: var(--accent-green);
+    text-transform: uppercase;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
-.skill-progress-track {
-    width: 100%;
-    height: 6px;
-    background: #141519;
-    border-radius: 999px;
-    overflow: hidden;
-    border: 1px solid #23252a;
+.skills-usage-table {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
 }
 
-.skill-progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #10b981, #38bdf8);
-    border-radius: 999px;
-    transition: width 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+.skill-usage-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.2rem 0;
+}
+
+.skill-name-col {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: #e4e4e7;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.skill-pills-col {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.skill-pill {
+    display: inline-block;
+    padding: 2px 7px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    border-radius: 4px;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    color: #38bdf8;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.skill-pill:hover {
+    background: rgba(56, 189, 248, 0.18);
+    border-color: #38bdf8;
+    transform: translateY(-1px);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+}
+
+.skill-pill.count {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #a1a1aa;
 }
 
 /* Dual Projects Grid (Side-by-Side with Proper Boundaries) */

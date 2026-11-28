@@ -28,6 +28,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Allura&family=Great+Vibes&family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     
+    <!-- FontAwesome 6 Free Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -62,12 +65,12 @@
             </a>
 
             <div class="nav-links">
-                <a href="#hero">Home</a>
-                <a href="#about">About</a>
-                <a href="#skills">Skills</a>
-                <a href="#projects">Projects</a>
-                <a href="resume.pdf" target="_blank">Resume ↗</a>
-                <a href="#contact">Contact</a>
+                <a href="#hero"><i class="fa-solid fa-house"></i> <span>Home</span></a>
+                <a href="#about"><i class="fa-solid fa-user"></i> <span>About</span></a>
+                <a href="#skills"><i class="fa-solid fa-chart-simple"></i> <span>Skills</span></a>
+                <a href="#projects"><i class="fa-solid fa-cubes"></i> <span>Projects</span></a>
+                <a href="resume.pdf" target="_blank"><i class="fa-solid fa-file-pdf"></i> <span>Resume ↗</span></a>
+                <a href="#contact"><i class="fa-solid fa-envelope"></i> <span>Contact</span></a>
             </div>
         </div>
     </nav>
@@ -144,124 +147,241 @@
         </section>
 
         <!-- About Section -->
+        <!-- About Section (Two Halves: Profile & Skills Where I Used Them) -->
         <section id="about" class="cyber-section">
-            <div class="profile-card">
-                <div class="card-title-row">
-                    <span class="icon-purple">⚙️</span>
-                    <h3>PROFILE</h3>
-                </div>
-                
-                <p class="profile-bio">
-                    B.Tech Computer Science &amp; Engineering student specializing in Artificial Intelligence &amp; Data Science at <strong>Graphic Era (Deemed to be University)</strong>. I build full-stack web applications and explore machine learning algorithms for real-world diagnostic systems.
-                </p>
-
-                <div class="profile-grid-info">
-                    <div class="info-row">
-                        <span class="label">University</span>
-                        <span class="val highlight">Graphic Era (Deemed to be University)</span>
-                    </div>
-                    <div class="info-row">
-                        <span class="label">Degree</span>
-                        <span class="val highlight">B.Tech CSE (AI &amp; Data Science)</span>
-                    </div>
-                    <div class="info-row">
-                        <span class="label">Focus</span>
-                        <span class="val">Full-Stack MERN &amp; Applied ML</span>
-                    </div>
-                    <div class="info-row">
-                        <span class="label">Location</span>
-                        <span class="val">Dehradun, India (UTC+5:30)</span>
-                    </div>
-                </div>
-
-                <div class="timeline-box">
-                    <div class="timeline-header">
-                        <span class="icon-purple">🕒</span>
-                        <h4>TIMELINE</h4>
-                    </div>
-
-                    <div class="timeline-item">
-                        <span class="timeline-dot"></span>
-                        <span class="timeline-year">2026 — Present</span>
-                        <h4 class="timeline-title">Independent Projects & Learning</h4>
-                        <p class="timeline-desc">Building CodeLens Studio (High-Performance AST Big-O IDE), CardioVision AI, and full-stack systems.</p>
-                    </div>
-
-                    <div class="timeline-item">
-                        <span class="timeline-dot cyan"></span>
-                        <span class="timeline-year">2026 Objective</span>
-                        <h4 class="timeline-title">Software / ML Engineering Opportunities</h4>
-                        <p class="timeline-desc">Looking to build web tools, backend APIs, and machine learning features for real-world projects.</p>
-                    </div>
-                </div>
+            <div class="section-header-row">
+                <h2 class="section-title">About</h2>
+                <span class="section-tag-mono">/ABOUT_ME</span>
             </div>
-        </section>
 
-        <!-- Technical Skills Proficiency Matrix -->
-        <section id="skills" class="cyber-section">
-            <div class="section-header-simple">
-                <h2>Technical Proficiency &amp; Stack</h2>
-            </div>
-            
-            <div class="skills-matrix-card">
-                <div class="skills-grid">
-                    <div class="skill-meter-item">
-                        <div class="skill-meter-header">
-                            <span class="skill-meter-name">Python &amp; Machine Learning <span class="skill-meter-sub">(Scikit-Learn, Pandas, NumPy, Predictive Modeling)</span></span>
-                            <span class="skill-meter-pct">92%</span>
+            <div class="about-split-grid">
+                <!-- Left Half: Profile & Career Timeline -->
+                <div class="profile-card">
+                    <div class="card-title-row">
+                        <span class="icon-cyan">⚙</span>
+                        <h3>PROFILE</h3>
+                    </div>
+                    
+                    <p class="profile-bio">
+                        I'm a B.Tech CSE (AI &amp; Data Science) student who builds software that ships, not just notebooks. My work sits at the intersection of applied machine learning, high-performance AST compilation, and full-stack API-driven web systems.
+                    </p>
+
+                    <div class="profile-grid-info">
+                        <div class="info-row">
+                            <span class="label">Focus</span>
+                            <span class="val highlight">Applied ML &amp; API Systems</span>
                         </div>
-                        <div class="skill-progress-track">
-                            <div class="skill-progress-fill" style="width: 92%;"></div>
+                        <div class="info-row">
+                            <span class="label">Primary stack</span>
+                            <span class="val">Python • JavaScript • C++ • Node.js</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Education</span>
+                            <span class="val highlight">Graphic Era University • 2024–2028</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Location</span>
+                            <span class="val">India (UTC+5:30)</span>
                         </div>
                     </div>
 
-                    <div class="skill-meter-item">
-                        <div class="skill-meter-header">
-                            <span class="skill-meter-name">Full-Stack JavaScript &amp; MERN <span class="skill-meter-sub">(React.js, Node.js, Express, ES6+)</span></span>
-                            <span class="skill-meter-pct">88%</span>
+                    <div class="timeline-box">
+                        <div class="timeline-header">
+                            <span class="icon-cyan">⏱</span>
+                            <h4>TIMELINE</h4>
                         </div>
-                        <div class="skill-progress-track">
-                            <div class="skill-progress-fill" style="width: 88%;"></div>
+
+                        <div class="timeline-item">
+                            <span class="timeline-dot"></span>
+                            <span class="timeline-year">2026 — Present</span>
+                            <h4 class="timeline-title">B.Tech CSE (AI &amp; DS) • Independent Projects</h4>
+                            <p class="timeline-desc">Building CodeLens Studio (AST Big-O IDE), CardioVision AI diagnostics, and HopeLine Emergency Triage &amp; Blood Matching Engine.</p>
+                        </div>
+
+                        <div class="timeline-item">
+                            <span class="timeline-dot cyan"></span>
+                            <span class="timeline-year">2026 Objective</span>
+                            <h4 class="timeline-title">AI / Software Engineering Internship</h4>
+                            <p class="timeline-desc">Looking to ship ML features to production and work on backend systems with real users.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Half: Skills — Where I Used Them (Categorized Project-Mapped Matrix) -->
+                <div id="skills" class="skills-usage-card">
+                    <div class="card-title-row">
+                        <span class="icon-cyan">📊</span>
+                        <h3>SKILLS — WHERE I USED THEM</h3>
+                    </div>
+
+                    <!-- Category: Languages -->
+                    <div class="skills-category-group">
+                        <div class="skills-cat-title">LANGUAGES</div>
+                        <div class="skills-usage-table">
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">Python</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">CodeLens</span>
+                                    <span class="skill-pill">CardioVision AI</span>
+                                    <span class="skill-pill">HopeLine</span>
+                                    <span class="skill-pill count">+2</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">JavaScript</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">CodeLens UI</span>
+                                    <span class="skill-pill">HopeLine Web</span>
+                                    <span class="skill-pill">Portfolio</span>
+                                    <span class="skill-pill count">+4</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">TypeScript</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">CodeLens Studio</span>
+                                    <span class="skill-pill">Links Hub</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">C++</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">HopeLine Core</span>
+                                    <span class="skill-pill">LeetCode DSA</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">C</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">C-Mastery Engine</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">HTML / CSS</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">Responsive UI</span>
+                                    <span class="skill-pill">All Projects</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="skill-meter-item">
-                        <div class="skill-meter-header">
-                            <span class="skill-meter-name">REST APIs &amp; Compiler Backends <span class="skill-meter-sub">(FastAPI, Flask, Express, Multi-tier Sandboxing)</span></span>
-                            <span class="skill-meter-pct">86%</span>
-                        </div>
-                        <div class="skill-progress-track">
-                            <div class="skill-progress-fill" style="width: 86%;"></div>
+                    <!-- Category: AI / ML -->
+                    <div class="skills-category-group">
+                        <div class="skills-cat-title">AI / MACHINE LEARNING</div>
+                        <div class="skills-usage-table">
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">Scikit-Learn</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">CardioVision AI</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">SVM &amp; Classifiers</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">CardioVision AI</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">Pandas &amp; NumPy</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">CardioVision AI</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">Predictive Modeling</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">CardioVision AI</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">Data Preprocessing</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">CardioVision AI</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="skill-meter-item">
-                        <div class="skill-meter-header">
-                            <span class="skill-meter-name">C++ &amp; Data Structures <span class="skill-meter-sub">(Algorithms, Problem Solving, OOP)</span></span>
-                            <span class="skill-meter-pct">84%</span>
-                        </div>
-                        <div class="skill-progress-track">
-                            <div class="skill-progress-fill" style="width: 84%;"></div>
+                    <!-- Category: Backend -->
+                    <div class="skills-category-group">
+                        <div class="skills-cat-title">BACKEND &amp; ALGORITHMS</div>
+                        <div class="skills-usage-table">
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">FastAPI</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">HopeLine REST</span>
+                                    <span class="skill-pill">CodeLens</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">Flask</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">CardioVision AI</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">Node.js &amp; Express</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">CodeLens Studio</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">Priority Queue (Max-Heap)</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">HopeLine Triage</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">AST Syntax Analysis</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">CodeLens Engine</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">REST APIs</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">HopeLine</span>
+                                    <span class="skill-pill">CardioVision</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="skill-meter-item">
-                        <div class="skill-meter-header">
-                            <span class="skill-meter-name">Modern Web Architecture <span class="skill-meter-sub">(HTML5, Modern CSS, Responsive Design)</span></span>
-                            <span class="skill-meter-pct">90%</span>
-                        </div>
-                        <div class="skill-progress-track">
-                            <div class="skill-progress-fill" style="width: 90%;"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-meter-item">
-                        <div class="skill-meter-header">
-                            <span class="skill-meter-name">Databases &amp; Cloud Deployment <span class="skill-meter-sub">(MongoDB, Render Cloud, Git &amp; GitHub)</span></span>
-                            <span class="skill-meter-pct">82%</span>
-                        </div>
-                        <div class="skill-progress-track">
-                            <div class="skill-progress-fill" style="width: 82%;"></div>
+                    <!-- Category: Database & Cloud -->
+                    <div class="skills-category-group">
+                        <div class="skills-cat-title">DATABASE &amp; DEPLOYMENT</div>
+                        <div class="skills-usage-table">
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">SQLite 3</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">HopeLine DB</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">MongoDB</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">CodeLens Cloud</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">Render Cloud</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">HopeLine Platform</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">Git &amp; GitHub</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">All Repos</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">GitHub Pages &amp; DNS</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">parikshit07.tech</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

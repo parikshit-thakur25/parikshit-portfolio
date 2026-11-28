@@ -61,14 +61,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 appendTerminalLine('> Parikshit Thakur — B.Tech CSE (AI & DS) @ Graphic Era (Deemed to be University)', 'term-response cyan');
                 break;
             case 'status':
-                appendTerminalLine('> Status: 🟢 Actively Building CardioVision AI & Learning MERN Specialization', 'term-response green');
+                appendTerminalLine('> Status: 🟢 Building CodeLens Studio & Engineering Full-Stack ML Systems', 'term-response green');
                 break;
             case 'skills':
-                appendTerminalLine('> Core Stack: Python (92%), Web/CSS (90%), JavaScript/MERN (88%), Flask/REST APIs (86%), C++/DSA (84%), MongoDB/Cloud (82%)', 'term-response cyan');
+                appendTerminalLine('> Stack: Python, JavaScript, TypeScript, C++, FastAPI, Flask, Node.js, Scikit-Learn, SQLite, MongoDB', 'term-response cyan');
                 break;
             case 'projects':
-                appendTerminalLine('> Flagship: CardioVision AI (Clinical Heart Disease Risk Assessment System — Live on Render)', 'term-response green');
-                appendTerminalLine('> Roadmap: Full-Stack MERN Web Application (In Active Development)', 'term-response');
+                appendTerminalLine('> Projects: CodeLens Studio (AST Big-O IDE), CardioVision AI (Diagnostic ML), HopeLine (Emergency Triage & Blood Engine)', 'term-response green');
+                appendTerminalLine('> Details: Check the interactive "Skills — Where I Used Them" matrix below', 'term-response');
                 break;
             case 'stats':
                 appendTerminalLine('> CardioVision AI Metrics: 94.2% Validation Accuracy | <100ms Inference Latency | 13 Clinical Biomarkers', 'term-response green');
