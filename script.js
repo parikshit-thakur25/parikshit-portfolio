@@ -14,6 +14,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Typewriter Greeting
     initTypewriterGreeting();
 
+    // 3D Parallax Tilt for Featured Top Project (CodeLens Studio)
+    initHeroPreview3DCard();
+
     // Copy Email Button
     const copyEmailBtn = document.getElementById('copyEmailBtn');
 
@@ -450,4 +453,35 @@ function initSkillsAnimation() {
     }, { threshold: 0.15 });
 
     observer.observe(skillsSection);
+}
+
+/* 3D Parallax Tilt Card for Featured Top Project (CodeLens Studio) */
+function initHeroPreview3DCard() {
+    const preview = document.getElementById('hero-preview');
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!preview || !finePointer || reduceMotion) return;
+
+    const MAX = 11;
+    let raf = 0;
+
+    preview.addEventListener('pointermove', (e) => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+            const r = preview.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;   // -0.5 ... 0.5
+            const y = (e.clientY - r.top) / r.height - 0.5;   // -0.5 ... 0.5
+            preview.style.setProperty('--rx', `${(-y * MAX).toFixed(2)}deg`);
+            preview.style.setProperty('--ry', `${(x * MAX).toFixed(2)}deg`);
+            preview.classList.add('is-tilting');
+        });
+    });
+
+    preview.addEventListener('pointerleave', () => {
+        cancelAnimationFrame(raf);
+        preview.classList.remove('is-tilting');
+        preview.style.removeProperty('--rx');
+        preview.style.removeProperty('--ry');
+    });
 }
