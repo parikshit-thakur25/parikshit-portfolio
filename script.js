@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 appendTerminalLine('> Stack: Python, JavaScript, TypeScript, C++, FastAPI, Flask, Node.js, Scikit-Learn, SQLite, MongoDB', 'term-response cyan');
                 break;
             case 'projects':
-                appendTerminalLine('> Projects: CodeLens Studio (AST Big-O IDE), CardioVision AI (Diagnostic ML), HopeLine (Emergency Triage & Blood Engine)', 'term-response green');
+                appendTerminalLine('> Projects: CodeLens Studio (AST Big-O IDE), CardioVision AI (Diagnostic ML), Raahi360 (Smart Travel & Weather Analytics Platform)', 'term-response green');
                 appendTerminalLine('> Details: Check the interactive "Skills — Where I Used Them" matrix below', 'term-response');
                 break;
             case 'stats':
