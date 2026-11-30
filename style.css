@@ -1217,21 +1217,15 @@ body {
     color: #38bdf8;
 }
 
-/* 4-Column Grid on Wide Screens, 2 Pinned cards span 2 columns each */
+/* 2-Column Side-by-Side Grid for the 2 Flagship Projects */
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.4rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
     width: 100%;
 }
 
-@media (max-width: 1100px) {
-    .project-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 640px) {
+@media (max-width: 900px) {
     .project-grid {
         grid-template-columns: 1fr;
     }
@@ -1282,14 +1276,14 @@ body {
 }
 
 /* Pinned Flagship Cards: Horizontal Split on Desktop (Screenshot on Left, Body on Right) */
-@media (min-width: 900px) {
+@media (min-width: 1100px) {
     .data-card.pinned {
-        grid-column: span 2;
+        display: flex;
         flex-direction: row;
     }
 
     .data-card.pinned .card-shot {
-        flex: 0 0 48%;
+        flex: 0 0 46%;
         aspect-ratio: auto;
         min-height: 270px;
         border-bottom: 0;
@@ -1297,8 +1291,8 @@ body {
     }
 
     .data-card.pinned .card-body {
-        flex: 0 0 52%;
-        padding: 1.4rem;
+        flex: 0 0 54%;
+        padding: 1.35rem;
     }
 
     .data-card.pinned .card-title {
@@ -1310,9 +1304,17 @@ body {
     }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 1099px) {
     .data-card.pinned {
-        grid-column: span 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .data-card.pinned .card-shot {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        border-bottom: 1px solid #1f2229;
+        border-right: 0;
     }
 }
 
