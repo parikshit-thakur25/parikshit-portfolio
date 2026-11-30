@@ -12,7 +12,7 @@
 <br/>
 
 > **"Zero-framework, high-performance developer portfolio built from scratch with pure semantic HTML5, modern CSS3, and vanilla ES6+ JavaScript."**  
-> Features a high-contrast **stealth terminal developer theme**, an ultra-high-resolution calligraphy cursive splash intro, live cyber matrix text scrambling, an interactive developer CLI terminal, and dedicated flagship showcases for **CodeLens Studio** and **CardioVision AI**.
+> Features a high-contrast **stealth terminal developer theme**, an ultra-high-resolution calligraphy cursive splash intro, live cyber matrix text scrambling, an interactive developer CLI terminal, and dedicated flagship showcases for **Raahi360**, **CodeLens Studio**, and **CardioVision AI**.
 
 </div>
 
@@ -41,6 +41,39 @@
 ---
 
 ## 🚀 Flagship Engineering Project Showcase
+
+<div align="center">
+
+### 🏔️ Raahi360
+**AI-Powered Travel Intelligence Platform with Live Road Telemetry & Dynamic Weather Suitability Scoring**
+
+<p align="center">
+  <a href="https://raahi360.parikshit07.tech" target="_blank">
+    <img src="raahi360-ui.png" alt="Raahi360 Live Travel Intelligence Interface" width="100%" style="border-radius: 12px; border: 1px solid #23252a;" />
+  </a>
+</p>
+
+[![Live System](https://img.shields.io/badge/Live_System-raahi360.parikshit07.tech-06b6d4?style=for-the-badge&logo=google-chrome&logoColor=white)](https://raahi360.parikshit07.tech)
+[![Destinations](https://img.shields.io/badge/Catalogue-40+_Destinations_·_16_States-10b981?style=for-the-badge)](https://raahi360.parikshit07.tech)
+[![Telemetry](https://img.shields.io/badge/Weather_Feed-Open--Meteo_&_IMD_Doppler-38bdf8?style=for-the-badge)](https://raahi360.parikshit07.tech)
+[![Full-Stack](https://img.shields.io/badge/Stack-FastAPI_·_React_18_·_TypeScript-8b5cf6?style=for-the-badge)](https://raahi360.parikshit07.tech)
+
+</div>
+
+### 🔬 Architecture & Problem Context
+* **Problem**: Indian highway and mountain road travel suffers from disjointed planning—static travel blogs fail to warn drivers about sub-zero black ice, high-altitude mountain pass fog, or sudden monsoon washouts.
+* **Telemetry Engine**: Fast asynchronous FastAPI backend integrating real-time Open-Meteo & IMD meteorological endpoints, live road traction & surface grip modeling, telecom corridor coverage (Jio, Airtel, BSNL), and transparent multi-profile suitability scoring.
+* **Smart Travel Experience**: Geodesic distance calculation via Haversine formula, 7-day synoptic forecast, dynamic live gear packing checklist, and interactive algorithm inspection modal.
+
+```bash
+# Live App Endpoint
+https://raahi360.parikshit07.tech
+
+# Public Source Code
+https://github.com/parikshit-thakur25/raahi360
+```
+
+---
 
 <div align="center">
 
