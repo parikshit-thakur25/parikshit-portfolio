@@ -1217,18 +1217,12 @@ body {
     color: #38bdf8;
 }
 
-/* 2-Column Side-by-Side Grid for the 2 Flagship Projects */
+/* Stacked Showcase for Projects: Top Project on Top */
 .project-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6rem;
     width: 100%;
-}
-
-@media (max-width: 900px) {
-    .project-grid {
-        grid-template-columns: 1fr;
-    }
 }
 
 /* Data Card Base */
@@ -1275,14 +1269,14 @@ body {
     background: #a78bfa;
 }
 
-/* Pinned Flagship Cards: Horizontal Split on Desktop (Screenshot on Left, Body on Right) */
-@media (min-width: 1100px) {
-    .data-card.pinned {
+/* Horizontal Split Cards on Desktop (Screenshot on Left, Body on Right) */
+@media (min-width: 900px) {
+    .data-card {
         display: flex;
         flex-direction: row;
     }
 
-    .data-card.pinned .card-shot {
+    .data-card .card-shot {
         flex: 0 0 46%;
         aspect-ratio: auto;
         min-height: 270px;
@@ -1290,32 +1284,42 @@ body {
         border-right: 1px solid #1f2229;
     }
 
-    .data-card.pinned .card-body {
+    .data-card .card-body {
         flex: 0 0 54%;
-        padding: 1.35rem;
+        padding: 1.4rem;
     }
 
-    .data-card.pinned .card-title {
+    .data-card .card-title {
         font-size: 1.25rem;
     }
 
-    .data-card.pinned .card-desc {
+    .data-card .card-desc {
         font-size: 0.88rem;
     }
 }
 
-@media (max-width: 1099px) {
-    .data-card.pinned {
+@media (max-width: 899px) {
+    .data-card {
         display: flex;
         flex-direction: column;
     }
 
-    .data-card.pinned .card-shot {
+    .data-card .card-shot {
         width: 100%;
         aspect-ratio: 16 / 10;
         border-bottom: 1px solid #1f2229;
         border-right: 0;
     }
+}
+
+/* Exclusive Top Project Card Accent (CodeLens Studio on Top) */
+.data-card.pinned {
+    border-color: rgba(56, 189, 248, 0.32);
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.55), 0 0 40px rgba(56, 189, 248, 0.08);
+}
+
+.data-card.pinned::before {
+    opacity: 1;
 }
 
 /* Screenshot Thumbnail Frame */
