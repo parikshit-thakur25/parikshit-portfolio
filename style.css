@@ -1449,10 +1449,10 @@ body {
 
 .card-links {
     display: flex;
-    gap: 8px;
+    gap: 10px;
     align-items: center;
     border-top: 1px dashed #1f2229;
-    padding-top: 0.85rem;
+    padding-top: 0.9rem;
     margin-top: auto;
 }
 
@@ -1460,45 +1460,58 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
-    padding: 7px 12px;
-    border-radius: 6px;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 8px;
     font-family: var(--font-mono);
-    font-size: 0.74rem;
-    font-weight: 600;
+    font-size: 0.82rem;
+    font-weight: 500;
     text-decoration: none;
     transition: all 0.2s ease;
     cursor: pointer;
     flex: 1;
     text-align: center;
+    line-height: 1.4;
+    letter-spacing: -0.2px;
+}
+
+.btn-card svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
 }
 
 .btn-source {
-    background: #111216;
-    border: 1px solid #27272a;
-    color: #e4e4e7;
+    background: #0d0f12;
+    border: 1px solid #24272e;
+    color: #fafafa;
 }
 
 .btn-source:hover {
-    background: #181920;
-    border-color: #38bdf8;
+    background: #16181e;
+    border-color: #3f434d;
     color: #ffffff;
 }
 
 .btn-deploy {
-    background: #10b981;
-    border: 1px solid #10b981;
-    color: #041f17;
-    font-weight: 700;
-    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+    background: rgba(16, 185, 129, 0.05);
+    border: 1px solid rgba(16, 185, 129, 0.32);
+    color: #10b981;
+}
+
+.btn-deploy svg {
+    color: #10b981;
 }
 
 .btn-deploy:hover {
-    background: #34d399;
-    border-color: #34d399;
-    color: #02120e;
-    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.45);
-    transform: translateY(-1px);
+    background: rgba(16, 185, 129, 0.14);
+    border-color: #10b981;
+    color: #34d399;
+    box-shadow: 0 0 14px rgba(16, 185, 129, 0.22);
+}
+
+.btn-deploy:hover svg {
+    color: #34d399;
 }
 
 /* Contact Card Section */
