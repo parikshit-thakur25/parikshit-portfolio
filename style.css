@@ -20,10 +20,10 @@
     --text-main: #fafafa;
     --text-muted: #a1a1aa;
     --text-dim: #71717a;
-    --font-heading: 'Outfit', sans-serif;
-    --font-body: 'Plus Jakarta Sans', sans-serif;
-    --font-mono: 'Fira Code', monospace;
-    --font-handwriting: 'Great Vibes', 'Alex Brush', cursive;
+    --font-heading: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-handwriting: 'Great Vibes', cursive;
 }
 
 * {
@@ -37,10 +37,14 @@ body {
     background-color: var(--bg-dark);
     color: var(--text-main);
     font-family: var(--font-body);
+    font-size: 0.9375rem; /* Standard 15px body typography */
     line-height: 1.6;
     overflow-x: hidden;
     min-height: 100vh;
     position: relative;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
 }
 
 /* Live Parallax Ambiance Wrapper & Canvas */
