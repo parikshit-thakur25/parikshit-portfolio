@@ -764,6 +764,28 @@ body {
     box-shadow: 0 4px 18px rgba(255, 255, 255, 0.25);
 }
 
+.btn-green-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #10b981;
+    color: #041f17;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 14px rgba(16, 185, 129, 0.35);
+}
+
+.btn-green-action:hover {
+    background: #34d399;
+    color: #02120e;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.55);
+}
+
 .btn-outline-action {
     display: inline-flex;
     align-items: center;
