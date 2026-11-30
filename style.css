@@ -1217,12 +1217,18 @@ body {
     color: #38bdf8;
 }
 
-/* Stacked Showcase for Projects: Top Project on Top */
+/* 2-Column Grid Pattern for Projects: Left, Right, then Below Them */
 .project-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 1.6rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
     width: 100%;
+}
+
+@media (max-width: 900px) {
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* Data Card Base */
@@ -1236,6 +1242,7 @@ body {
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     position: relative;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    height: 100%;
 }
 
 .data-card:hover {
@@ -1269,36 +1276,36 @@ body {
     background: #a78bfa;
 }
 
-/* Horizontal Split Cards on Desktop (Screenshot on Left, Body on Right) */
-@media (min-width: 900px) {
+/* Horizontal Split Cards on Large Desktop Screens (Screenshot Left, Body Right) */
+@media (min-width: 1100px) {
     .data-card {
         display: flex;
         flex-direction: row;
     }
 
     .data-card .card-shot {
-        flex: 0 0 46%;
+        flex: 0 0 45%;
         aspect-ratio: auto;
-        min-height: 270px;
+        min-height: 260px;
         border-bottom: 0;
         border-right: 1px solid #1f2229;
     }
 
     .data-card .card-body {
-        flex: 0 0 54%;
-        padding: 1.4rem;
+        flex: 0 0 55%;
+        padding: 1.25rem 1.35rem;
     }
 
     .data-card .card-title {
-        font-size: 1.25rem;
+        font-size: 1.2rem;
     }
 
     .data-card .card-desc {
-        font-size: 0.88rem;
+        font-size: 0.86rem;
     }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 1099px) {
     .data-card {
         display: flex;
         flex-direction: column;
@@ -1309,6 +1316,10 @@ body {
         aspect-ratio: 16 / 10;
         border-bottom: 1px solid #1f2229;
         border-right: 0;
+    }
+
+    .data-card .card-body {
+        padding: 1.3rem;
     }
 }
 
@@ -1464,11 +1475,11 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    padding: 8px 14px;
+    gap: 6px;
+    padding: 7px 12px;
     border-radius: 8px;
     font-family: var(--font-mono);
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     font-weight: 500;
     text-decoration: none;
     transition: all 0.2s ease;
@@ -1477,6 +1488,7 @@ body {
     text-align: center;
     line-height: 1.4;
     letter-spacing: -0.2px;
+    white-space: nowrap;
 }
 
 .btn-card svg {
