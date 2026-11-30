@@ -17,6 +17,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // 3D Parallax Tilt for Featured Top Project (CodeLens Studio)
     initHeroPreview3DCard();
 
+    // Project Category Filter Handler
+    initProjectFilters();
+
     // Copy Email Button
     const copyEmailBtn = document.getElementById('copyEmailBtn');
 
@@ -483,5 +486,31 @@ function initHeroPreview3DCard() {
         preview.classList.remove('is-tilting');
         preview.style.removeProperty('--rx');
         preview.style.removeProperty('--ry');
+    });
+}
+
+/* Interactive Project Category Filters (All, AI/ML, Web Apps, Tools) */
+function initProjectFilters() {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.data-card');
+
+    if (!filterBtns.length || !cards.length) return;
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const filter = btn.getAttribute('data-filter');
+
+            cards.forEach(card => {
+                const cat = card.getAttribute('data-category');
+                if (filter === 'all' || cat === filter) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
     });
 }

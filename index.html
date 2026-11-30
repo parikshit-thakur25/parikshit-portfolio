@@ -419,203 +419,210 @@
 
         <!-- Projects Section -->
         <section id="projects" class="cyber-section">
-            <div class="section-header-simple">
-                <h2>Featured Engineering Systems</h2>
+            <div class="projects-header-row">
+                <div class="section-header-simple">
+                    <h2>Projects</h2>
+                    <span class="projects-meta-tag">// 6 REPOSITORIES</span>
+                </div>
+
+                <div class="filters-bar" id="filter-bar">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="ai">AI / ML</button>
+                    <button class="filter-btn" data-filter="web">Web Apps</button>
+                    <button class="filter-btn" data-filter="tool">Tools</button>
+                </div>
             </div>
 
-            <!-- Dual Grid: 2 Column Side-by-Side Systems with Boundaries -->
-            <div class="projects-dual-grid">
-
-                <!-- Flagship Project Card 1: CodeLens Studio -->
-                <div class="project-flagship-card codelens-card">
-                    <div class="project-top-meta">
-                        <div class="project-status-cluster">
-                            <span class="live-status-pill blue"><span class="pulse-dot"></span> LIVE ON VERCEL &amp; RENDER</span>
-                            <span class="project-type-tag">COMPILER IDE · REAL-TIME FLOWCHART · AST BIG-O</span>
-                        </div>
-                        <a href="https://github.com/parikshit-thakur25/CodeLens" target="_blank" class="external-link" title="Open GitHub Repository">↗</a>
+            <!-- Sleek Projects Grid (2 Pinned Horizontal Split Cards + 4 Compact Cards) -->
+            <div class="project-grid" id="project-grid">
+                
+                <!-- Pinned Project 1: CodeLens Studio (Horizontal Split) -->
+                <article class="data-card pinned cat-tool" data-category="tool">
+                    <div class="card-shot">
+                        <img src="codelens-ui.png" alt="CodeLens Studio Interface" width="640" height="400" loading="lazy">
                     </div>
-
-                    <div class="project-headline-block">
-                        <h3 class="project-title-large">CodeLens Studio</h3>
-                        <p class="project-subtitle-lead">
-                            High-Performance Multi-Language Online IDE with Real-Time Flowcharts &amp; Big-O Complexity Diagnostics
-                        </p>
-                    </div>
-
-                    <!-- Live Application Interface Showcase (Browser Mockup) -->
-                    <a href="https://codelens.parikshit07.tech" target="_blank" class="project-interface-preview blue-preview" title="Click to launch CodeLens Studio live IDE">
-                        <div class="interface-mockup-header">
-                            <div class="mockup-window-dots">
-                                <span class="mockup-dot red"></span>
-                                <span class="mockup-dot yellow"></span>
-                                <span class="mockup-dot green"></span>
+                    <div class="card-body">
+                        <div class="card-top">
+                            <div class="card-lang cat-tool">
+                                <span class="cat-dot"></span> Tools
+                                <span class="card-pin">📌 Top Project</span>
                             </div>
-                            <div class="mockup-address-bar">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                                <span>codelens.parikshit07.tech</span>
-                            </div>
-                            <span class="mockup-action-hint">Launch Studio ↗</span>
-                        </div>
-                        <div class="interface-image-wrapper">
-                            <img src="codelens-ui.png" alt="CodeLens Studio Live Interface — High-Performance Online IDE &amp; Algorithmic Complexity Diagnostics" class="interface-screenshot" loading="lazy">
-                            <div class="interface-overlay-badge">
-                                <span class="pulse-dot"></span>
-                                <span>Sub-Second Multi-Tier Sandbox</span>
+                            <div class="card-metrics">
+                                <span><i class="fa-solid fa-clock"></i> Active</span>
                             </div>
                         </div>
-                    </a>
-
-                    <!-- Engineering Metrics Strip -->
-                    <div class="metrics-strip">
-                        <div class="metric-chip">
-                            <span class="metric-val">&lt;100ms</span>
-                            <span class="metric-lbl">Execution Latency</span>
+                        <h3 class="card-title">CodeLens Studio</h3>
+                        <p class="card-desc">High-performance online IDE that turns Python, C, C++ &amp; Java into interactive flowcharts, runs with zero setup, and analyzes Big-O algorithmic complexity.</p>
+                        <div class="card-tags">
+                            <span class="card-tag">Python 3.12</span>
+                            <span class="card-tag">FastAPI</span>
+                            <span class="card-tag">React 19</span>
+                            <span class="card-tag">SVG Flowcharts</span>
+                            <span class="card-tag">Tree-Sitter</span>
+                            <span class="card-tag">+3</span>
                         </div>
-                        <div class="metric-chip">
-                            <span class="metric-val">Flowchart</span>
-                            <span class="metric-lbl">Living SVG Graph</span>
-                        </div>
-                        <div class="metric-chip">
-                            <span class="metric-val">AST Engine</span>
-                            <span class="metric-lbl">Tree-Sitter Big-O</span>
-                        </div>
-                        <div class="metric-chip">
-                            <span class="metric-val">4 Langs</span>
-                            <span class="metric-lbl">Python · C · C++ · Java</span>
-                        </div>
-                    </div>
-
-                    <!-- Technical Deep Dive -->
-                    <div class="project-specs-body">
-                        <div class="spec-point">
-                            <span class="spec-tag">PROBLEM CONTEXT</span>
-                            <p>Manual asymptotic (Big-O) analysis is error-prone, while standard compilers lack execution visualization. Learners struggle to grasp control flow branches, loops, and algorithmic time/space scaling.</p>
-                        </div>
-                        <div class="spec-point">
-                            <span class="spec-tag">SYSTEM ARCHITECTURE</span>
-                            <p>Engineered an asynchronous FastAPI + React 19 IDE featuring a real-time living SVG flowchart engine (loop preparation hexagons, exit circle junctions, decision diamonds) alongside AST/Tree-Sitter Big-O inference and a sub-second multi-language sandbox.</p>
+                        <div class="card-links">
+                            <a href="https://github.com/parikshit-thakur25/CodeLens" target="_blank" rel="noopener noreferrer" class="btn-card btn-source">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                &lt;source code&gt;
+                            </a>
+                            <a href="https://codelens.parikshit07.tech" target="_blank" rel="noopener noreferrer" class="btn-card btn-deploy">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                Live Demo
+                            </a>
                         </div>
                     </div>
+                </article>
 
-                    <!-- Tech Stack Pills -->
-                    <div class="tech-pills-row">
-                        <span class="tech-pill">Python 3.12</span>
-                        <span class="tech-pill">FastAPI</span>
-                        <span class="tech-pill">React 19</span>
-                        <span class="tech-pill">Monaco Editor</span>
-                        <span class="tech-pill">SVG Flowcharts</span>
-                        <span class="tech-pill">Tree-Sitter AST</span>
-                        <span class="tech-pill">GCC 13 / Java 21</span>
-                        <span class="tech-pill">Vercel &amp; Render</span>
+                <!-- Pinned Project 2: CardioVision AI (Horizontal Split) -->
+                <article class="data-card pinned cat-ai" data-category="ai">
+                    <div class="card-shot">
+                        <img src="cardiovision-ui.png" alt="CardioVision AI Interface" width="640" height="400" loading="lazy">
                     </div>
-
-                    <!-- Action Triggers -->
-                    <div class="project-actions-row">
-                        <a href="https://codelens.parikshit07.tech" target="_blank" class="btn-green-action">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                            <span>Live Demo ↗</span>
-                        </a>
-                        <a href="https://github.com/parikshit-thakur25/CodeLens" target="_blank" class="btn-outline-action">
-                            <span>&lt;source code&gt;</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Flagship Project Card 2: CardioVision AI -->
-                <div class="project-flagship-card cardiovision-card">
-                    <div class="project-top-meta">
-                        <div class="project-status-cluster">
-                            <span class="live-status-pill"><span class="pulse-dot"></span> LIVE ON RENDER</span>
-                            <span class="project-type-tag">CLINICAL MACHINE LEARNING · REST API</span>
-                        </div>
-                        <a href="https://github.com/parikshit-thakur25/heart-disease-prediction" target="_blank" class="external-link" title="Open GitHub Repository">↗</a>
-                    </div>
-
-                    <div class="project-headline-block">
-                        <h3 class="project-title-large">CardioVision AI</h3>
-                        <p class="project-subtitle-lead">
-                            Clinical Cardiovascular Risk Assessment &amp; Predictive Diagnostic Engine
-                        </p>
-                    </div>
-
-                    <!-- Live Application Interface Showcase (Browser Mockup) -->
-                    <a href="https://heart-disease-prediction-f37g.onrender.com" target="_blank" class="project-interface-preview" title="Click to launch CardioVision AI live app">
-                        <div class="interface-mockup-header">
-                            <div class="mockup-window-dots">
-                                <span class="mockup-dot red"></span>
-                                <span class="mockup-dot yellow"></span>
-                                <span class="mockup-dot green"></span>
+                    <div class="card-body">
+                        <div class="card-top">
+                            <div class="card-lang cat-ai">
+                                <span class="cat-dot"></span> AI / ML
+                                <span class="card-pin">📌 Top Project</span>
                             </div>
-                            <div class="mockup-address-bar">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                                <span>heart-disease-prediction-f37g.onrender.com</span>
-                            </div>
-                            <span class="mockup-action-hint">Launch Live Tool ↗</span>
-                        </div>
-                        <div class="interface-image-wrapper">
-                            <img src="cardiovision-ui.png" alt="CardioVision AI Live Interface — Clinical Diagnostic Intelligence and Cardiovascular Analytics" class="interface-screenshot" loading="lazy">
-                            <div class="interface-overlay-badge">
-                                <span class="pulse-dot"></span>
-                                <span>Interactive Patient Diagnostic Suite</span>
+                            <div class="card-metrics">
+                                <span><i class="fa-solid fa-clock"></i> Active</span>
                             </div>
                         </div>
-                    </a>
-
-                    <!-- Engineering Metrics Strip -->
-                    <div class="metrics-strip">
-                        <div class="metric-chip">
-                            <span class="metric-val">94.2%</span>
-                            <span class="metric-lbl">Validation Accuracy</span>
+                        <h3 class="card-title">CardioVision AI</h3>
+                        <p class="card-desc">Clinical cardiovascular disease risk assessment suite. Evaluates 13 biomarkers to predict cardiac anomalies with 94.2% validation accuracy.</p>
+                        <div class="card-tags">
+                            <span class="card-tag">Python</span>
+                            <span class="card-tag">Scikit-Learn</span>
+                            <span class="card-tag">Flask</span>
+                            <span class="card-tag">Pandas</span>
+                            <span class="card-tag">NumPy</span>
+                            <span class="card-tag">+2</span>
                         </div>
-                        <div class="metric-chip">
-                            <span class="metric-val">&lt;100ms</span>
-                            <span class="metric-lbl">Inference Latency</span>
-                        </div>
-                        <div class="metric-chip">
-                            <span class="metric-val">13</span>
-                            <span class="metric-lbl">Clinical Biomarkers</span>
-                        </div>
-                        <div class="metric-chip">
-                            <span class="metric-val">Zero</span>
-                            <span class="metric-lbl">Client Dependencies</span>
-                        </div>
-                    </div>
-
-                    <!-- Technical Deep Dive -->
-                    <div class="project-specs-body">
-                        <div class="spec-point">
-                            <span class="spec-tag">PROBLEM CONTEXT</span>
-                            <p>Cardiovascular disease detection requires immediate evaluation across complex clinical indicators (cholesterol, resting ECG, blood pressure, thallium stress). Manual calculations can delay early risk triage.</p>
-                        </div>
-                        <div class="spec-point">
-                            <span class="spec-tag">ML ARCHITECTURE &amp; PIPELINE</span>
-                            <p>Trained and cross-validated ensemble classification pipeline on clinical patient records (Cleveland Dataset). Encapsulated in a lightweight Python Flask microservice serving real-time probability scores via REST endpoints.</p>
+                        <div class="card-links">
+                            <a href="https://github.com/parikshit-thakur25/heart-disease-prediction" target="_blank" rel="noopener noreferrer" class="btn-card btn-source">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                &lt;source code&gt;
+                            </a>
+                            <a href="https://heart-disease-prediction-f37g.onrender.com" target="_blank" rel="noopener noreferrer" class="btn-card btn-deploy">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                Live Demo
+                            </a>
                         </div>
                     </div>
+                </article>
 
-                    <!-- Tech Stack Pills -->
-                    <div class="tech-pills-row">
-                        <span class="tech-pill">Python</span>
-                        <span class="tech-pill">Scikit-Learn</span>
-                        <span class="tech-pill">Flask</span>
-                        <span class="tech-pill">Pandas</span>
-                        <span class="tech-pill">NumPy</span>
-                        <span class="tech-pill">Render Cloud</span>
-                        <span class="tech-pill">REST API</span>
+                <!-- Project 3: HopeLine Engine (Compact Card) -->
+                <article class="data-card cat-web" data-category="web">
+                    <div class="card-shot no-shot">
+                        <span class="no-shot-label">// Emergency Triage REST API</span>
                     </div>
+                    <div class="card-body">
+                        <div class="card-top">
+                            <div class="card-lang cat-web"><span class="cat-dot"></span> Web Apps</div>
+                            <div class="card-metrics"><span><i class="fa-solid fa-code-branch"></i> Core</span></div>
+                        </div>
+                        <h3 class="card-title">HopeLine Engine</h3>
+                        <p class="card-desc">Emergency blood matching &amp; clinical triage engine connecting urgent patient requests with real-time donor availability.</p>
+                        <div class="card-tags">
+                            <span class="card-tag">Python</span>
+                            <span class="card-tag">FastAPI</span>
+                            <span class="card-tag">MongoDB</span>
+                            <span class="card-tag">REST API</span>
+                        </div>
+                        <div class="card-links">
+                            <a href="https://github.com/parikshit-thakur25" target="_blank" rel="noopener noreferrer" class="btn-card btn-source">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                &lt;source code&gt;
+                            </a>
+                        </div>
+                    </div>
+                </article>
 
-                    <!-- Action Triggers -->
-                    <div class="project-actions-row">
-                        <a href="https://heart-disease-prediction-f37g.onrender.com" target="_blank" class="btn-green-action">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                            <span>Live Demo ↗</span>
-                        </a>
-                        <a href="https://github.com/parikshit-thakur25/heart-disease-prediction" target="_blank" class="btn-outline-action">
-                            <span>&lt;source code&gt;</span>
-                        </a>
+                <!-- Project 4: C-Mastery Engine (Compact Card) -->
+                <article class="data-card cat-tool" data-category="tool">
+                    <div class="card-shot no-shot">
+                        <span class="no-shot-label">// Low-Level Memory &amp; Systems</span>
                     </div>
-                </div>
+                    <div class="card-body">
+                        <div class="card-top">
+                            <div class="card-lang cat-tool"><span class="cat-dot"></span> Tools</div>
+                            <div class="card-metrics"><span><i class="fa-solid fa-code"></i> C17</span></div>
+                        </div>
+                        <h3 class="card-title">C-Mastery Engine</h3>
+                        <p class="card-desc">Low-level systems programming suite: custom dynamic memory allocation, pointer arithmetic, linked buffers, and algorithmic primitives.</p>
+                        <div class="card-tags">
+                            <span class="card-tag">C</span>
+                            <span class="card-tag">GCC 13</span>
+                            <span class="card-tag">Memory Ops</span>
+                            <span class="card-tag">Pointers</span>
+                        </div>
+                        <div class="card-links">
+                            <a href="https://github.com/parikshit-thakur25/c-programming" target="_blank" rel="noopener noreferrer" class="btn-card btn-source">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                &lt;source code&gt;
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 5: LeetCode DSA Vault (Compact Card) -->
+                <article class="data-card cat-tool" data-category="tool">
+                    <div class="card-shot no-shot">
+                        <span class="no-shot-label">// Asymptotic Optimizations</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-top">
+                            <div class="card-lang cat-tool"><span class="cat-dot"></span> Tools</div>
+                            <div class="card-metrics"><span><i class="fa-solid fa-code-fork"></i> DSA</span></div>
+                        </div>
+                        <h3 class="card-title">LeetCode DSA Vault</h3>
+                        <p class="card-desc">Curated solutions and asymptotic benchmarks for complex algorithmic challenges across graphs, dynamic programming, and heaps.</p>
+                        <div class="card-tags">
+                            <span class="card-tag">C++20</span>
+                            <span class="card-tag">Python</span>
+                            <span class="card-tag">Algorithms</span>
+                            <span class="card-tag">Big-O</span>
+                        </div>
+                        <div class="card-links">
+                            <a href="https://github.com/parikshit-thakur25/LEETCODE-DSA" target="_blank" rel="noopener noreferrer" class="btn-card btn-source">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                &lt;source code&gt;
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 6: Links Hub (Compact Card) -->
+                <article class="data-card cat-web" data-category="web">
+                    <div class="card-shot no-shot">
+                        <span class="no-shot-label">// parikshit07.tech</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-top">
+                            <div class="card-lang cat-web"><span class="cat-dot"></span> Web Apps</div>
+                            <div class="card-metrics"><span><i class="fa-solid fa-globe"></i> Live</span></div>
+                        </div>
+                        <h3 class="card-title">Developer Hub</h3>
+                        <p class="card-desc">Personal developer portal, interactive CLI terminal, and verified project deployment directory with SSL edge routing.</p>
+                        <div class="card-tags">
+                            <span class="card-tag">JavaScript</span>
+                            <span class="card-tag">CSS3</span>
+                            <span class="card-tag">GitHub Pages</span>
+                            <span class="card-tag">Cloudflare</span>
+                        </div>
+                        <div class="card-links">
+                            <a href="https://github.com/parikshit-thakur25/parikshit-portfolio" target="_blank" rel="noopener noreferrer" class="btn-card btn-source">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                &lt;source code&gt;
+                            </a>
+                            <a href="https://parikshit07.tech" target="_blank" rel="noopener noreferrer" class="btn-card btn-deploy">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                Live Demo
+                            </a>
+                        </div>
+                    </div>
+                </article>
 
             </div>
         </section>
