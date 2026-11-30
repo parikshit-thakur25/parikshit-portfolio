@@ -1276,69 +1276,35 @@ body {
     background: #a78bfa;
 }
 
-/* Horizontal Split Cards on Large Desktop Screens (Screenshot Left, Body Right) */
-@media (min-width: 1100px) {
-    .data-card {
-        display: flex;
-        flex-direction: row;
-    }
-
-    .data-card .card-shot {
-        flex: 0 0 45%;
-        aspect-ratio: auto;
-        min-height: 260px;
-        border-bottom: 0;
-        border-right: 1px solid #1f2229;
-    }
-
-    .data-card .card-body {
-        flex: 0 0 55%;
-        padding: 1.25rem 1.35rem;
-    }
-
-    .data-card .card-title {
-        font-size: 1.2rem;
-    }
-
-    .data-card .card-desc {
-        font-size: 0.86rem;
-    }
+/* Vertical Card Layout (Shows Full 16:9 Uncropped UI Showcase) */
+.data-card {
+    display: flex;
+    flex-direction: column;
 }
 
-@media (max-width: 1099px) {
-    .data-card {
-        display: flex;
-        flex-direction: column;
-    }
-
-    .data-card .card-shot {
-        width: 100%;
-        aspect-ratio: 16 / 10;
-        border-bottom: 1px solid #1f2229;
-        border-right: 0;
-    }
-
-    .data-card .card-body {
-        padding: 1.3rem;
-    }
-}
-
-/* Exclusive Top Project Card Accent (CodeLens Studio on Top) */
+/* Exclusive Top Project Card Accent (Raahi360 Featured on Top) */
 .data-card.pinned {
-    border-color: rgba(56, 189, 248, 0.32);
-    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.55), 0 0 40px rgba(56, 189, 248, 0.08);
+    border-color: rgba(56, 189, 248, 0.38);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.65), 0 0 35px rgba(56, 189, 248, 0.12);
 }
 
 .data-card.pinned::before {
     opacity: 1;
 }
 
+@media (min-width: 900px) {
+    .data-card.pinned {
+        grid-column: 1 / -1;
+    }
+}
+
 /* Screenshot Thumbnail Frame */
 .card-shot {
     position: relative;
     overflow: hidden;
-    aspect-ratio: 16 / 10;
-    background: #090a0c;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #060913;
     border-bottom: 1px solid #1f2229;
 }
 
@@ -1346,13 +1312,13 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: left top;
+    object-position: center;
     display: block;
     transition: transform 0.4s ease;
 }
 
 .data-card:hover .card-shot img {
-    transform: scale(1.03);
+    transform: scale(1.02);
 }
 
 .card-shot.no-shot {
