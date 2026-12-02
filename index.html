@@ -49,7 +49,6 @@
         <div class="splash-content">
             <div class="splash-text-wrapper">
                 <span id="splashText" class="splash-handwriting-text"></span>
-                <span class="splash-cursor">|</span>
             </div>
             <p class="splash-subtitle" id="splashSubtitle">// Parikshit Thakur • parikshit07.tech</p>
         </div>
@@ -86,22 +85,11 @@
                     <span class="hero-shuffle-word" data-text="Thakur">Thakur</span><span class="dot-accent">.</span>
                 </h1>
 
-                <!-- Terminal Widget (Interactive Developer CLI) -->
-                <div class="cyber-terminal-card">
-                    <div class="terminal-header-bar">
-                        <div class="terminal-window-buttons">
-                            <span class="term-dot close"></span>
-                            <span class="term-dot minimize"></span>
-                            <span class="term-dot expand"></span>
-                        </div>
-                        <span class="terminal-title-text">parikshit@portfolio:~ (bash)</span>
-                        <span class="terminal-badge-live">● LIVE</span>
-                    </div>
+                <!-- Borderless Live Terminal (Blends into background) -->
+                <div class="cyber-terminal-card borderless-terminal">
                     <div class="terminal-body" id="terminalOutput">
-                        <p class="term-line"><span class="term-prompt">parikshit@local:~$</span> whoami</p>
-                        <p class="term-response">&gt; B.Tech CSE (AI &amp; DS) @ Graphic Era (Deemed to be University)</p>
-                        <p class="term-line"><span class="term-prompt">parikshit@local:~$</span> execute --profile</p>
-                        <p class="term-response green">&gt; Building full-stack web applications &amp; ML diagnostic systems.</p>
+                        <p class="term-line"><span class="term-prompt">parikshit@local:~$</span> <span id="liveTerminalCmd"></span><span class="term-live-cursor" id="liveTerminalCursor"></span></p>
+                        <p class="term-response blue" id="liveTerminalResp"></p>
                     </div>
                     <div class="terminal-input-row">
                         <span class="term-prompt">parikshit@local:~$</span>
@@ -109,19 +97,25 @@
                     </div>
                 </div>
 
-                <!-- Action Buttons Row -->
+                <!-- Action Buttons Row with Live Animated Borders -->
                 <div class="hero-actions-row">
-                    <a href="#projects" class="btn-white-action">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                        <span>View Projects</span>
+                    <a href="#projects" class="btn-live-border btn-live-primary">
+                        <span class="btn-inner">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            <span>View Projects</span>
+                        </span>
                     </a>
-                    <a href="#contact" class="btn-outline-action">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                        <span>Contact Me</span>
+                    <a href="#contact" class="btn-live-border">
+                        <span class="btn-inner">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            <span>Contact Me</span>
+                        </span>
                     </a>
-                    <a href="resume.pdf" target="_blank" class="btn-outline-action">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
-                        <span>Resume ↗</span>
+                    <a href="resume.pdf" target="_blank" class="btn-live-border">
+                        <span class="btn-inner">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+                            <span>Resume ↗</span>
+                        </span>
                     </a>
                 </div>
 
@@ -142,18 +136,9 @@
                 </div>
             </div>
 
-            <!-- Featured Top Project: Raahi360 (3D Parallax Perspective Card) -->
+            <!-- Featured Top Project: Raahi360 (Borderless Seamless Preview) -->
             <a href="https://raahi360.parikshit07.tech" target="_blank" rel="noopener noreferrer" class="hero-preview" id="hero-preview" aria-label="Featured project: Raahi360 (opens live demo)">
-                <div class="preview-frame">
-                    <div class="preview-bar">
-                        <span class="preview-dots">
-                            <i class="dot-red"></i>
-                            <i class="dot-yellow"></i>
-                            <i class="dot-green"></i>
-                        </span>
-                        <span class="preview-url">raahi360.parikshit07.tech</span>
-                        <span class="preview-chip">LIVE DEMO ↗</span>
-                    </div>
+                <div class="preview-frame borderless-preview-frame">
                     <div class="preview-img-container">
                         <img src="raahi360-ui.png" alt="Raahi360 Live Travel Intelligence Interface" class="preview-img" width="1024" height="576" loading="eager">
                     </div>

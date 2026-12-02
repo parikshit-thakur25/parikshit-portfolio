@@ -14,6 +14,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Typewriter Greeting
     initTypewriterGreeting();
 
+    // Live Auto-Typing & Erasing Hero Terminal Loop
+    initLiveTerminalLoop();
+
     // 3D Parallax Tilt for Featured Top Project (CodeLens Studio)
     initHeroPreview3DCard();
 
@@ -186,9 +189,9 @@ function initLiveAmbientBackground() {
         draw() {
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(16, 185, 129, ${this.baseAlpha * 0.75})`;
-            ctx.shadowBlur = 10;
-            ctx.shadowColor = '#10b981';
+            ctx.fillStyle = `rgba(0, 180, 255, ${this.baseAlpha * 0.8})`;
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = '#00b4ff';
             ctx.fill();
         }
     }
@@ -197,46 +200,53 @@ function initLiveAmbientBackground() {
         particles.push(new Particle());
     }
 
+    let scrollOffset = window.scrollY || 0;
+    window.addEventListener('scroll', () => {
+        scrollOffset = window.scrollY || 0;
+    }, { passive: true });
+
     function animate(timestamp) {
         ctx.clearRect(0, 0, width, height);
 
         const time = timestamp || performance.now();
 
         // Smooth lerp damping to follow mouse direction fluidly
-        currentParallaxX += (targetParallaxX - currentParallaxX) * 0.06;
-        currentParallaxY += (targetParallaxY - currentParallaxY) * 0.06;
+        currentParallaxX += (targetParallaxX - currentParallaxX) * 0.07;
+        currentParallaxY += (targetParallaxY - currentParallaxY) * 0.07;
 
-        // Subtle parallax movement in mouse direction with multi-layer depth
+        const scrollShiftY = scrollOffset * 0.06;
+
+        // Subtle parallax movement in mouse direction + scroll with multi-layer depth
         if (orb1) {
-            const o1x = currentParallaxX * 0.08 + Math.sin(time * 0.0008) * 18;
-            const o1y = currentParallaxY * 0.08 + Math.cos(time * 0.001) * 15;
+            const o1x = currentParallaxX * 0.09 + Math.sin(time * 0.0008) * 18;
+            const o1y = currentParallaxY * 0.09 - scrollShiftY * 0.5 + Math.cos(time * 0.001) * 15;
             orb1.style.transform = `translate3d(${o1x}px, ${o1y}px, 0)`;
         }
         if (orb2) {
-            const o2x = currentParallaxX * 0.05 + Math.cos(time * 0.0007) * 16;
-            const o2y = currentParallaxY * 0.05 + Math.sin(time * 0.0009) * 18;
+            const o2x = currentParallaxX * 0.06 + Math.cos(time * 0.0007) * 16;
+            const o2y = currentParallaxY * 0.06 - scrollShiftY * 0.35 + Math.sin(time * 0.0009) * 18;
             orb2.style.transform = `translate3d(${o2x}px, ${o2y}px, 0)`;
         }
         if (orb3) {
-            const o3x = currentParallaxX * 0.11 + Math.sin(time * 0.0011) * 20;
-            const o3y = currentParallaxY * 0.11 + Math.cos(time * 0.0012) * 20;
+            const o3x = currentParallaxX * 0.12 + Math.sin(time * 0.0011) * 20;
+            const o3y = currentParallaxY * 0.12 - scrollShiftY * 0.7 + Math.cos(time * 0.0012) * 20;
             orb3.style.transform = `translate3d(${o3x}px, ${o3y}px, 0)`;
         }
         if (grid) {
-            const gx = currentParallaxX * 0.02;
-            const gy = currentParallaxY * 0.02;
+            const gx = currentParallaxX * 0.045 + Math.sin(time * 0.0004) * 6;
+            const gy = currentParallaxY * 0.045 - (scrollOffset * 0.08) % 36;
             grid.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
         }
         // Canvas movement in mouse direction
-        const cx = currentParallaxX * 0.035;
-        const cy = currentParallaxY * 0.035;
+        const cx = currentParallaxX * 0.05;
+        const cy = currentParallaxY * 0.05;
         canvas.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
 
-        // Ambient luminous mouse cursor spotlight aura (Terminal Emerald & Cyan)
+        // Ambient luminous mouse cursor spotlight aura (Electric Blue)
         if (mouse.x !== null && mouse.y !== null) {
-            const aura = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 200);
-            aura.addColorStop(0, 'rgba(16, 185, 129, 0.09)');
-            aura.addColorStop(0.5, 'rgba(56, 189, 248, 0.03)');
+            const aura = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 220);
+            aura.addColorStop(0, 'rgba(0, 180, 255, 0.12)');
+            aura.addColorStop(0.5, 'rgba(56, 189, 248, 0.04)');
             aura.addColorStop(1, 'transparent');
             ctx.fillStyle = aura;
             ctx.fillRect(0, 0, width, height);
@@ -249,13 +259,13 @@ function initLiveAmbientBackground() {
                 const dy = particles[i].y - particles[j].y;
                 const dist = Math.hypot(dx, dy);
 
-                if (dist < 120) {
-                    const alpha = (1 - dist / 120) * 0.3;
+                if (dist < 125) {
+                    const alpha = (1 - dist / 125) * 0.34;
                     ctx.beginPath();
                     ctx.moveTo(particles[i].x, particles[i].y);
                     ctx.lineTo(particles[j].x, particles[j].y);
-                    ctx.strokeStyle = `rgba(16, 185, 129, ${alpha})`;
-                    ctx.lineWidth = 0.8;
+                    ctx.strokeStyle = `rgba(0, 180, 255, ${alpha})`;
+                    ctx.lineWidth = 0.85;
                     ctx.stroke();
                 }
             }
@@ -294,12 +304,12 @@ function initIntroSplash() {
         setTimeout(triggerHeroNameShuffle, 150);
     }
 
-    // Safety timeout: dismisses automatically within 3.2s so it's smooth and never stalls
+    // Safety timeout: dismisses automatically within 4.5s so it's unhurried and never stalls
     setTimeout(() => {
         if (!hasExited) {
             exitSplash();
         }
-    }, 3200);
+    }, 4500);
 
     if (skipSplashBtn) {
         skipSplashBtn.addEventListener('click', (e) => {
@@ -317,9 +327,9 @@ function initIntroSplash() {
         }
     });
 
-    const phrase = "hello";
+    const phrase = "Hello";
     let charIdx = 0;
-    const typeSpeed = 100;
+    const typeSpeed = 240;
 
     function typeHello() {
         if (hasExited) return;
@@ -328,12 +338,12 @@ function initIntroSplash() {
             charIdx++;
             setTimeout(typeHello, typeSpeed);
         } else {
-            // Once "hello" is fully typed, pause gracefully, then reveal main interface!
-            setTimeout(exitSplash, 650);
+            // Once "Hello" is fully typed, pause gracefully, then reveal main interface!
+            setTimeout(exitSplash, 1100);
         }
     }
 
-    setTimeout(typeHello, 280);
+    setTimeout(typeHello, 380);
 }
 
 /* Live Matrix / Cyber Text-Shuffling for "Parikshit Thakur" */
@@ -513,4 +523,83 @@ function initProjectFilters() {
             });
         });
     });
+}
+
+/* Live Auto-Typing & Erasing Terminal Loop */
+function initLiveTerminalLoop() {
+    const cmdEl = document.getElementById('liveTerminalCmd');
+    const respEl = document.getElementById('liveTerminalResp');
+    if (!cmdEl || !respEl) return;
+
+    const sequences = [
+        {
+            cmd: 'whoami',
+            resp: '> B.Tech CSE (AI & DS) @ Graphic Era University'
+        },
+        {
+            cmd: 'execute --profile',
+            resp: '> Building full-stack systems & ML diagnostic tools.'
+        },
+        {
+            cmd: 'launch --featured raahi360',
+            resp: '> Raahi360: AI Travel Intelligence & Live Weather Telemetry.'
+        },
+        {
+            cmd: 'stack --core',
+            resp: '> Python · FastAPI · React · TypeScript · Node.js · C++'
+        }
+    ];
+
+    let seqIdx = 0;
+    let cmdCharIdx = 0;
+    let respCharIdx = 0;
+    let phase = 'typing-cmd';
+
+    function tick() {
+        const current = sequences[seqIdx];
+
+        if (phase === 'typing-cmd') {
+            if (cmdCharIdx < current.cmd.length) {
+                cmdCharIdx++;
+                cmdEl.textContent = current.cmd.slice(0, cmdCharIdx);
+                setTimeout(tick, 65);
+            } else {
+                phase = 'typing-resp';
+                setTimeout(tick, 220);
+            }
+        } else if (phase === 'typing-resp') {
+            if (respCharIdx < current.resp.length) {
+                respCharIdx++;
+                respEl.textContent = current.resp.slice(0, respCharIdx);
+                setTimeout(tick, 26);
+            } else {
+                phase = 'pause';
+                setTimeout(tick, 1800);
+            }
+        } else if (phase === 'pause') {
+            phase = 'erasing-resp';
+            setTimeout(tick, 40);
+        } else if (phase === 'erasing-resp') {
+            if (respCharIdx > 0) {
+                respCharIdx = Math.max(0, respCharIdx - 2);
+                respEl.textContent = current.resp.slice(0, respCharIdx);
+                setTimeout(tick, 18);
+            } else {
+                phase = 'erasing-cmd';
+                setTimeout(tick, 120);
+            }
+        } else if (phase === 'erasing-cmd') {
+            if (cmdCharIdx > 0) {
+                cmdCharIdx--;
+                cmdEl.textContent = current.cmd.slice(0, cmdCharIdx);
+                setTimeout(tick, 38);
+            } else {
+                seqIdx = (seqIdx + 1) % sequences.length;
+                phase = 'typing-cmd';
+                setTimeout(tick, 350);
+            }
+        }
+    }
+
+    setTimeout(tick, 600);
 }
