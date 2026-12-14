@@ -157,9 +157,9 @@ function initLiveAmbientBackground() {
     });
 
     const particles = [];
-    const particleCount = Math.min(Math.floor(window.innerWidth / 22), 55);
+    const particleCount = Math.min(Math.floor(window.innerWidth / 15), 85);
 
-    const mouse = { x: null, y: null, radius: 160 };
+    const mouse = { x: null, y: null, radius: 190 };
     let targetParallaxX = 0;
     let targetParallaxY = 0;
     let currentParallaxX = 0;
@@ -193,34 +193,33 @@ function initLiveAmbientBackground() {
         }
 
         update() {
-            // Particle velocity with subtle drift following mouse direction
-            this.x += this.vx + (currentParallaxX * 0.0012);
-            this.y += this.vy + (currentParallaxY * 0.0012);
+            // Particle velocity with live directional drift following mouse movement
+            this.x += this.vx + (currentParallaxX * 0.0022);
+            this.y += this.vy + (currentParallaxY * 0.0022);
 
             if (this.x < 0) this.x = width;
             if (this.x > width) this.x = 0;
             if (this.y < 0) this.y = height;
             if (this.y > height) this.y = 0;
 
-            // Interactive mouse repulsion/aura
+            // Gentle magnetic web pull toward cursor so the web moves with the pointer
             if (mouse.x !== null && mouse.y !== null) {
                 const dx = mouse.x - this.x;
                 const dy = mouse.y - this.y;
                 const dist = Math.hypot(dx, dy);
-                if (dist < mouse.radius) {
+                if (dist < mouse.radius && dist > 35) {
                     const force = (mouse.radius - dist) / mouse.radius;
-                    this.x -= (dx / dist) * force * 1.5;
-                    this.y -= (dy / dist) * force * 1.5;
+                    this.x += (dx / dist) * force * 0.65;
+                    this.y += (dy / dist) * force * 0.65;
                 }
             }
         }
 
         draw() {
             ctx.beginPath();
-            ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(0, 180, 255, ${this.baseAlpha * 0.8})`;
-            ctx.shadowBlur = 12;
-            ctx.shadowColor = '#00b4ff';
+            ctx.arc(this.x, this.y, this.radius * 0.85, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(110, 125, 145, ${this.baseAlpha * 0.48})`;
+            ctx.shadowBlur = 0;
             ctx.fill();
         }
     }
@@ -271,30 +270,46 @@ function initLiveAmbientBackground() {
         const cy = currentParallaxY * 0.05;
         canvas.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
 
-        // Ambient luminous mouse cursor spotlight aura (Electric Blue)
+        // Subtle dark cursor aura
         if (mouse.x !== null && mouse.y !== null) {
-            const aura = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 220);
-            aura.addColorStop(0, 'rgba(0, 180, 255, 0.12)');
-            aura.addColorStop(0.5, 'rgba(56, 189, 248, 0.04)');
+            const aura = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 240);
+            aura.addColorStop(0, 'rgba(0, 180, 255, 0.07)');
+            aura.addColorStop(0.5, 'rgba(15, 23, 42, 0.05)');
             aura.addColorStop(1, 'transparent');
             ctx.fillStyle = aura;
             ctx.fillRect(0, 0, width, height);
         }
 
-        // Draw particle constellation connections
+        // Draw blackish/dark web mesh connections between nodes
         for (let i = 0; i < particles.length; i++) {
             for (let j = i + 1; j < particles.length; j++) {
                 const dx = particles[i].x - particles[j].x;
                 const dy = particles[i].y - particles[j].y;
                 const dist = Math.hypot(dx, dy);
 
-                if (dist < 125) {
-                    const alpha = (1 - dist / 125) * 0.34;
+                if (dist < 155) {
+                    const alpha = (1 - dist / 155) * 0.28;
                     ctx.beginPath();
                     ctx.moveTo(particles[i].x, particles[i].y);
                     ctx.lineTo(particles[j].x, particles[j].y);
-                    ctx.strokeStyle = `rgba(0, 180, 255, ${alpha})`;
-                    ctx.lineWidth = 0.85;
+                    ctx.strokeStyle = `rgba(95, 110, 130, ${alpha})`;
+                    ctx.lineWidth = 0.8;
+                    ctx.stroke();
+                }
+            }
+
+            // Live cursor-to-web threads so the web actively follows & connects to cursor
+            if (mouse.x !== null && mouse.y !== null) {
+                const mdx = mouse.x - particles[i].x;
+                const mdy = mouse.y - particles[i].y;
+                const mdist = Math.hypot(mdx, mdy);
+                if (mdist < mouse.radius) {
+                    const mAlpha = (1 - mdist / mouse.radius) * 0.42;
+                    ctx.beginPath();
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(mouse.x, mouse.y);
+                    ctx.strokeStyle = `rgba(0, 180, 255, ${mAlpha})`;
+                    ctx.lineWidth = 0.9;
                     ctx.stroke();
                 }
             }
