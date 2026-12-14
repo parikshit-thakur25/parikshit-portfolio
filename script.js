@@ -36,8 +36,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // Project Category Filter Handler
     initProjectFilters();
 
-    // Copy Email Button
+    // Clickable Skill -> Project Card Navigation
+    initSkillProjectLinks();
+
+    // Interactive Case Study Modals
+    initCaseStudyModal();
+
+    // Copy Email Button & Toast
     const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const copyToast = document.getElementById('copyToast');
 
     // Cyber Terminal Elements
     const terminalInput = document.getElementById('terminalInput');
@@ -48,11 +55,20 @@ document.addEventListener('DOMContentLoaded', () => {
         copyEmailBtn.addEventListener('click', () => {
             const email = copyEmailBtn.getAttribute('data-email');
             navigator.clipboard.writeText(email).then(() => {
-                const originalText = copyEmailBtn.textContent;
-                copyEmailBtn.textContent = 'Copied! ✅';
-                setTimeout(() => {
-                    copyEmailBtn.textContent = originalText;
-                }, 2000);
+                const labelSpan = copyEmailBtn.querySelector('span');
+                if (labelSpan) {
+                    const original = labelSpan.textContent;
+                    labelSpan.textContent = 'Copied!';
+                    setTimeout(() => {
+                        labelSpan.textContent = original;
+                    }, 2000);
+                }
+                if (copyToast) {
+                    copyToast.classList.add('is-visible');
+                    setTimeout(() => {
+                        copyToast.classList.remove('is-visible');
+                    }, 2400);
+                }
             });
         });
     }
@@ -615,4 +631,232 @@ function initLiveTerminalLoop() {
     }
 
     setTimeout(tick, 600);
+}
+
+/* Clickable Skill Pills -> Smooth Scroll & Highlight Target Project Card */
+function initSkillProjectLinks() {
+    const pills = document.querySelectorAll('.skill-pill');
+    if (!pills.length) return;
+
+    function resolveTargetId(text) {
+        const lower = text.toLowerCase();
+        if (lower.includes('raahi360')) return 'project-raahi360';
+        if (lower.includes('codelens')) return 'project-codelens';
+        if (lower.includes('cardiovision')) return 'project-cardiovision';
+        return null;
+    }
+
+    function navigateToProject(targetId) {
+        const card = document.getElementById(targetId);
+        if (!card) return;
+
+        // Ensure 'All' filter is active if card is currently filtered out
+        const allFilterBtn = document.querySelector('.filter-btn[data-filter="all"]');
+        if (allFilterBtn && card.style.display === 'none') {
+            allFilterBtn.click();
+        }
+
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.remove('is-highlighted');
+        void card.offsetWidth;
+        card.classList.add('is-highlighted');
+        setTimeout(() => {
+            card.classList.remove('is-highlighted');
+        }, 1800);
+    }
+
+    pills.forEach(pill => {
+        const targetId = resolveTargetId(pill.textContent);
+        if (!targetId) return;
+
+        pill.classList.add('is-project-link');
+        pill.setAttribute('role', 'button');
+        pill.setAttribute('tabindex', '0');
+        pill.setAttribute('title', `Jump to ${pill.textContent.trim()} project card`);
+
+        pill.addEventListener('click', () => navigateToProject(targetId));
+        pill.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                navigateToProject(targetId);
+            }
+        });
+    });
+}
+
+/* Interactive Case Study Modal for Flagship Projects */
+function initCaseStudyModal() {
+    const modal = document.getElementById('caseStudyModal');
+    if (!modal) return;
+
+    const dialog = modal.querySelector('.case-study-dialog');
+    const closeBtn = document.getElementById('caseStudyCloseBtn');
+    const titleEl = document.getElementById('caseStudyTitle');
+    const kickerEl = document.getElementById('caseStudyKicker');
+    const archFlowEl = document.getElementById('csArchFlow');
+    const highlightsEl = document.getElementById('csHighlights');
+    const bugBoxEl = document.getElementById('csBugBox');
+    const metricsGridEl = document.getElementById('csMetricsGrid');
+    const demoImgEl = document.getElementById('csDemoImg');
+    const demoCaptionEl = document.getElementById('csDemoCaption');
+    const liveLinkEl = document.getElementById('csLiveLink');
+    const repoLinkEl = document.getElementById('csRepoLink');
+    const tabBtns = modal.querySelectorAll('.cs-tab');
+    const overviewPanel = document.getElementById('caseStudyOverviewPanel');
+    const demoPanel = document.getElementById('caseStudyDemoPanel');
+
+    const CASE_STUDIES = {
+        raahi360: {
+            kicker: '/CASE_STUDY · AI TRAVEL INTELLIGENCE',
+            title: 'Raahi360',
+            arch: ['React 18 + TypeScript UI', 'FastAPI Async Router', 'Open-Meteo Telemetry API', 'Fog & Suitability Scorer'],
+            highlights: [
+                'Aggregates live weather, visibility, and elevation data across 40+ Indian destinations in 16 states.',
+                'Computes multi-profile travel suitability scores (solo, family, adventure) with dynamic fog-risk modeling.',
+                'In-memory TTL caching reduces redundant Open-Meteo API calls and keeps destination searches snappy.'
+            ],
+            bug: {
+                problem: 'Rapid origin/destination filter changes fired overlapping weather requests, causing stale scores to overwrite newer results.',
+                cause: 'Async responses resolved out of order without request cancellation.',
+                fix: 'Added AbortController cancellation on superseded frontend fetches and normalized backend telemetry schemas.'
+            },
+            metrics: [
+                { val: '40+', lbl: 'Destinations Covered' },
+                { val: '16 States', lbl: 'Live Telemetry Grid' },
+                { val: '<300ms', lbl: 'Cached API Response' }
+            ],
+            img: 'raahi360-ui.png',
+            caption: 'Raahi360 live travel intelligence dashboard with suitability scoring and interactive Leaflet map. (Render free-tier backend may take ~30s on cold start.)',
+            liveUrl: 'https://raahi360.parikshit07.tech',
+            repoUrl: 'https://github.com/parikshit-thakur25/raahi360'
+        },
+        codelens: {
+            kicker: '/CASE_STUDY · MULTI-LANGUAGE COMPILER IDE',
+            title: 'CodeLens Studio',
+            arch: ['React 19 Editor UI', 'FastAPI Execution API', 'Python AST / Tree-Sitter', '3-Tier Sandbox Runner'],
+            highlights: [
+                'Parses Python, C, C++, and Java source into AST nodes to generate live interactive SVG execution flowcharts.',
+                'Estimates static Big-O time & space complexity by inspecting loop nesting and recursion depth.',
+                '3-tier execution fallback (local subprocess, Judge0 CE, Wandbox) keeps code execution resilient.'
+            ],
+            bug: {
+                problem: 'Nested loops with early break/return statements miscalculated worst-case Big-O complexity and broke SVG edge routing.',
+                cause: 'AST visitor only counted loop depth without tracking control-flow exits.',
+                fix: 'Refactored control-flow graph traversal to track branch termination nodes and clamp SVG node coordinates.'
+            },
+            metrics: [
+                { val: '4 Langs', lbl: 'Python · C · C++ · Java' },
+                { val: '<100ms', lbl: 'AST & Flowchart Parse' },
+                { val: '3-Tier', lbl: 'Sandboxed Execution' }
+            ],
+            img: 'codelens-ui.png',
+            caption: 'CodeLens Studio splitting live code execution with automated SVG flowchart generation and Big-O diagnostics.',
+            liveUrl: 'https://codelens.parikshit07.tech',
+            repoUrl: 'https://github.com/parikshit-thakur25/CodeLens'
+        },
+        cardiovision: {
+            kicker: '/CASE_STUDY · CLINICAL ML DIAGNOSTICS',
+            title: 'CardioVision AI',
+            arch: ['HTML/CSS Clinical Form', 'Flask Inference Server', 'StandardScaler Pipeline', 'Scikit-Learn Classifier'],
+            highlights: [
+                'Evaluates 13 clinical biomarkers (age, cholesterol, resting ECG, ST depression, etc.) in real time.',
+                'Applies the exact training-time StandardScaler transformation before model inference to prevent feature drift.',
+                'Returns instant risk probability with clear clinical threshold indicators.'
+            ],
+            bug: {
+                problem: 'Live predictions differed from notebook validation accuracy when deployed on Render.',
+                cause: 'Raw user inputs were passed directly to the classifier without fitting/loading the persisted scaler.',
+                fix: 'Serialized both the scaler and trained model together in the inference pipeline and validated input ranges.'
+            },
+            metrics: [
+                { val: '94.2%', lbl: 'Validation Accuracy' },
+                { val: '13', lbl: 'Clinical Biomarkers' },
+                { val: '<100ms', lbl: 'Model Inference' }
+            ],
+            img: 'cardiovision-ui.png',
+            caption: 'CardioVision AI biomarker input and risk assessment interface. (Hosted on Render free tier — ~30s cold start if asleep.)',
+            liveUrl: 'https://heart-disease-prediction-f37g.onrender.com',
+            repoUrl: 'https://github.com/parikshit-thakur25/heart-disease-prediction'
+        }
+    };
+
+    let lastFocusedEl = null;
+
+    function setActiveTab(tabName) {
+        tabBtns.forEach(btn => {
+            const isActive = btn.getAttribute('data-cs-tab') === tabName;
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-selected', String(isActive));
+        });
+        overviewPanel.hidden = tabName !== 'overview';
+        demoPanel.hidden = tabName !== 'demo';
+    }
+
+    function openModal(key) {
+        const data = CASE_STUDIES[key];
+        if (!data) return;
+
+        lastFocusedEl = document.activeElement;
+        kickerEl.textContent = data.kicker;
+        titleEl.textContent = data.title;
+
+        archFlowEl.innerHTML = data.arch
+            .map((node, i) => `<span class="cs-arch-node">${node}</span>${i < data.arch.length - 1 ? '<span class="cs-arch-arrow">→</span>' : ''}`)
+            .join('');
+
+        highlightsEl.innerHTML = data.highlights.map(item => `<li>${item}</li>`).join('');
+
+        bugBoxEl.innerHTML = `
+            <div><strong>Problem:</strong> ${data.bug.problem}</div>
+            <div><strong>Root Cause:</strong> ${data.bug.cause}</div>
+            <div><strong>Fix:</strong> ${data.bug.fix}</div>
+        `;
+
+        metricsGridEl.innerHTML = data.metrics
+            .map(m => `<div class="cs-metric-badge"><span class="cs-metric-val">${m.val}</span><span class="cs-metric-lbl">${m.lbl}</span></div>`)
+            .join('');
+
+        demoImgEl.src = data.img;
+        demoImgEl.alt = `${data.title} Demo Preview`;
+        demoCaptionEl.textContent = data.caption;
+        liveLinkEl.href = data.liveUrl;
+        repoLinkEl.href = data.repoUrl;
+
+        setActiveTab('overview');
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (dialog) dialog.focus();
+    }
+
+    function closeModal() {
+        if (modal.hidden) return;
+        modal.hidden = true;
+        document.body.style.overflow = '';
+        if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+            lastFocusedEl.focus();
+        }
+    }
+
+    document.querySelectorAll('[data-case-study]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            openModal(btn.getAttribute('data-case-study'));
+        });
+    });
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            setActiveTab(btn.getAttribute('data-cs-tab'));
+        });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.querySelectorAll('[data-close-modal]').forEach(el => {
+        el.addEventListener('click', closeModal);
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.hidden) {
+            closeModal();
+        }
+    });
 }

@@ -78,20 +78,21 @@
         <!-- Hero Section (Two-Column Layout: Profile Info + Top Featured Project Preview) -->
         <section id="hero" class="hero-section">
             <div class="hero-main">
+                <div class="hero-status-pill">
+                    <span class="status-pulse-dot" aria-hidden="true"></span>
+                    <span>Available for SWE / Full-Stack Internships</span>
+                </div>
+
                 <h1 class="hero-name" id="heroNameTitle">
                     <span class="hero-shuffle-word" data-text="Parikshit">Parikshit</span><br>
                     <span class="hero-shuffle-word" data-text="Thakur">Thakur</span><span class="dot-accent">.</span>
                 </h1>
 
-                <!-- Borderless Live Terminal (Blends into background) -->
+                <!-- Borderless Single-Prompt Terminal -->
                 <div class="cyber-terminal-card borderless-terminal">
                     <div class="terminal-body" id="terminalOutput">
-                        <p class="term-line"><span class="term-prompt">parikshit@local:~$</span> <span id="liveTerminalCmd"></span><span class="term-live-cursor" id="liveTerminalCursor"></span></p>
-                        <p class="term-response blue" id="liveTerminalResp"></p>
-                    </div>
-                    <div class="terminal-input-row">
-                        <span class="term-prompt">parikshit@local:~$</span>
-                        <input type="text" id="terminalInput" placeholder="Type 'help' (skills, projects, stats, whoami)..." autocomplete="off">
+                        <p class="term-line"><span class="term-prompt">parikshit@local:~$</span> cat role.txt</p>
+                        <p class="term-response blue">Full-Stack Developer &amp; Applied AI Builder — shipping fast React interfaces, Python backends, and developer tools.</p>
                     </div>
                 </div>
 
@@ -176,17 +177,17 @@
                     </div>
                     
                     <p class="profile-bio">
-                        I'm a B.Tech CSE (AI &amp; Data Science) student who builds production-ready software that ships. My work focuses on full-stack MERN development, applied machine learning, scalable backend APIs, and modern DevOps workflows—turning ideas into fast, reliable systems.
+                        I'm a B.Tech CSE (AI &amp; Data Science) student who builds production-ready software that ships. My work focuses on React &amp; TypeScript interfaces, Python (FastAPI / Flask) backends, SQLite/PostgreSQL data layers, and applied ML systems.
                     </p>
 
                     <div class="profile-grid-info">
                         <div class="info-row">
                             <span class="label">Focus</span>
-                            <span class="val highlight">Full-Stack &amp; DevOps</span>
+                            <span class="val highlight">Full-Stack &amp; Applied AI</span>
                         </div>
                         <div class="info-row">
                             <span class="label">Primary stack</span>
-                            <span class="val">MERN (MongoDB • Express • React • Node.js)</span>
+                            <span class="val">React • TypeScript • Python • FastAPI / Flask • SQLite / PostgreSQL</span>
                         </div>
                         <div class="info-row">
                             <span class="label">Machine Learning</span>
@@ -219,7 +220,7 @@
                             <span class="timeline-dot cyan"></span>
                             <span class="timeline-year">2026 — Present</span>
                             <h4 class="timeline-title">Tech Stack Expansion &amp; Project Building</h4>
-                            <p class="timeline-desc">Moved into MERN, Python, FastAPI, and DevOps — building and shipping Raahi360, CodeLens Studio, and CardioVision AI.</p>
+                            <p class="timeline-desc">Moved into React, TypeScript, Python (FastAPI / Flask), and SQLite/PostgreSQL — building and shipping Raahi360, CodeLens Studio, and CardioVision AI.</p>
                         </div>
 
                         <div class="timeline-item">
@@ -411,6 +412,53 @@
             </div>
         </section>
 
+        <!-- Engineering & DSA Activity Strip -->
+        <section id="engineering-activity" class="cyber-section activity-strip-section" aria-label="Engineering and DSA Activity">
+            <div class="section-header-row">
+                <h2 class="section-title">Engineering &amp; DSA Activity</h2>
+                <span class="section-tag-mono">/PROOF_OF_WORK</span>
+            </div>
+
+            <div class="activity-strip-grid">
+                <a href="https://github.com/parikshit-thakur25" target="_blank" rel="noopener noreferrer" class="activity-card activity-card-link">
+                    <div class="activity-card-top">
+                        <div class="activity-icon-wrap">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                        </div>
+                        <div class="activity-meta">
+                            <h3>GitHub Open-Source &amp; Commits</h3>
+                            <span class="activity-handle">@parikshit-thakur25 ↗</span>
+                        </div>
+                    </div>
+                    <p class="activity-desc">Active production commits across Raahi360, CodeLens Studio, CardioVision AI, and backend API experiments.</p>
+                    <div class="activity-badges">
+                        <span class="activity-badge">3 Flagship Systems</span>
+                        <span class="activity-badge">Consistent Commits</span>
+                        <span class="activity-badge">MIT Open Source</span>
+                    </div>
+                </a>
+
+                <div class="activity-card">
+                    <div class="activity-card-top">
+                        <div class="activity-icon-wrap">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </div>
+                        <div class="activity-meta">
+                            <h3>DSA &amp; Problem Solving (C++)</h3>
+                            <span class="activity-handle">Core Algorithms &amp; Complexity</span>
+                        </div>
+                    </div>
+                    <p class="activity-desc">Daily algorithmic problem solving in C++ focused on optimal time/space trade-offs, clean recursion, and STL mastery.</p>
+                    <div class="activity-badges">
+                        <span class="activity-badge">Graphs</span>
+                        <span class="activity-badge">Trees</span>
+                        <span class="activity-badge">Dynamic Programming</span>
+                        <span class="activity-badge">C++ STL</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- Projects Section -->
         <section id="projects" class="cyber-section">
             <div class="projects-header-row">
@@ -430,7 +478,7 @@
             <div class="project-grid" id="project-grid">
                 
                 <!-- Project 1: Raahi360 (Top Project) -->
-                <article class="data-card pinned cat-ai" data-category="ai">
+                <article id="project-raahi360" class="data-card pinned cat-ai" data-category="ai">
                     <div class="card-shot">
                         <img src="raahi360-ui.png" alt="Raahi360 Travel Intelligence Interface" width="1024" height="576" loading="lazy">
                     </div>
@@ -463,12 +511,17 @@
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                                 <span>Live Demo</span>
                             </a>
+                            <button type="button" class="btn-card btn-case-study" data-case-study="raahi360">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                <span>Case Study</span>
+                            </button>
                         </div>
+                        <p class="render-coldstart-note" title="Backend sleeps after inactivity on Render free tier">⏱ Hosted on Render free tier — initial wake-up takes ~30s.</p>
                     </div>
                 </article>
 
                 <!-- Project 2: CodeLens Studio -->
-                <article class="data-card cat-tool" data-category="tool">
+                <article id="project-codelens" class="data-card cat-tool" data-category="tool">
                     <div class="card-shot">
                         <img src="codelens-ui.png" alt="CodeLens Studio Interface" width="640" height="400" loading="lazy">
                     </div>
@@ -499,12 +552,17 @@
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                                 <span>Live Demo</span>
                             </a>
+                            <button type="button" class="btn-card btn-case-study" data-case-study="codelens">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                <span>Case Study</span>
+                            </button>
                         </div>
+                        <p class="render-coldstart-note" title="Backend sleeps after inactivity on Render free tier">⏱ Hosted on Render free tier — initial wake-up takes ~30s.</p>
                     </div>
                 </article>
 
                 <!-- Project 3: CardioVision AI -->
-                <article class="data-card cat-ai" data-category="ai">
+                <article id="project-cardiovision" class="data-card cat-ai" data-category="ai">
                     <div class="card-shot">
                         <img src="cardiovision-ui.png" alt="CardioVision AI Interface" width="640" height="400" loading="lazy">
                     </div>
@@ -535,7 +593,12 @@
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                                 <span>Live Demo</span>
                             </a>
+                            <button type="button" class="btn-card btn-case-study" data-case-study="cardiovision">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                <span>Case Study</span>
+                            </button>
                         </div>
+                        <p class="render-coldstart-note" title="Backend sleeps after inactivity on Render free tier">⏱ Hosted on Render free tier — initial wake-up takes ~30s.</p>
                     </div>
                 </article>
 
@@ -552,17 +615,22 @@
                     The fastest way to reach me is email.
                 </p>
 
-                <!-- Primary Action Row: Solid White Email & Dark Outline Resume -->
+                <!-- Primary Action Row: Solid White Email, Copy Email & Dark Outline Resume -->
                 <div class="contact-primary-actions">
                     <a href="mailto:work.parikshit07@gmail.com" class="btn-contact-email">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                         <span>work.parikshit07@gmail.com</span>
                     </a>
+                    <button type="button" id="copyEmailBtn" class="btn-contact-resume btn-copy-email" data-email="work.parikshit07@gmail.com" aria-label="Copy email address">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        <span>Copy Email</span>
+                    </button>
                     <a href="resume.pdf" target="_blank" class="btn-contact-resume">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
                         <span>Resume</span>
                     </a>
                 </div>
+                <div id="copyToast" class="copy-toast" role="status" aria-live="polite">Copied work.parikshit07@gmail.com!</div>
 
                 <!-- Secondary Action Row: LinkedIn & GitHub -->
                 <div class="contact-secondary-actions">
@@ -599,6 +667,58 @@
         </section>
 
     </main>
+
+    <!-- Case Study Modal -->
+    <div id="caseStudyModal" class="case-study-modal" role="dialog" aria-modal="true" aria-labelledby="caseStudyTitle" hidden>
+        <div class="case-study-backdrop" data-close-modal></div>
+        <div class="case-study-dialog" tabindex="-1">
+            <div class="case-study-header">
+                <div>
+                    <span class="case-study-kicker" id="caseStudyKicker">/CASE_STUDY</span>
+                    <h2 class="case-study-title" id="caseStudyTitle">Project Architecture</h2>
+                </div>
+                <button type="button" class="case-study-close" id="caseStudyCloseBtn" aria-label="Close modal">✕</button>
+            </div>
+
+            <div class="case-study-tabs" role="tablist">
+                <button type="button" class="cs-tab active" data-cs-tab="overview" role="tab" aria-selected="true">Architecture &amp; Engineering</button>
+                <button type="button" class="cs-tab" data-cs-tab="demo" role="tab" aria-selected="false">Preview Demo</button>
+            </div>
+
+            <div class="case-study-body" id="caseStudyOverviewPanel">
+                <div class="cs-section">
+                    <h3 class="cs-section-title">1. System Architecture</h3>
+                    <div class="cs-arch-flow" id="csArchFlow"></div>
+                </div>
+
+                <div class="cs-section">
+                    <h3 class="cs-section-title">2. Key Engineering Highlights</h3>
+                    <ul class="cs-highlights" id="csHighlights"></ul>
+                </div>
+
+                <div class="cs-section">
+                    <h3 class="cs-section-title">3. Hardest Bug Solved</h3>
+                    <div class="cs-bug-box" id="csBugBox"></div>
+                </div>
+
+                <div class="cs-section">
+                    <h3 class="cs-section-title">4. Performance &amp; Impact</h3>
+                    <div class="cs-metrics-grid" id="csMetricsGrid"></div>
+                </div>
+            </div>
+
+            <div class="case-study-body" id="caseStudyDemoPanel" hidden>
+                <div class="cs-demo-preview">
+                    <img id="csDemoImg" src="" alt="Project Demo Preview">
+                    <p class="cs-demo-caption" id="csDemoCaption"></p>
+                    <div class="cs-demo-actions">
+                        <a id="csLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-card btn-deploy">Open Live App ↗</a>
+                        <a id="csRepoLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-card btn-source">View Source Code ↗</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
