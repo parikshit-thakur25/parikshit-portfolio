@@ -88,11 +88,15 @@
                     <span class="hero-shuffle-word" data-text="Thakur">Thakur</span><span class="dot-accent">.</span>
                 </h1>
 
-                <!-- Borderless Single-Prompt Terminal -->
+                <!-- Borderless Interactive Terminal -->
                 <div class="cyber-terminal-card borderless-terminal">
                     <div class="terminal-body" id="terminalOutput">
                         <p class="term-line"><span class="term-prompt">parikshit@local:~$</span> cat role.txt</p>
                         <p class="term-response blue">Full-Stack Developer &amp; Applied AI Builder — shipping fast React interfaces, Python backends, and developer tools.</p>
+                    </div>
+                    <div class="terminal-input-row">
+                        <span class="term-prompt">parikshit@local:~$</span>
+                        <input type="text" id="terminalInput" placeholder="Type 'whoami', 'profile', or 'help'..." autocomplete="off">
                     </div>
                 </div>
 
@@ -410,6 +414,7 @@
                     </div>
                 </div>
             </div>
+            <p id="projectEmptyState" class="project-empty-state" hidden>No matching projects found.</p>
         </section>
 
         <!-- Engineering & DSA Activity Strip -->
@@ -457,6 +462,7 @@
                     </div>
                 </div>
             </div>
+            <p id="projectEmptyState" class="project-empty-state" hidden>No matching projects found.</p>
         </section>
 
         <!-- Projects Section -->
@@ -467,10 +473,16 @@
                     <span class="projects-meta-tag">// 1 FEATURED · 3 TOTAL PROJECTS</span>
                 </div>
 
-                <div class="filters-bar" id="filter-bar">
-                    <button class="filter-btn active" data-filter="all">All</button>
-                    <button class="filter-btn" data-filter="tool">Tools</button>
-                    <button class="filter-btn" data-filter="ai">AI / ML</button>
+                <div class="projects-controls">
+                    <div class="project-search-box">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="search" id="projectSearchInput" placeholder="Search projects..." aria-label="Search projects">
+                    </div>
+                    <div class="filters-bar" id="filter-bar">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="tool">Tools</button>
+                        <button class="filter-btn" data-filter="ai">AI / ML</button>
+                    </div>
                 </div>
             </div>
 
@@ -603,6 +615,7 @@
                 </article>
 
             </div>
+            <p id="projectEmptyState" class="project-empty-state" hidden>No matching projects found.</p>
         </section>
 
         <!-- Contact Section -->
@@ -664,6 +677,7 @@
                 </div>
                 <p class="footer-deploy-text">© 2026 Parikshit Thakur - Deployed to Production.</p>
             </div>
+            <p id="projectEmptyState" class="project-empty-state" hidden>No matching projects found.</p>
         </section>
 
     </main>

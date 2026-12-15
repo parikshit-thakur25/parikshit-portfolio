@@ -93,20 +93,23 @@ document.addEventListener('DOMContentLoaded', () => {
     function processCommand(cmd) {
         switch (cmd) {
             case 'help':
-                appendTerminalLine('> Available Commands: whoami, status, skills, projects, stats, education, contact, clear', 'term-response cyan');
+                appendTerminalLine('> Commands: whoami (profile), profile (projects), skills, status, education, contact, clear', 'term-response cyan');
                 break;
             case 'whoami':
-                appendTerminalLine('> Parikshit Thakur — B.Tech CSE (AI & DS) @ Graphic Era (Deemed to be University)', 'term-response cyan');
+                appendTerminalLine('> Profile: Parikshit Thakur — B.Tech CSE (AI & DS) @ Graphic Era University', 'term-response cyan');
+                appendTerminalLine('> Role: Full-Stack Developer & Applied AI Builder | Stack: React, TypeScript, Python, FastAPI/Flask, SQLite/PostgreSQL', 'term-response blue');
+                break;
+            case 'profile':
+            case 'projects':
+                appendTerminalLine('> 1. Raahi360 — AI Travel Intelligence & Live Weather Telemetry (40+ destinations)', 'term-response blue');
+                appendTerminalLine('> 2. CodeLens Studio — Multi-Language IDE, SVG Flowcharts & Big-O AST Analyzer', 'term-response cyan');
+                appendTerminalLine('> 3. CardioVision AI — Clinical Heart Disease Risk Assessment (94.2% accuracy)', 'term-response blue');
                 break;
             case 'status':
-                appendTerminalLine('> Status: 🟢 Building CodeLens Studio & Engineering Full-Stack ML Systems', 'term-response green');
+                appendTerminalLine('> Status: Available for SWE / Full-Stack Internships', 'term-response green');
                 break;
             case 'skills':
-                appendTerminalLine('> Stack: Python, JavaScript, TypeScript, C++, FastAPI, Flask, Node.js, Scikit-Learn, SQLite, MongoDB', 'term-response cyan');
-                break;
-            case 'projects':
-                appendTerminalLine('> Projects: CodeLens Studio (AST Big-O IDE), CardioVision AI (Diagnostic ML), Raahi360 (Smart Travel & Weather Analytics Platform)', 'term-response green');
-                appendTerminalLine('> Details: Check the interactive "Skills — Where I Used Them" matrix below', 'term-response');
+                appendTerminalLine('> Stack: React, TypeScript, Python, FastAPI, Flask, C++ (DSA), Scikit-Learn, SQLite, PostgreSQL', 'term-response cyan');
                 break;
             case 'stats':
                 appendTerminalLine('> CardioVision AI Metrics: 94.2% Validation Accuracy | <100ms Inference Latency | 13 Clinical Biomarkers', 'term-response green');
@@ -546,27 +549,50 @@ function initHeroPreview3DCard() {
 /* Interactive Project Category Filters (All, AI/ML, Web Apps, Tools) */
 function initProjectFilters() {
     const filterBtns = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('projectSearchInput');
     const cards = document.querySelectorAll('.data-card');
+    const emptyState = document.getElementById('projectEmptyState');
 
-    if (!filterBtns.length || !cards.length) return;
+    if (!cards.length) return;
+
+    let activeFilter = 'all';
+    let searchQuery = '';
+
+    function applyFilters() {
+        let visibleCount = 0;
+        cards.forEach(card => {
+            const cat = card.getAttribute('data-category');
+            const matchesCat = activeFilter === 'all' || cat === activeFilter;
+            const text = card.textContent.toLowerCase();
+            const matchesSearch = !searchQuery || text.includes(searchQuery);
+
+            if (matchesCat && matchesSearch) {
+                card.style.display = '';
+                visibleCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+        if (emptyState) {
+            emptyState.hidden = visibleCount > 0;
+        }
+    }
 
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             filterBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-
-            const filter = btn.getAttribute('data-filter');
-
-            cards.forEach(card => {
-                const cat = card.getAttribute('data-category');
-                if (filter === 'all' || cat === filter) {
-                    card.style.display = '';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
+            activeFilter = btn.getAttribute('data-filter') || 'all';
+            applyFilters();
         });
     });
+
+    if (searchInput) {
+        searchInput.addEventListener('input', () => {
+            searchQuery = searchInput.value.trim().toLowerCase();
+            applyFilters();
+        });
+    }
 }
 
 /* Live Auto-Typing & Erasing Terminal Loop */

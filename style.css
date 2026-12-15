@@ -2344,3 +2344,58 @@ body {
         scroll-behavior: auto !important;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   7. INTERACTIVE TERMINAL SCROLL & PROJECT SEARCH BAR
+══════════════════════════════════════════════════════════════ */
+.cyber-terminal-card.borderless-terminal .terminal-body {
+    max-height: 145px;
+    overflow-y: auto;
+}
+
+.projects-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.project-search-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: rgba(14, 16, 22, 0.85);
+    border: 1px solid #27272a;
+    border-radius: 8px;
+    color: #71717a;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-search-box:focus-within {
+    border-color: #00b4ff;
+    color: #00b4ff;
+    box-shadow: 0 0 0 2px rgba(0, 180, 255, 0.16);
+}
+
+.project-search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fafafa;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    width: 175px;
+}
+
+.project-search-box input::placeholder {
+    color: #71717a;
+}
+
+.project-empty-state {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: #a1a1aa;
+}
