@@ -45,6 +45,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Live GitHub Contribution Graph
     initGitHubContributionsGraph();
 
+    // Live Repo Last-Worked-On (Days Only)
+    initRepoLastActive();
+
     // Copy Email Button & Toast
     const copyEmailBtn = document.getElementById('copyEmailBtn');
     const copyToast = document.getElementById('copyToast');
@@ -899,45 +902,36 @@ function initCaseStudyModal() {
     });
 }
 
-/* Live GitHub Contribution Graph for @parikshit-thakur25 */
-function initGitHubContributionsGraph() {
-    const gridEl = document.getElementById('ghContribGrid');
-    const totalEl = document.getElementById('ghContribTotal');
-    const rangeEl = document.getElementById('ghContribRange');
-    if (!gridEl || !totalEl || !rangeEl) return;
+/* Live GitHub Repo Last-Worked-On Badge (Days Only) */
+function initRepoLastActive() {
+    const badges = document.querySelectorAll('.repo-last-active[data-repo]');
+    if (!badges.length) return;
 
-    function renderCells(contributions, total) {
-        gridEl.innerHTML = '';
-        if (!contributions || !contributions.length) return;
-
-        const firstDate = contributions[0].date;
-        const lastDate = contributions[contributions.length - 1].date;
-        totalEl.textContent = `${total.toLocaleString()} contributions in the past year.`;
-        rangeEl.textContent = `${firstDate} to ${lastDate}`;
-
-        const fragment = document.createDocumentFragment();
-        contributions.forEach(day => {
-            const cell = document.createElement('span');
-            const lvl = Math.min(Math.max(day.level || 0, 0), 4);
-            cell.className = `gh-cell lvl-${lvl}`;
-            cell.title = `${day.count} contribution${day.count === 1 ? '' : 's'} on ${day.date}`;
-            fragment.appendChild(cell);
-        });
-        gridEl.appendChild(fragment);
+    function formatDaysAgo(isoDate) {
+        const pushedMs = new Date(isoDate).getTime();
+        if (Number.isNaN(pushedMs)) return null;
+        const days = Math.max(0, Math.floor((Date.now() - pushedMs) / 86400000));
+        if (days === 0) return 'Today';
+        if (days === 1) return '1 day ago';
+        return `${days} days ago`;
     }
 
-    fetch('https://github-contributions-api.jogruber.de/v4/parikshit-thakur25?y=last')
-        .then(res => {
-            if (!res.ok) throw new Error('GitHub contributions fetch failed');
-            return res.json();
-        })
-        .then(data => {
-            const contributions = data.contributions || [];
-            const total = (data.total && data.total.lastYear) || contributions.reduce((s, d) => s + (d.count || 0), 0);
-            renderCells(contributions, total);
-        })
-        .catch(() => {
-            totalEl.textContent = 'View live contributions on GitHub (@parikshit-thakur25)';
-            rangeEl.textContent = 'github.com/parikshit-thakur25';
-        });
+    badges.forEach(badge => {
+        const repo = badge.getAttribute('data-repo');
+        if (!repo) return;
+
+        fetch(`https://api.github.com/repos/${repo}`)
+            .then(res => {
+                if (!res.ok) throw new Error('GitHub repo fetch failed');
+                return res.json();
+            })
+            .then(data => {
+                if (!data || !data.pushed_at) return;
+                const label = formatDaysAgo(data.pushed_at);
+                if (label) badge.textContent = label;
+            })
+            .catch(() => {
+                // Keep 'Active' fallback if rate-limited or offline
+            });
+    });
 }
