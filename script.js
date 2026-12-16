@@ -42,6 +42,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Interactive Case Study Modals
     initCaseStudyModal();
 
+    // Live GitHub Contribution Graph
+    initGitHubContributionsGraph();
+
     // Copy Email Button & Toast
     const copyEmailBtn = document.getElementById('copyEmailBtn');
     const copyToast = document.getElementById('copyToast');
@@ -881,4 +884,47 @@ function initCaseStudyModal() {
             closeModal();
         }
     });
+}
+
+/* Live GitHub Contribution Graph for @parikshit-thakur25 */
+function initGitHubContributionsGraph() {
+    const gridEl = document.getElementById('ghContribGrid');
+    const totalEl = document.getElementById('ghContribTotal');
+    const rangeEl = document.getElementById('ghContribRange');
+    if (!gridEl || !totalEl || !rangeEl) return;
+
+    function renderCells(contributions, total) {
+        gridEl.innerHTML = '';
+        if (!contributions || !contributions.length) return;
+
+        const firstDate = contributions[0].date;
+        const lastDate = contributions[contributions.length - 1].date;
+        totalEl.textContent = `${total.toLocaleString()} contributions in the past year.`;
+        rangeEl.textContent = `${firstDate} to ${lastDate}`;
+
+        const fragment = document.createDocumentFragment();
+        contributions.forEach(day => {
+            const cell = document.createElement('span');
+            const lvl = Math.min(Math.max(day.level || 0, 0), 4);
+            cell.className = `gh-cell lvl-${lvl}`;
+            cell.title = `${day.count} contribution${day.count === 1 ? '' : 's'} on ${day.date}`;
+            fragment.appendChild(cell);
+        });
+        gridEl.appendChild(fragment);
+    }
+
+    fetch('https://github-contributions-api.jogruber.de/v4/parikshit-thakur25?y=last')
+        .then(res => {
+            if (!res.ok) throw new Error('GitHub contributions fetch failed');
+            return res.json();
+        })
+        .then(data => {
+            const contributions = data.contributions || [];
+            const total = (data.total && data.total.lastYear) || contributions.reduce((s, d) => s + (d.count || 0), 0);
+            renderCells(contributions, total);
+        })
+        .catch(() => {
+            totalEl.textContent = 'View live contributions on GitHub (@parikshit-thakur25)';
+            rangeEl.textContent = 'github.com/parikshit-thakur25';
+        });
 }
