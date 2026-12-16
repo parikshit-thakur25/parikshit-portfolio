@@ -929,10 +929,10 @@ function initRepoLastActive() {
         const cacheKey = `gh_pushed_${repo}`;
         try {
             const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
-            if (cached && cached.pushed_at && (Date.now() - cached.fetchedAt) < 3600000) {
+            if (cached && cached.pushed_at) {
                 const label = formatDaysAgo(cached.pushed_at);
-                if (label) {
-                    badge.textContent = label;
+                if (label) badge.textContent = label;
+                if ((Date.now() - cached.fetchedAt) < 60000) {
                     return;
                 }
             }
