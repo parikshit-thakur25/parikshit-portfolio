@@ -96,7 +96,20 @@ document.addEventListener('DOMContentLoaded', () => {
     function processCommand(cmd) {
         switch (cmd) {
             case 'help':
-                appendTerminalLine('> Commands: whoami (profile), profile (projects), skills, status, education, contact, clear', 'term-response cyan');
+                appendTerminalLine('> Available commands:', 'term-response cyan');
+                appendTerminalLine('  whoami     — view my profile & tech stack', 'term-response');
+                appendTerminalLine('  profile    — list my flagship projects', 'term-response');
+                appendTerminalLine('  projects   — list my flagship projects', 'term-response');
+                appendTerminalLine('  skills     — core languages & frameworks', 'term-response');
+                appendTerminalLine('  resume     — open my resume (PDF)', 'term-response');
+                appendTerminalLine('  education  — university & degree details', 'term-response');
+                appendTerminalLine('  contact    — email & portfolio links', 'term-response');
+                appendTerminalLine('  status     — current availability', 'term-response');
+                appendTerminalLine('  clear      — reset terminal output', 'term-response');
+                break;
+            case 'resume':
+                appendTerminalLine('> Opening resume.pdf...', 'term-response blue');
+                window.open('resume.pdf', '_blank', 'noopener,noreferrer');
                 break;
             case 'whoami':
                 appendTerminalLine('> Profile: Parikshit Thakur — B.Tech CSE (AI & DS) @ Graphic Era University', 'term-response cyan');
