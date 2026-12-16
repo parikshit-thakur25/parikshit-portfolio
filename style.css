@@ -2417,8 +2417,8 @@ body {
 .cyber-terminal-card.sleek-accent-terminal .terminal-body {
     padding: 1.1rem 1.3rem 0.9rem;
     min-height: 112px;
-    max-height: 220px;
-    overflow-y: auto;
+    max-height: none;
+    overflow-y: visible;
     gap: 7px;
     font-size: 0.88rem;
 }
