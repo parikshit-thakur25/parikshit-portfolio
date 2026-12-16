@@ -2399,3 +2399,82 @@ body {
     font-size: 0.88rem;
     color: #a1a1aa;
 }
+
+/* ══════════════════════════════════════════════════════════════
+   8. SLEEK TOP-ACCENT TERMINAL DESIGN
+══════════════════════════════════════════════════════════════ */
+.cyber-terminal-card.sleek-accent-terminal {
+    width: 100%;
+    background: rgba(10, 12, 16, 0.9);
+    border: 1px solid #1e222b;
+    border-top: 2px solid #00b4ff;
+    border-radius: 10px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 -2px 18px rgba(0, 180, 255, 0.14);
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+}
+
+.cyber-terminal-card.sleek-accent-terminal .terminal-body {
+    padding: 1.1rem 1.3rem 0.9rem;
+    min-height: 112px;
+    max-height: 185px;
+    overflow-y: auto;
+    gap: 7px;
+    font-size: 0.88rem;
+}
+
+.sleek-accent-terminal .term-prompt {
+    color: #a855f7;
+    font-weight: 600;
+}
+
+.sleek-accent-terminal .term-cmd-text {
+    color: #38bdf8;
+}
+
+.term-live-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.term-block-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1.05em;
+    background: #fafafa;
+    vertical-align: text-bottom;
+    margin-left: 3px;
+    animation: blinkCursor 0.85s infinite;
+}
+
+.term-pause-btn {
+    background: transparent;
+    border: none;
+    color: #71717a;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+}
+
+.term-pause-btn:hover {
+    color: #fafafa;
+}
+
+.cyber-terminal-card.sleek-accent-terminal .terminal-input-row {
+    padding: 0.75rem 1.3rem 0.9rem;
+    border-top: 1px solid #1b1f27;
+}
+
+.cyber-terminal-card.sleek-accent-terminal .terminal-input-row input {
+    border-bottom: 1px dashed #3f4451;
+    padding-bottom: 3px;
+    font-size: 0.86rem;
+}
+
+.cyber-terminal-card.sleek-accent-terminal .terminal-input-row input::placeholder {
+    color: #71717a;
+}

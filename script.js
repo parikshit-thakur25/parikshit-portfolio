@@ -595,83 +595,64 @@ function initProjectFilters() {
     }
 }
 
-/* Live Auto-Typing & Erasing Terminal Loop */
+/* Live Auto-Typing & Erasing Terminal Loop with Pause Toggle */
 function initLiveTerminalLoop() {
-    const cmdEl = document.getElementById('liveTerminalCmd');
     const respEl = document.getElementById('liveTerminalResp');
-    if (!cmdEl || !respEl) return;
+    const pauseBtn = document.getElementById('termPauseBtn');
+    if (!respEl) return;
 
-    const sequences = [
-        {
-            cmd: 'whoami',
-            resp: '> B.Tech CSE (AI & DS) @ Graphic Era University'
-        },
-        {
-            cmd: 'execute --profile',
-            resp: '> Building full-stack systems & ML diagnostic tools.'
-        },
-        {
-            cmd: 'launch --featured raahi360',
-            resp: '> Raahi360: AI Travel Intelligence & Live Weather Telemetry.'
-        },
-        {
-            cmd: 'stack --core',
-            resp: '> Python · FastAPI · React · TypeScript · Node.js · C++'
-        }
+    const phrases = [
+        'Full-Stack Developer & Applied AI Builder.',
+        'Shipping fast React interfaces & Python APIs.',
+        'Building Raahi360, CodeLens Studio & CardioVision AI.'
     ];
 
-    let seqIdx = 0;
-    let cmdCharIdx = 0;
-    let respCharIdx = 0;
-    let phase = 'typing-cmd';
+    let phraseIdx = 0;
+    let charIdx = phrases[0].length;
+    let phase = 'pause';
+    let isPaused = false;
+
+    if (pauseBtn) {
+        pauseBtn.addEventListener('click', () => {
+            isPaused = !isPaused;
+            pauseBtn.textContent = isPaused ? '[▶] play' : '[x] pause';
+        });
+    }
 
     function tick() {
-        const current = sequences[seqIdx];
+        if (isPaused) {
+            setTimeout(tick, 250);
+            return;
+        }
 
-        if (phase === 'typing-cmd') {
-            if (cmdCharIdx < current.cmd.length) {
-                cmdCharIdx++;
-                cmdEl.textContent = current.cmd.slice(0, cmdCharIdx);
-                setTimeout(tick, 65);
-            } else {
-                phase = 'typing-resp';
-                setTimeout(tick, 220);
-            }
-        } else if (phase === 'typing-resp') {
-            if (respCharIdx < current.resp.length) {
-                respCharIdx++;
-                respEl.textContent = current.resp.slice(0, respCharIdx);
-                setTimeout(tick, 26);
+        const current = phrases[phraseIdx];
+
+        if (phase === 'typing') {
+            if (charIdx < current.length) {
+                charIdx++;
+                respEl.textContent = current.slice(0, charIdx);
+                setTimeout(tick, 42);
             } else {
                 phase = 'pause';
                 setTimeout(tick, 1800);
             }
         } else if (phase === 'pause') {
-            phase = 'erasing-resp';
+            phase = 'erasing';
             setTimeout(tick, 40);
-        } else if (phase === 'erasing-resp') {
-            if (respCharIdx > 0) {
-                respCharIdx = Math.max(0, respCharIdx - 2);
-                respEl.textContent = current.resp.slice(0, respCharIdx);
-                setTimeout(tick, 18);
+        } else if (phase === 'erasing') {
+            if (charIdx > 0) {
+                charIdx = Math.max(0, charIdx - 2);
+                respEl.textContent = current.slice(0, charIdx);
+                setTimeout(tick, 20);
             } else {
-                phase = 'erasing-cmd';
-                setTimeout(tick, 120);
-            }
-        } else if (phase === 'erasing-cmd') {
-            if (cmdCharIdx > 0) {
-                cmdCharIdx--;
-                cmdEl.textContent = current.cmd.slice(0, cmdCharIdx);
-                setTimeout(tick, 38);
-            } else {
-                seqIdx = (seqIdx + 1) % sequences.length;
-                phase = 'typing-cmd';
-                setTimeout(tick, 350);
+                phraseIdx = (phraseIdx + 1) % phrases.length;
+                phase = 'typing';
+                setTimeout(tick, 320);
             }
         }
     }
 
-    setTimeout(tick, 600);
+    setTimeout(tick, 1400);
 }
 
 /* Clickable Skill Pills -> Smooth Scroll & Highlight Target Project Card */

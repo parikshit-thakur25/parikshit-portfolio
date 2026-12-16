@@ -88,15 +88,20 @@
                     <span class="hero-shuffle-word" data-text="Thakur">Thakur</span><span class="dot-accent">.</span>
                 </h1>
 
-                <!-- Borderless Interactive Terminal -->
-                <div class="cyber-terminal-card borderless-terminal">
+                <!-- Sleek Top-Accent Interactive Terminal -->
+                <div class="cyber-terminal-card sleek-accent-terminal">
                     <div class="terminal-body" id="terminalOutput">
-                        <p class="term-line"><span class="term-prompt">parikshit@local:~$</span> cat role.txt</p>
-                        <p class="term-response blue">Full-Stack Developer &amp; Applied AI Builder — shipping fast React interfaces, Python backends, and developer tools.</p>
+                        <p class="term-line"><span class="term-prompt">parikshit@local:~$</span> <span class="term-cmd-text">whoami</span></p>
+                        <p class="term-response">&gt; B.Tech CSE (AI &amp; DS) @ Graphic Era University</p>
+                        <p class="term-line"><span class="term-prompt">parikshit@local:~$</span> <span class="term-cmd-text">execute --profile</span></p>
+                        <div class="term-live-row">
+                            <p class="term-response blue"><span id="liveTerminalResp">Full-Stack Developer &amp; Applied AI Builder.</span><span class="term-block-cursor" aria-hidden="true"></span></p>
+                            <button type="button" id="termPauseBtn" class="term-pause-btn" aria-label="Pause terminal typing">[x] pause</button>
+                        </div>
                     </div>
                     <div class="terminal-input-row">
                         <span class="term-prompt">parikshit@local:~$</span>
-                        <input type="text" id="terminalInput" placeholder="Type 'whoami', 'profile', or 'help'..." autocomplete="off">
+                        <input type="text" id="terminalInput" placeholder="type help" autocomplete="off">
                     </div>
                 </div>
 
