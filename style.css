@@ -335,7 +335,7 @@ body {
 
 @media (min-width: 1100px) {
     .main-wrapper {
-        max-width: 1240px;
+        max-width: 1300px;
     }
 }
 
@@ -361,9 +361,9 @@ body {
 @media (min-width: 1100px) {
     .hero-section {
         display: grid;
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
         align-items: center;
-        column-gap: 3.8rem;
+        column-gap: 3.2rem;
     }
 }
 
