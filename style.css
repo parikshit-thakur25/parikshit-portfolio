@@ -2483,7 +2483,7 @@ body {
    9. GITHUB CONTRIBUTION GRAPH CARD
 ══════════════════════════════════════════════════════════════ */
 .gh-contrib-card {
-    margin-top: 1.25rem;
+    margin-top: 0;
     padding: 1.35rem 1.45rem;
     background: rgba(12, 14, 19, 0.85);
     border: 1px solid #23252a;
