@@ -918,20 +918,39 @@ function initRepoLastActive() {
 
     badges.forEach(badge => {
         const repo = badge.getAttribute('data-repo');
+        const fallbackDate = badge.getAttribute('data-fallback-date');
         if (!repo) return;
 
-        fetch(`https://api.github.com/repos/${repo}`)
+        const cacheKey = `gh_pushed_${repo}`;
+        try {
+            const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+            if (cached && cached.pushed_at && (Date.now() - cached.fetchedAt) < 3600000) {
+                const label = formatDaysAgo(cached.pushed_at);
+                if (label) {
+                    badge.textContent = label;
+                    return;
+                }
+            }
+        } catch (_) {}
+
+        fetch(`https://api.github.com/repos/${repo}`, {
+            headers: { 'Accept': 'application/vnd.github+json' }
+        })
             .then(res => {
                 if (!res.ok) throw new Error('GitHub repo fetch failed');
                 return res.json();
             })
             .then(data => {
-                if (!data || !data.pushed_at) return;
+                if (!data || !data.pushed_at) throw new Error('Missing pushed_at');
+                try {
+                    localStorage.setItem(cacheKey, JSON.stringify({ pushed_at: data.pushed_at, fetchedAt: Date.now() }));
+                } catch (_) {}
                 const label = formatDaysAgo(data.pushed_at);
                 if (label) badge.textContent = label;
             })
             .catch(() => {
-                // Keep 'Active' fallback if rate-limited or offline
+                const fallbackLabel = fallbackDate ? formatDaysAgo(fallbackDate) : null;
+                badge.textContent = fallbackLabel || 'Active';
             });
     });
 }
