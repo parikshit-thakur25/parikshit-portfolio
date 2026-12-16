@@ -979,9 +979,15 @@ function initGitHubContributionsGraph() {
         const fragment = document.createDocumentFragment();
         contributions.forEach(day => {
             const cell = document.createElement('span');
-            const lvl = Math.min(Math.max(day.level || 0, 0), 4);
+            const count = day.count || 0;
+            let countLvl = 0;
+            if (count >= 10) countLvl = 4;
+            else if (count >= 6) countLvl = 3;
+            else if (count >= 3) countLvl = 2;
+            else if (count >= 1) countLvl = 1;
+            const lvl = Math.min(Math.max(day.level || 0, countLvl), 4);
             cell.className = `gh-cell lvl-${lvl}`;
-            cell.title = `${day.count} contribution${day.count === 1 ? '' : 's'} on ${day.date}`;
+            cell.title = `${count} contribution${count === 1 ? '' : 's'} on ${day.date}`;
             fragment.appendChild(cell);
         });
         gridEl.appendChild(fragment);
