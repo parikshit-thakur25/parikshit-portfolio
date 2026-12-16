@@ -1285,18 +1285,18 @@ body {
     font-size: 0.72rem;
     font-weight: 500;
     border-radius: 4px;
-    background: rgba(56, 189, 248, 0.08);
-    border: 1px solid rgba(56, 189, 248, 0.22);
+    background: transparent;
+    border: 1px solid #27272a;
     color: #38bdf8;
     transition: all 0.2s ease;
     white-space: nowrap;
 }
 
 .skill-pill:hover {
-    background: rgba(56, 189, 248, 0.18);
+    background: transparent;
     border-color: #38bdf8;
     transform: translateY(-1px);
-    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+    box-shadow: none;
 }
 
 .skill-pill.count {
@@ -1924,13 +1924,13 @@ body {
 ══════════════════════════════════════════════════════════════ */
 .skill-pill.is-project-link {
     cursor: pointer;
-    border-color: rgba(0, 180, 255, 0.35);
-    transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+    border-color: #27272a;
+    transition: border-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
 }
 
 .skill-pill.is-project-link:hover,
 .skill-pill.is-project-link:focus-visible {
-    background: rgba(0, 180, 255, 0.16);
+    background: transparent;
     border-color: #00b4ff;
     color: #ffffff;
     transform: translateY(-1px);
