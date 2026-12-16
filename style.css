@@ -2540,10 +2540,10 @@ body {
 }
 
 .gh-cell.lvl-0 { background: #161b22; }
-.gh-cell.lvl-1 { background: #0a3b66; }
-.gh-cell.lvl-2 { background: #0066b2; }
-.gh-cell.lvl-3 { background: #0095e8; }
-.gh-cell.lvl-4 { background: #00b4ff; box-shadow: 0 0 6px rgba(0, 180, 255, 0.45); }
+.gh-cell.lvl-1 { background: #0e4429; }
+.gh-cell.lvl-2 { background: #006d32; }
+.gh-cell.lvl-3 { background: #26a641; }
+.gh-cell.lvl-4 { background: #39d353; box-shadow: 0 0 6px rgba(57, 211, 83, 0.45); }
 
 .gh-contrib-footer {
     display: flex;
