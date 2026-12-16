@@ -12,6 +12,8 @@ window.addEventListener('beforeunload', () => {
 
 document.addEventListener('DOMContentLoaded', () => {
     window.scrollTo(0, 0);
+    // Live Repo Last-Worked-On (Days Only) - run immediately so it never stays '...'
+    initRepoLastActive();
     // Live Ambient Blue & Black Particle Constellation
     initLiveAmbientBackground();
 
@@ -44,9 +46,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Live GitHub Contribution Graph
     initGitHubContributionsGraph();
-
-    // Live Repo Last-Worked-On (Days Only)
-    initRepoLastActive();
 
     // Copy Email Button & Toast
     const copyEmailBtn = document.getElementById('copyEmailBtn');
@@ -920,6 +919,12 @@ function initRepoLastActive() {
         const repo = badge.getAttribute('data-repo');
         const fallbackDate = badge.getAttribute('data-fallback-date');
         if (!repo) return;
+
+        // Render fallback immediately so '...' is never stuck
+        if (fallbackDate) {
+            const initialLabel = formatDaysAgo(fallbackDate);
+            if (initialLabel) badge.textContent = initialLabel;
+        }
 
         const cacheKey = `gh_pushed_${repo}`;
         try {
