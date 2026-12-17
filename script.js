@@ -39,9 +39,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Full-Screen Intro Splash Screen ("hello" only)
     initIntroSplash();
 
-    // Live Matrix / Cyber Text-Shuffling for "Parikshit Thakur"
-    initHeroNameShuffle();
-
     // Technical Skills Matrix Progress Animation
     initSkillsAnimation();
 
@@ -360,9 +357,6 @@ function initIntroSplash() {
         setTimeout(() => {
             splashOverlay.style.display = 'none';
         }, 1100);
-
-        // Trigger the live text shuffle for "Parikshit Thakur" as the main interface reveals!
-        setTimeout(triggerHeroNameShuffle, 150);
     }
 
     // Safety timeout: dismisses automatically after Hello + quote finish
@@ -426,56 +420,6 @@ function initIntroSplash() {
     }
 
     setTimeout(typeHello, 360);
-}
-
-/* Live Matrix / Cyber Text-Shuffling for "Parikshit Thakur" */
-function initHeroNameShuffle() {
-    const heroTitle = document.getElementById('heroNameTitle');
-    if (heroTitle) {
-        // Re-shuffle on mouse hover for interactive wow factor
-        heroTitle.addEventListener('mouseenter', () => {
-            triggerHeroNameShuffle();
-        });
-    }
-}
-
-function triggerHeroNameShuffle() {
-    const wordElements = document.querySelectorAll('.hero-shuffle-word');
-    if (!wordElements || wordElements.length === 0) return;
-
-    const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!<>-_/[]{}—=+*^?#';
-
-    wordElements.forEach((wordEl, wordIdx) => {
-        const targetText = wordEl.getAttribute('data-text') || wordEl.textContent.trim();
-        let iteration = 0;
-        wordEl.classList.add('is-shuffling');
-
-        // Slightly stagger the second line ("Thakur")
-        const delay = wordIdx * 140;
-
-        setTimeout(() => {
-            const interval = setInterval(() => {
-                wordEl.textContent = targetText
-                    .split('')
-                    .map((char, index) => {
-                        if (char === ' ') return ' ';
-                        if (index < Math.floor(iteration)) {
-                            return targetText[index];
-                        }
-                        return glyphs[Math.floor(Math.random() * glyphs.length)];
-                    })
-                    .join('');
-
-                if (iteration >= targetText.length) {
-                    wordEl.textContent = targetText;
-                    wordEl.classList.remove('is-shuffling');
-                    clearInterval(interval);
-                }
-
-                iteration += 1 / 2.8;
-            }, 30);
-        }, delay);
-    });
 }
 
 /* Skills Proficiency Matrix Meter Animation on Scroll */
