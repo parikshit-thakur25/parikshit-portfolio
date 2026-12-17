@@ -44,6 +44,25 @@
 
 <div align="center">
 
+### ⚡ MiniGit v1.0
+**Pure-Python Miniature Version-Control System & Live Web Object X-Ray**
+
+<p align="center">
+  <a href="https://minigit.parikshit07.tech" target="_blank">
+    <img src="minigit-ui.png" alt="MiniGit v1.0 — Git Internals Visible From Disk to Browser" width="100%" style="border-radius: 12px; border: 1px solid #23252a;" />
+  </a>
+</p>
+
+[![Live System](https://img.shields.io/badge/Live_System-minigit.parikshit07.tech-06b6d4?style=for-the-badge&logo=google-chrome&logoColor=white)](https://minigit.parikshit07.tech)
+[![Core Engine](https://img.shields.io/badge/Engine-Python_3_·_SHA--1_+_zlib-3b82f6?style=for-the-badge)](https://github.com/parikshit-thakur25/Mini_git)
+[![Web Sandbox](https://img.shields.io/badge/Sandbox-FastAPI_·_Vanilla_JS-8b5cf6?style=for-the-badge)](https://minigit.parikshit07.tech)
+
+</div>
+
+---
+
+<div align="center">
+
 ### 🏔️ Raahi360
 **AI-Powered Travel Intelligence Platform with Live Road Telemetry & Dynamic Weather Suitability Scoring**
 
