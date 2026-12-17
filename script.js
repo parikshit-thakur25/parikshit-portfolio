@@ -726,9 +726,9 @@ function initCaseStudyModal() {
             img: 'raahi360-ui.png',
             video: null,
             demoSteps: [
-                { label: '1. GPS & Origin', caption: 'Selects starting city or live GPS coordinates and calculates road distances across 40+ Indian destinations.' },
-                { label: '2. Live Telemetry', caption: 'Fetches Open-Meteo temperature, visibility, and elevation feeds to model real-time fog risk.' },
-                { label: '3. Raahi Score', caption: 'Computes 0-100 suitability scores tailored for solo, family, and adventure travel profiles.' }
+                { label: '1. GPS & Origin', caption: 'Selects starting city or live GPS coordinates and calculates road distances across 40+ Indian destinations.', img: 'raahi360-ui.png', scale: '1', origin: '50% 50%' },
+                { label: '2. Live Telemetry', caption: 'Fetches Open-Meteo temperature, visibility, and elevation feeds to model real-time fog risk.', img: 'raahi360-ui.png', scale: '1.24', origin: '50% 35%' },
+                { label: '3. Raahi Score', caption: 'Computes 0-100 suitability scores tailored for solo, family, and adventure travel profiles.', img: 'raahi360-ui.png', scale: '1.26', origin: '50% 82%' }
             ],
             caption: 'Raahi360 live travel intelligence dashboard with suitability scoring and interactive Leaflet map. (Render free-tier backend may take ~30s on cold start.)',
             liveUrl: 'https://raahi360.parikshit07.tech',
@@ -756,9 +756,9 @@ function initCaseStudyModal() {
             img: 'codelens-ui.png',
             video: null,
             demoSteps: [
-                { label: '1. Multi-Lang Editor', caption: 'Write Python, C, C++, or Java directly in the browser with zero local setup.' },
-                { label: '2. AST Flowchart', caption: 'Parses source code via Python AST / Tree-Sitter into an interactive SVG execution flowchart.' },
-                { label: '3. Big-O & Sandbox', caption: 'Reports static time/space Big-O complexity in <100ms and executes safely in a 3-tier sandbox.' }
+                { label: '1. Multi-Lang Editor', caption: 'Write Python, C, C++, or Java directly in the browser with zero local setup.', img: 'codelens-ui.png', scale: '1', origin: '50% 50%' },
+                { label: '2. AST Flowchart', caption: 'Parses source code via Python AST / Tree-Sitter into an interactive SVG execution flowchart.', img: 'codelens-ui.png', scale: '1.28', origin: '82% 45%' },
+                { label: '3. Big-O & Sandbox', caption: 'Reports static time/space Big-O complexity in <100ms and executes safely in a 3-tier sandbox.', img: 'codelens-ui.png', scale: '1.24', origin: '25% 65%' }
             ],
             caption: 'CodeLens Studio splitting live code execution with automated SVG flowchart generation and Big-O diagnostics.',
             liveUrl: 'https://codelens.parikshit07.tech',
@@ -786,9 +786,9 @@ function initCaseStudyModal() {
             img: 'cardiovision-ui.png',
             video: null,
             demoSteps: [
-                { label: '1. 13 Biomarkers', caption: 'Captures clinical inputs including age, cholesterol, resting ECG, and ST depression.' },
-                { label: '2. Scaler Pipeline', caption: 'Applies the persisted training-time StandardScaler so live inputs match model expectations.' },
-                { label: '3. Risk Output', caption: 'Returns instant cardiovascular risk classification with 94.2% validation accuracy.' }
+                { label: '1. 13 Biomarkers', caption: 'Captures clinical inputs including age, cholesterol, resting ECG, and ST depression.', img: 'cardiovision-ui.png', scale: '1', origin: '50% 50%' },
+                { label: '2. Scaler Pipeline', caption: 'Applies the persisted training-time StandardScaler so live inputs match model expectations.', img: 'cardiovision-ui.png', scale: '1.25', origin: '25% 48%' },
+                { label: '3. Risk Output', caption: 'Returns instant cardiovascular risk classification with 94.2% validation accuracy.', img: 'cardiovision-ui.png', scale: '1.28', origin: '78% 48%' }
             ],
             caption: 'CardioVision AI biomarker input and risk assessment interface. (Hosted on Render free tier — ~30s cold start if asleep.)',
             liveUrl: 'https://heart-disease-prediction-f37g.onrender.com',
@@ -856,6 +856,13 @@ function initCaseStudyModal() {
                 demoStepsEl.querySelectorAll('.cs-demo-step-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
                 if (demoStepPillEl) demoStepPillEl.textContent = `Step ${idx + 1}/${data.demoSteps.length}`;
                 demoCaptionEl.textContent = st.caption;
+                if (demoImgEl && !demoImgEl.hidden) {
+                    if (st.img && demoImgEl.getAttribute('src') !== st.img) {
+                        demoImgEl.src = st.img;
+                    }
+                    demoImgEl.style.transformOrigin = st.origin || '50% 50%';
+                    demoImgEl.style.transform = `scale(${st.scale || '1'})`;
+                }
             };
             demoStepsEl.querySelectorAll('.cs-demo-step-btn').forEach(btn => {
                 btn.addEventListener('click', () => selectStep(Number(btn.getAttribute('data-step-idx'))));
