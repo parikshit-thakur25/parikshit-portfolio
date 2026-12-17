@@ -350,7 +350,7 @@ function initIntroSplash() {
         splashOverlay.classList.add('splash-exit-anim');
         setTimeout(() => {
             splashOverlay.style.display = 'none';
-        }, 750);
+        }, 860);
 
         // Trigger the live text shuffle for "Parikshit Thakur" as the main interface reveals!
         setTimeout(triggerHeroNameShuffle, 150);
