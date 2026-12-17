@@ -725,8 +725,8 @@ body {
 }
 
 .dot-accent {
-    color: var(--accent-green);
-    text-shadow: 0 0 16px rgba(0, 180, 255, 0.7);
+    color: #fafafa;
+    text-shadow: none;
 }
 
 /* Hero University Badge */
