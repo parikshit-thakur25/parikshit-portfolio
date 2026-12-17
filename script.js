@@ -269,7 +269,10 @@ function initLiveAmbientBackground() {
 
         for (let i = 0; i < nodes.length; i++) {
             const n = nodes[i];
-            const ambientAngle = Math.sin(n.x * 0.007 + time * 0.0009) * 0.6 + Math.cos(n.y * 0.007 + time * 0.0007) * 0.6;
+            const wavePhase = n.x * 0.0075 + n.y * 0.0055 - time * 0.0014;
+            const ambientAngle = Math.sin(wavePhase) * 0.85 + Math.cos(n.y * 0.008 - time * 0.0009) * 0.45;
+            const ambientGlow = Math.pow((Math.sin(wavePhase) + 1) * 0.5, 2) * 0.38;
+
             let targetAngle = ambientAngle;
             let influence = 0;
 
@@ -279,8 +282,7 @@ function initLiveAmbientBackground() {
                 const dist = Math.hypot(dx, dy);
                 if (dist < mouse.radius) {
                     influence = 1 - dist / mouse.radius;
-                    const pointerAngle = Math.atan2(dy, dx);
-                    targetAngle = pointerAngle;
+                    targetAngle = Math.atan2(dy, dx);
                 }
             }
 
@@ -290,21 +292,22 @@ function initLiveAmbientBackground() {
             while (diff < -Math.PI) diff += Math.PI * 2;
             n.angle += diff * (0.08 + influence * 0.14);
 
-            const len = 8 + influence * 8;
+            const visualEnergy = Math.max(ambientGlow, influence);
+            const len = 8.5 + visualEnergy * 8;
             const half = len * 0.5;
             const cos = Math.cos(n.angle);
             const sin = Math.sin(n.angle);
 
-            const r = Math.round(70 + (0 - 70) * influence);
-            const g = Math.round(84 + (180 - 84) * influence);
-            const b = Math.round(104 + (255 - 104) * influence);
-            const alpha = 0.24 + influence * 0.62;
+            const r = Math.round(70 + (0 - 70) * visualEnergy);
+            const g = Math.round(84 + (180 - 84) * visualEnergy);
+            const b = Math.round(104 + (255 - 104) * visualEnergy);
+            const alpha = 0.25 + visualEnergy * 0.6;
 
             ctx.beginPath();
             ctx.moveTo(n.x - cos * half, n.y - sin * half);
             ctx.lineTo(n.x + cos * half, n.y + sin * half);
             ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = 1.1 + influence * 0.8;
+            ctx.lineWidth = 1.15 + visualEnergy * 0.75;
             ctx.stroke();
         }
 
