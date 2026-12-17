@@ -271,9 +271,18 @@ body {
 .splash-subtitle {
     font-family: var(--font-mono);
     font-size: 1.05rem;
-    color: #a1a1aa;
+    color: #e4e4e7;
     margin-top: 1.25rem;
     letter-spacing: 0.5px;
+    min-height: 1.6rem;
+}
+
+.splash-signature {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.55);
+    margin-top: 0.65rem;
+    letter-spacing: 0.08em;
 }
 
 .splash-skip-btn {
