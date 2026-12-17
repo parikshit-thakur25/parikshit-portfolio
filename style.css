@@ -1308,7 +1308,7 @@ body {
     display: grid;
     grid-template-columns: 1fr 1.05fr;
     gap: 1.75rem;
-    align-items: stretch;
+    align-items: start;
 }
 
 @media (max-width: 960px) {
