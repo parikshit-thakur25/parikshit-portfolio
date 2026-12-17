@@ -107,8 +107,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 appendTerminalLine('  clear      — reset terminal output', 'term-response');
                 break;
             case 'resume':
-                appendTerminalLine('> Opening resume.pdf...', 'term-response blue');
-                window.open('resume.pdf', '_blank', 'noopener,noreferrer');
+                appendTerminalLine('> Downloading Parikshit_Thakur_Resume.pdf...', 'term-response blue');
+                {
+                    const dl = document.createElement('a');
+                    dl.href = 'resume.pdf';
+                    dl.download = 'Parikshit_Thakur_Resume.pdf';
+                    document.body.appendChild(dl);
+                    dl.click();
+                    dl.remove();
+                }
                 break;
             case 'whoami':
                 appendTerminalLine('> Profile: Parikshit Thakur — B.Tech CSE (AI & DS) @ Graphic Era University', 'term-response cyan');
