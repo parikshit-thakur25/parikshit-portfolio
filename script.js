@@ -26,9 +26,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Technical Skills Matrix Progress Animation
     initSkillsAnimation();
 
-    // Typewriter Greeting
-    initTypewriterGreeting();
-
     // Live Auto-Typing & Erasing Hero Terminal Loop
     initLiveTerminalLoop();
 
@@ -453,49 +450,6 @@ function triggerHeroNameShuffle() {
             }, 30);
         }, delay);
     });
-}
-
-/* Live Word-by-Word Typewriter Greeting */
-function initTypewriterGreeting() {
-    const textEl = document.getElementById('typewriterText');
-    if (!textEl) return;
-
-    const phrases = [
-        "Welcome to Parikshit Thakur's Tech Lab 🚀",
-        "Exploring Full-Stack Web Development & ML 🫀",
-        "Building CardioVision AI & Modern Web Apps ⚡"
-    ];
-
-    let phraseIdx = 0;
-    let charIdx = 0;
-    let isDeleting = false;
-
-    function typeLoop() {
-        const currentPhrase = phrases[phraseIdx];
-
-        if (isDeleting) {
-            textEl.textContent = currentPhrase.substring(0, charIdx - 1);
-            charIdx--;
-        } else {
-            textEl.textContent = currentPhrase.substring(0, charIdx + 1);
-            charIdx++;
-        }
-
-        let speed = isDeleting ? 40 : 70;
-
-        if (!isDeleting && charIdx === currentPhrase.length) {
-            speed = 2200;
-            isDeleting = true;
-        } else if (isDeleting && charIdx === 0) {
-            isDeleting = false;
-            phraseIdx = (phraseIdx + 1) % phrases.length;
-            speed = 400;
-        }
-
-        setTimeout(typeLoop, speed);
-    }
-
-    typeLoop();
 }
 
 /* Skills Proficiency Matrix Meter Animation on Scroll */

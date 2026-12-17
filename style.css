@@ -2562,3 +2562,37 @@ body {
     align-items: center;
     gap: 4px;
 }
+
+/* ══════════════════════════════════════════════════════════════
+   10. MOBILE RESPONSIVE POLISH (<= 600px)
+══════════════════════════════════════════════════════════════ */
+@media (max-width: 600px) {
+    .nav-container {
+        padding: 0.85rem 1rem;
+    }
+
+    .nav-links {
+        gap: 0.85rem;
+    }
+
+    .nav-links a span {
+        font-size: 0.78rem;
+    }
+
+    .projects-controls {
+        width: 100%;
+    }
+
+    .project-search-box {
+        width: 100%;
+    }
+
+    .project-search-box input {
+        width: 100%;
+    }
+
+    .case-study-dialog {
+        padding: 1.15rem 1rem;
+        max-height: 92vh;
+    }
+}
