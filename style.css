@@ -2968,3 +2968,37 @@ body {
     opacity: 1;
     transform: translateY(0);
 }
+
+/* ══════════════════════════════════════════════════════════════
+   14. HERO LIVE DIGITAL CLOCK PILL (HH:MM:SS)
+══════════════════════════════════════════════════════════════ */
+.hero-top-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.hero-clock-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(18, 20, 26, 0.78);
+    border: 1px solid rgba(0, 180, 255, 0.25);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-variant-numeric: tabular-nums;
+    color: #bae6fd;
+    letter-spacing: 0.03em;
+}
+
+.clock-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00b4ff;
+    box-shadow: 0 0 8px rgba(0, 180, 255, 0.8);
+    flex-shrink: 0;
+}
