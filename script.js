@@ -14,6 +14,16 @@ document.addEventListener('DOMContentLoaded', () => {
     window.scrollTo(0, 0);
     // Live Repo Last-Worked-On (Days Only) - run immediately so it never stays '...'
     initRepoLastActive();
+
+    // Subtle Hero Scroll Hint
+    const heroScrollHint = document.getElementById('heroScrollHint');
+    if (heroScrollHint) {
+        const updateScrollHint = () => {
+            heroScrollHint.classList.toggle('is-hidden', window.scrollY > 40);
+        };
+        window.addEventListener('scroll', updateScrollHint, { passive: true });
+        updateScrollHint();
+    }
     // Live Ambient Blue & Black Particle Constellation
     initLiveAmbientBackground();
 
