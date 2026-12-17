@@ -815,6 +815,13 @@ function initCommandPalette() {
     const listEl = document.getElementById('cmdKList');
     if (!modal || !input || !listEl) return;
 
+    const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.userAgent || navigator.platform || '');
+    if (triggerBtn) {
+        const kbd = triggerBtn.querySelector('kbd');
+        if (kbd) kbd.textContent = isMac ? '⌘K' : 'Ctrl+K';
+        triggerBtn.title = isMac ? 'Quick Command Palette (⌘K)' : 'Quick Command Palette (Ctrl+K)';
+    }
+
     const ACTIONS = [
         { label: 'Go to Home', hint: 'Section', run: () => document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth' }) },
         { label: 'Go to About & Skills', hint: 'Section', run: () => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }) },
