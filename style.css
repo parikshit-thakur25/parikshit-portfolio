@@ -94,24 +94,16 @@ body {
     width: 50.6vw;
     height: 100vh;
     z-index: 1;
-    background-color: #06080c;
-    background-image:
-        repeating-linear-gradient(
-            90deg,
-            rgba(255, 255, 255, 0.015) 0px,
-            rgba(255, 255, 255, 0.015) 1px,
-            transparent 1px,
-            transparent 28px
-        ),
-        linear-gradient(135deg, #0b0e14 0%, #05070a 55%, #0a0d13 100%);
+    background-color: #000000;
     transition:
         transform 1.05s cubic-bezier(0.83, 0, 0.17, 1),
-        border-color 0.25s ease,
-        box-shadow 0.25s ease;
+        background 0.18s ease,
+        border-color 0.18s ease,
+        box-shadow 0.18s ease;
     will-change: transform;
 }
 
-/* Recessed metallic inner frame on each gate door */
+/* Recessed metallic inner frame on each gate door (hidden until gate opens) */
 .splash-gate-panel::before {
     content: "";
     position: absolute;
@@ -119,12 +111,14 @@ body {
     bottom: 24px;
     left: 20px;
     right: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.06);
     box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.75);
     pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.18s ease;
 }
 
-/* Heavy center locking seam / bolts on the inner edge of each door */
+/* Heavy center locking seam / bolts on the inner edge of each door (hidden until gate opens) */
 .splash-gate-panel::after {
     content: "";
     position: absolute;
@@ -135,14 +129,13 @@ body {
     border-radius: 3px;
     background: linear-gradient(180deg, rgba(0, 180, 255, 0.25), #00b4ff, rgba(0, 180, 255, 0.25));
     box-shadow: 0 0 14px rgba(0, 180, 255, 0.55);
-    opacity: 0.75;
-    transition: opacity 0.25s ease, height 0.25s ease;
+    opacity: 0;
+    transition: opacity 0.18s ease, height 0.25s ease;
 }
 
 .splash-gate-left {
     left: 0;
-    border-right: 2px solid #161b24;
-    box-shadow: inset -12px 0 30px rgba(0, 0, 0, 0.85);
+    border-right: 2px solid transparent;
 }
 
 .splash-gate-left::after {
@@ -151,8 +144,7 @@ body {
 
 .splash-gate-right {
     right: 0;
-    border-left: 2px solid #161b24;
-    box-shadow: inset 12px 0 30px rgba(0, 0, 0, 0.85);
+    border-left: 2px solid transparent;
 }
 
 .splash-gate-right::after {
@@ -161,6 +153,23 @@ body {
 
 .intro-splash-overlay.splash-exit-anim {
     pointer-events: none;
+}
+
+.intro-splash-overlay.splash-exit-anim .splash-gate-panel {
+    background-color: #06080c;
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.015) 0px,
+            rgba(255, 255, 255, 0.015) 1px,
+            transparent 1px,
+            transparent 28px
+        ),
+        linear-gradient(135deg, #0b0e14 0%, #05070a 55%, #0a0d13 100%);
+}
+
+.intro-splash-overlay.splash-exit-anim .splash-gate-panel::before {
+    opacity: 1;
 }
 
 .intro-splash-overlay.splash-exit-anim .splash-gate-left {
