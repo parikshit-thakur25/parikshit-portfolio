@@ -56,7 +56,7 @@
     <!-- FontAwesome 6 Free Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <link rel="stylesheet" href="style.css?v=20261217s">
+    <link rel="stylesheet" href="style.css?v=20261217u">
 </head>
 <body>
     <!-- Live Interactive Parallax Background Container -->
@@ -536,7 +536,7 @@
             <div class="projects-header-row">
                 <div class="section-header-simple">
                     <h2>Projects</h2>
-                    <span class="projects-meta-tag">// 1 FEATURED · 3 TOTAL PROJECTS</span>
+                    <span class="projects-meta-tag">// 1 FEATURED · 4 TOTAL PROJECTS</span>
                 </div>
 
                 <div class="projects-controls">
@@ -555,8 +555,8 @@
             <!-- Sleek Projects Grid (Flagship Projects) -->
             <div class="project-grid" id="project-grid">
                 
-                <!-- Project 1: MiniGit v1.0 (Top Project) -->
-                <article id="project-minigit" class="data-card pinned cat-tool" data-category="tool">
+                <!-- Project 1: MiniGit v1.0 (Top Wide Featured Card) -->
+                <article id="project-minigit" class="data-card pinned cat-tool featured-wide-card" data-category="tool">
                     <div class="card-shot">
                         <img src="minigit-ui.png" alt="MiniGit v1.0 — Git Internals Visible From Disk to Browser" width="1024" height="576" loading="lazy">
                     </div>
@@ -597,7 +597,49 @@
                     </div>
                 </article>
 
-                <!-- Project 2: CodeLens Studio -->
+                <!-- Project 2: Raahi360 -->
+                <article id="project-raahi360" class="data-card cat-ai" data-category="ai">
+                    <div class="card-shot">
+                        <img src="raahi360-ui.png" alt="Raahi360 Travel Intelligence Interface" width="1024" height="576" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-top">
+                            <div class="card-lang cat-ai">
+                                <span class="cat-dot"></span> AI / Travel Tech
+                            </div>
+                            <div class="card-metrics">
+                                <span><i class="fa-solid fa-clock"></i> <span class="repo-last-active" data-repo="parikshit-thakur25/raahi360" data-fallback-date="2026-12-16T00:00:00Z">...</span></span>
+                            </div>
+                        </div>
+                        <h3 class="card-title">Raahi360</h3>
+                        <p class="card-desc">AI-powered travel intelligence platform covering 40+ tourist destinations across 16 states in India with live weather telemetry, fog risk modeling, and multi-profile suitability scoring.</p>
+                        <div class="card-tags">
+                            <span class="card-tag">Python 3.12</span>
+                            <span class="card-tag">FastAPI</span>
+                            <span class="card-tag">React 18</span>
+                            <span class="card-tag">TypeScript</span>
+                            <span class="card-tag">Open-Meteo</span>
+                            <span class="card-tag">Leaflet</span>
+                        </div>
+                        <div class="card-links">
+                            <a href="https://github.com/parikshit-thakur25/raahi360" target="_blank" rel="noopener noreferrer" class="btn-card btn-source">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                <span>Source Code</span>
+                            </a>
+                            <a href="https://raahi360.parikshit07.tech" target="_blank" rel="noopener noreferrer" class="btn-card btn-deploy">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                <span>Live Demo</span>
+                            </a>
+                            <button type="button" class="btn-card btn-case-study" data-case-study="raahi360">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                <span>Case Study</span>
+                            </button>
+                        </div>
+                        <p class="render-coldstart-note" title="Backend sleeps after inactivity on Render free tier">⏱ Hosted on Render free tier — initial wake-up takes ~30s.</p>
+                    </div>
+                </article>
+
+                <!-- Project 3: CodeLens Studio -->
                 <article id="project-codelens" class="data-card cat-tool" data-category="tool">
                     <div class="card-shot">
                         <img src="codelens-ui.png" alt="CodeLens Studio Interface" width="640" height="400" loading="lazy">
@@ -818,6 +860,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=20261217t"></script>
+    <script src="script.js?v=20261217u"></script>
 </body>
 </html>
