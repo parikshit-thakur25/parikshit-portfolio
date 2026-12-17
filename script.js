@@ -693,6 +693,9 @@ function initCaseStudyModal() {
     const bugBoxEl = document.getElementById('csBugBox');
     const metricsGridEl = document.getElementById('csMetricsGrid');
     const demoImgEl = document.getElementById('csDemoImg');
+    const demoVideoEl = document.getElementById('csDemoVideo');
+    const demoStepPillEl = document.getElementById('csDemoStepPill');
+    const demoStepsEl = document.getElementById('csDemoSteps');
     const demoCaptionEl = document.getElementById('csDemoCaption');
     const liveLinkEl = document.getElementById('csLiveLink');
     const repoLinkEl = document.getElementById('csRepoLink');
@@ -721,6 +724,12 @@ function initCaseStudyModal() {
                 { val: '<300ms', lbl: 'Cached API Response' }
             ],
             img: 'raahi360-ui.png',
+            video: null,
+            demoSteps: [
+                { label: '1. GPS & Origin', caption: 'Selects starting city or live GPS coordinates and calculates road distances across 40+ Indian destinations.' },
+                { label: '2. Live Telemetry', caption: 'Fetches Open-Meteo temperature, visibility, and elevation feeds to model real-time fog risk.' },
+                { label: '3. Raahi Score', caption: 'Computes 0-100 suitability scores tailored for solo, family, and adventure travel profiles.' }
+            ],
             caption: 'Raahi360 live travel intelligence dashboard with suitability scoring and interactive Leaflet map. (Render free-tier backend may take ~30s on cold start.)',
             liveUrl: 'https://raahi360.parikshit07.tech',
             repoUrl: 'https://github.com/parikshit-thakur25/raahi360'
@@ -745,6 +754,12 @@ function initCaseStudyModal() {
                 { val: '3-Tier', lbl: 'Sandboxed Execution' }
             ],
             img: 'codelens-ui.png',
+            video: null,
+            demoSteps: [
+                { label: '1. Multi-Lang Editor', caption: 'Write Python, C, C++, or Java directly in the browser with zero local setup.' },
+                { label: '2. AST Flowchart', caption: 'Parses source code via Python AST / Tree-Sitter into an interactive SVG execution flowchart.' },
+                { label: '3. Big-O & Sandbox', caption: 'Reports static time/space Big-O complexity in <100ms and executes safely in a 3-tier sandbox.' }
+            ],
             caption: 'CodeLens Studio splitting live code execution with automated SVG flowchart generation and Big-O diagnostics.',
             liveUrl: 'https://codelens.parikshit07.tech',
             repoUrl: 'https://github.com/parikshit-thakur25/CodeLens'
@@ -769,6 +784,12 @@ function initCaseStudyModal() {
                 { val: '<100ms', lbl: 'Model Inference' }
             ],
             img: 'cardiovision-ui.png',
+            video: null,
+            demoSteps: [
+                { label: '1. 13 Biomarkers', caption: 'Captures clinical inputs including age, cholesterol, resting ECG, and ST depression.' },
+                { label: '2. Scaler Pipeline', caption: 'Applies the persisted training-time StandardScaler so live inputs match model expectations.' },
+                { label: '3. Risk Output', caption: 'Returns instant cardiovascular risk classification with 94.2% validation accuracy.' }
+            ],
             caption: 'CardioVision AI biomarker input and risk assessment interface. (Hosted on Render free tier — ~30s cold start if asleep.)',
             liveUrl: 'https://heart-disease-prediction-f37g.onrender.com',
             repoUrl: 'https://github.com/parikshit-thakur25/heart-disease-prediction'
@@ -811,9 +832,38 @@ function initCaseStudyModal() {
             .map(m => `<div class="cs-metric-badge"><span class="cs-metric-val">${m.val}</span><span class="cs-metric-lbl">${m.lbl}</span></div>`)
             .join('');
 
-        demoImgEl.src = data.img;
-        demoImgEl.alt = `${data.title} Demo Preview`;
-        demoCaptionEl.textContent = data.caption;
+        if (data.video && demoVideoEl) {
+            demoVideoEl.src = data.video;
+            demoVideoEl.hidden = false;
+            demoImgEl.hidden = true;
+        } else {
+            if (demoVideoEl) {
+                demoVideoEl.hidden = true;
+                demoVideoEl.removeAttribute('src');
+            }
+            demoImgEl.hidden = false;
+            demoImgEl.src = data.img;
+            demoImgEl.alt = `${data.title} Demo Preview`;
+        }
+
+        if (demoStepsEl && data.demoSteps) {
+            demoStepsEl.innerHTML = data.demoSteps
+                .map((st, idx) => `<button type="button" class="cs-demo-step-btn${idx === 0 ? ' active' : ''}" data-step-idx="${idx}">${st.label}</button>`)
+                .join('');
+            const selectStep = (idx) => {
+                const st = data.demoSteps[idx];
+                if (!st) return;
+                demoStepsEl.querySelectorAll('.cs-demo-step-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+                if (demoStepPillEl) demoStepPillEl.textContent = `Step ${idx + 1}/${data.demoSteps.length}`;
+                demoCaptionEl.textContent = st.caption;
+            };
+            demoStepsEl.querySelectorAll('.cs-demo-step-btn').forEach(btn => {
+                btn.addEventListener('click', () => selectStep(Number(btn.getAttribute('data-step-idx'))));
+            });
+            selectStep(0);
+        } else {
+            demoCaptionEl.textContent = data.caption;
+        }
         liveLinkEl.href = data.liveUrl;
         repoLinkEl.href = data.repoUrl;
 

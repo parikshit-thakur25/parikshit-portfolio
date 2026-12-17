@@ -755,7 +755,12 @@
 
             <div class="case-study-body" id="caseStudyDemoPanel" hidden>
                 <div class="cs-demo-preview">
-                    <img id="csDemoImg" src="" alt="Project Demo Preview">
+                    <div class="cs-demo-media-wrap">
+                        <img id="csDemoImg" src="" alt="Project Demo Preview">
+                        <video id="csDemoVideo" autoplay loop muted playsinline hidden></video>
+                        <span class="cs-demo-step-pill" id="csDemoStepPill">Step 1/3</span>
+                    </div>
+                    <div class="cs-demo-steps" id="csDemoSteps" aria-label="Interactive demo walkthrough steps"></div>
                     <p class="cs-demo-caption" id="csDemoCaption"></p>
                     <div class="cs-demo-actions">
                         <a id="csLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-card btn-deploy">Open Live App ↗</a>
@@ -766,6 +771,6 @@
         </div>
     </div>
 
-    <script src="script.js?v=20261217f"></script>
+    <script src="script.js?v=20261217g"></script>
 </body>
 </html>
