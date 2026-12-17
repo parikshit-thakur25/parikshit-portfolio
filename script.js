@@ -876,9 +876,13 @@ function initRepoLastActive() {
     if (!badges.length) return;
 
     function formatDaysAgo(isoDate) {
-        const pushedMs = new Date(isoDate).getTime();
-        if (Number.isNaN(pushedMs)) return null;
-        const days = Math.max(0, Math.floor((Date.now() - pushedMs) / 86400000));
+        const pushedDate = new Date(isoDate);
+        if (Number.isNaN(pushedDate.getTime())) return null;
+        const todayMidnight = new Date();
+        todayMidnight.setHours(0, 0, 0, 0);
+        const pushedMidnight = new Date(pushedDate);
+        pushedMidnight.setHours(0, 0, 0, 0);
+        const days = Math.max(0, Math.round((todayMidnight.getTime() - pushedMidnight.getTime()) / 86400000));
         if (days === 0) return 'Today';
         if (days === 1) return '1 day ago';
         return `${days} days ago`;
