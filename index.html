@@ -35,7 +35,7 @@
     <!-- FontAwesome 6 Free Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <link rel="stylesheet" href="style.css?v=20261217m">
+    <link rel="stylesheet" href="style.css?v=20261217n">
 </head>
 <body>
     <!-- Live Interactive Parallax Background Container -->
@@ -75,6 +75,9 @@
                 <a href="#about"><i class="fa-solid fa-user"></i> <span>About</span></a>
                 <a href="#projects"><i class="fa-solid fa-cubes"></i> <span>Projects</span></a>
                 <a href="#contact"><i class="fa-solid fa-envelope"></i> <span>Contact</span></a>
+                <button type="button" id="cmdKBtn" class="cmdk-trigger-btn" title="Quick Command Palette (Cmd+K / Ctrl+K)" aria-label="Open Command Palette">
+                    <kbd>⌘K</kbd>
+                </button>
             </div>
         </div>
     </nav>
@@ -220,7 +223,7 @@
                         </div>
                         <div class="info-row">
                             <span class="label">Location</span>
-                            <span class="val">India (UTC+5:30)</span>
+                            <span class="val">Dehradun, India • <span id="liveIstTime">IST</span></span>
                         </div>
                     </div>
 
@@ -662,6 +665,7 @@
         <section id="contact" class="cyber-section contact-card-wrapper">
             <div class="contact-card-box">
                 <span class="contact-kicker">/CONTACT</span>
+                <p id="warmVisitorGreeting" class="contact-warm-greeting">Thanks for stopping by!</p>
                 <h2 class="contact-heading">Let's build something.</h2>
                 <p class="contact-subtext">
                     I'm open to Full-Stack, AI / ML &amp; software engineering internships for 2026.<br class="hidden-mobile">
@@ -779,6 +783,19 @@
         </div>
     </div>
 
-    <script src="script.js?v=20261217k"></script>
+    <!-- Command Palette (Cmd+K / Ctrl+K) -->
+    <div id="cmdKModal" class="cmdk-modal" role="dialog" aria-modal="true" aria-label="Quick Command Palette" hidden>
+        <div class="cmdk-backdrop" data-close-cmdk></div>
+        <div class="cmdk-dialog">
+            <div class="cmdk-input-wrap">
+                <span class="cmdk-search-icon" aria-hidden="true">⌘</span>
+                <input type="text" id="cmdKInput" placeholder="Type a command or search (e.g. Raahi360, resume, email)..." autocomplete="off">
+                <button type="button" class="cmdk-esc-hint" data-close-cmdk>ESC</button>
+            </div>
+            <ul class="cmdk-list" id="cmdKList" role="listbox"></ul>
+        </div>
+    </div>
+
+    <script src="script.js?v=20261217n"></script>
 </body>
 </html>

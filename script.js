@@ -15,6 +15,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // Live Repo Last-Worked-On (Days Only) - run immediately so it never stays '...'
     initRepoLastActive();
 
+    // Warm Personal Touch (Live IST Clock + Greeting)
+    initWarmPersonalTouch();
+
+    // Smooth Scroll-Reveal Transitions
+    initScrollReveal();
+
+    // Cmd+K Quick Command Palette
+    initCommandPalette();
+
     // Subtle Hero Scroll Hint
     const heroScrollHint = document.getElementById('heroScrollHint');
     if (heroScrollHint) {
@@ -1033,4 +1042,171 @@ function initGitHubContributionsGraph() {
             totalEl.textContent = 'View live contributions on GitHub (@parikshit-thakur25)';
             rangeEl.textContent = 'github.com/parikshit-thakur25';
         });
+}
+
+/* Warm Personal Touch: Live Dehradun IST Clock & Time-of-Day Greeting */
+function initWarmPersonalTouch() {
+    const istEl = document.getElementById('liveIstTime');
+    const greetingEl = document.getElementById('warmVisitorGreeting');
+
+    function updateTime() {
+        const now = new Date();
+        if (istEl) {
+            try {
+                const istStr = new Intl.DateTimeFormat('en-IN', {
+                    timeZone: 'Asia/Kolkata',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                }).format(now);
+                istEl.textContent = `${istStr} IST`;
+            } catch (_) {
+                istEl.textContent = 'IST';
+            }
+        }
+        if (greetingEl) {
+            const hr = now.getHours();
+            const part = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+            greetingEl.textContent = `${part} — thanks for stopping by!`;
+        }
+    }
+
+    updateTime();
+    setInterval(updateTime, 30000);
+}
+
+/* Smooth Scroll-Reveal Transitions for Sections */
+function initScrollReveal() {
+    const sections = document.querySelectorAll('.cyber-section');
+    if (!sections.length) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+    sections.forEach(sec => sec.classList.add('reveal-pending'));
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08 });
+
+    sections.forEach(sec => observer.observe(sec));
+}
+
+/* Quick Command Palette (Cmd+K / Ctrl+K) */
+function initCommandPalette() {
+    const modal = document.getElementById('cmdKModal');
+    const triggerBtn = document.getElementById('cmdKBtn');
+    const input = document.getElementById('cmdKInput');
+    const listEl = document.getElementById('cmdKList');
+    if (!modal || !input || !listEl) return;
+
+    const ACTIONS = [
+        { label: 'Go to Home', hint: 'Section', run: () => document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Go to About & Skills', hint: 'Section', run: () => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Go to Projects', hint: 'Section', run: () => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }) },
+        { label: 'Open Case Study: Raahi360', hint: 'Architecture', run: () => document.querySelector('[data-case-study="raahi360"]')?.click() },
+        { label: 'Open Case Study: CodeLens Studio', hint: 'Architecture', run: () => document.querySelector('[data-case-study="codelens"]')?.click() },
+        { label: 'Open Case Study: CardioVision AI', hint: 'Architecture', run: () => document.querySelector('[data-case-study="cardiovision"]')?.click() },
+        { label: 'Copy Email (work.parikshit07@gmail.com)', hint: 'Clipboard', run: () => document.getElementById('copyEmailBtn')?.click() },
+        {
+            label: 'Download Resume (PDF)',
+            hint: 'File',
+            run: () => {
+                const a = document.createElement('a');
+                a.href = 'resume.pdf';
+                a.download = 'Parikshit_Thakur_Resume.pdf';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+            }
+        },
+        { label: 'Open GitHub (@parikshit-thakur25)', hint: 'External ↗', run: () => window.open('https://github.com/parikshit-thakur25', '_blank', 'noopener,noreferrer') },
+        { label: 'Open LinkedIn', hint: 'External ↗', run: () => window.open('https://www.linkedin.com/in/parikshit-thakur-1a098a2a3', '_blank', 'noopener,noreferrer') }
+    ];
+
+    let filtered = ACTIONS.slice();
+    let activeIdx = 0;
+
+    function renderList() {
+        if (!filtered.length) {
+            listEl.innerHTML = '<li class="cmdk-item"><span>No matching commands</span></li>';
+            return;
+        }
+        listEl.innerHTML = filtered
+            .map((act, i) => `<li class="cmdk-item${i === activeIdx ? ' is-active' : ''}" data-cmd-idx="${i}" role="option" aria-selected="${i === activeIdx}"><span>${act.label}</span><span class="cmdk-item-hint">${act.hint}</span></li>`)
+            .join('');
+
+        listEl.querySelectorAll('.cmdk-item[data-cmd-idx]').forEach(el => {
+            el.addEventListener('click', () => {
+                const idx = Number(el.getAttribute('data-cmd-idx'));
+                executeAction(idx);
+            });
+        });
+    }
+
+    function executeAction(idx) {
+        const act = filtered[idx];
+        closePalette();
+        if (act && typeof act.run === 'function') act.run();
+    }
+
+    function openPalette() {
+        input.value = '';
+        filtered = ACTIONS.slice();
+        activeIdx = 0;
+        renderList();
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => input.focus(), 10);
+    }
+
+    function closePalette() {
+        if (modal.hidden) return;
+        modal.hidden = true;
+        document.body.style.overflow = '';
+    }
+
+    if (triggerBtn) triggerBtn.addEventListener('click', openPalette);
+    modal.querySelectorAll('[data-close-cmdk]').forEach(el => el.addEventListener('click', closePalette));
+
+    input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase();
+        filtered = ACTIONS.filter(a => a.label.toLowerCase().includes(q) || a.hint.toLowerCase().includes(q));
+        activeIdx = 0;
+        renderList();
+    });
+
+    input.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (filtered.length) {
+                activeIdx = (activeIdx + 1) % filtered.length;
+                renderList();
+            }
+        } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (filtered.length) {
+                activeIdx = (activeIdx - 1 + filtered.length) % filtered.length;
+                renderList();
+            }
+        } else if (e.key === 'Enter') {
+            e.preventDefault();
+            if (filtered.length) executeAction(activeIdx);
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            if (modal.hidden) openPalette();
+            else closePalette();
+        } else if (e.key === 'Escape' && !modal.hidden) {
+            closePalette();
+        }
+    });
 }

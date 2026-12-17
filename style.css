@@ -2820,3 +2820,151 @@ body {
         display: none;
     }
 }
+
+/* ══════════════════════════════════════════════════════════════
+   13. COMMAND PALETTE (CMD+K), WARM GREETING & SCROLL REVEAL
+══════════════════════════════════════════════════════════════ */
+.cmdk-trigger-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid #27272a;
+    border-radius: 6px;
+    padding: 3px 8px;
+    color: #a1a1aa;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.cmdk-trigger-btn:hover {
+    border-color: #00b4ff;
+    color: #ffffff;
+    background: rgba(0, 180, 255, 0.12);
+}
+
+.cmdk-trigger-btn kbd {
+    font-family: inherit;
+}
+
+.cmdk-modal[hidden] {
+    display: none;
+}
+
+.cmdk-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 12vh 1rem 1rem;
+}
+
+.cmdk-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(4, 6, 10, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.cmdk-dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 540px;
+    background: #0c0f16;
+    border: 1px solid rgba(0, 180, 255, 0.35);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 32px rgba(0, 180, 255, 0.15);
+}
+
+.cmdk-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #1f232c;
+}
+
+.cmdk-search-icon {
+    color: #00b4ff;
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+}
+
+.cmdk-input-wrap input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fafafa;
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+}
+
+.cmdk-esc-hint {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #27272a;
+    color: #a1a1aa;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.cmdk-list {
+    list-style: none;
+    max-height: 320px;
+    overflow-y: auto;
+    padding: 6px;
+}
+
+.cmdk-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-radius: 8px;
+    color: #d4d4d8;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.cmdk-item.is-active,
+.cmdk-item:hover {
+    background: rgba(0, 180, 255, 0.14);
+    color: #ffffff;
+}
+
+.cmdk-item-hint {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #71717a;
+}
+
+.cmdk-item.is-active .cmdk-item-hint {
+    color: #7dd3fc;
+}
+
+.contact-warm-greeting {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: #38bdf8;
+    margin-bottom: 0.35rem;
+}
+
+/* Smooth Scroll Reveal */
+.cyber-section.reveal-pending {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cyber-section.reveal-pending.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
