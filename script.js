@@ -319,10 +319,11 @@ function initLiveAmbientBackground() {
     requestAnimationFrame(animate);
 }
 
-/* Cursive Handwriting Intro Splash Screen Sequence ("hello" only) */
+/* Cursive Handwriting Intro Splash Screen Sequence ("Hello" + Live Quote) */
 function initIntroSplash() {
     const splashOverlay = document.getElementById('introSplash');
     const splashText = document.getElementById('splashText');
+    const splashSubtitle = document.getElementById('splashSubtitle');
     const skipSplashBtn = document.getElementById('skipSplashBtn');
 
     if (!splashOverlay || !splashText) return;
@@ -341,12 +342,12 @@ function initIntroSplash() {
         setTimeout(triggerHeroNameShuffle, 150);
     }
 
-    // Safety timeout: dismisses automatically within 4.5s so it's unhurried and never stalls
+    // Safety timeout: dismisses automatically after Hello + quote finish
     setTimeout(() => {
         if (!hasExited) {
             exitSplash();
         }
-    }, 4500);
+    }, 6800);
 
     if (skipSplashBtn) {
         skipSplashBtn.addEventListener('click', (e) => {
@@ -364,9 +365,31 @@ function initIntroSplash() {
         }
     });
 
+    const quotes = [
+        '"First, solve the problem. Then, write the code."',
+        '"Simplicity is the soul of efficiency."',
+        '"Make it work, make it right, make it fast."',
+        '"Build software that ships, not just ideas."',
+        '"Clean code always looks like it was written by someone who cares."'
+    ];
+    const selectedQuote = quotes[Math.floor(Math.random() * quotes.length)];
+
     const phrase = "Hello";
     let charIdx = 0;
-    const typeSpeed = 240;
+    let quoteIdx = 0;
+    const typeSpeed = 220;
+    const quoteSpeed = 42;
+
+    function typeQuote() {
+        if (hasExited || !splashSubtitle) return;
+        if (quoteIdx < selectedQuote.length) {
+            splashSubtitle.textContent += selectedQuote.charAt(quoteIdx);
+            quoteIdx++;
+            setTimeout(typeQuote, quoteSpeed);
+        } else {
+            setTimeout(exitSplash, 1100);
+        }
+    }
 
     function typeHello() {
         if (hasExited) return;
@@ -375,12 +398,11 @@ function initIntroSplash() {
             charIdx++;
             setTimeout(typeHello, typeSpeed);
         } else {
-            // Once "Hello" is fully typed, pause gracefully, then reveal main interface!
-            setTimeout(exitSplash, 1100);
+            setTimeout(typeQuote, 350);
         }
     }
 
-    setTimeout(typeHello, 380);
+    setTimeout(typeHello, 360);
 }
 
 /* Live Matrix / Cyber Text-Shuffling for "Parikshit Thakur" */
