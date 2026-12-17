@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 break;
             case 'profile':
             case 'projects':
-                appendTerminalLine('> 1. Raahi360 — AI Travel Intelligence & Live Weather Telemetry (40+ destinations)', 'term-response blue');
+                appendTerminalLine('> 1. MiniGit v1.0 — Pure-Python VCS (SHA-1 + zlib, trees, 3-way merge & Object X-Ray)', 'term-response blue');
                 appendTerminalLine('> 2. CodeLens Studio — Multi-Language IDE, SVG Flowcharts & Big-O AST Analyzer', 'term-response cyan');
                 appendTerminalLine('> 3. CardioVision AI — Clinical Heart Disease Risk Assessment (94.2% accuracy)', 'term-response blue');
                 break;
@@ -540,7 +540,7 @@ function initLiveTerminalLoop() {
     const phrases = [
         'Full-Stack Developer & Applied AI Builder.',
         'Shipping fast React interfaces & Python APIs.',
-        'Building Raahi360, CodeLens Studio & CardioVision AI.'
+        'Building MiniGit v1.0, CodeLens Studio & CardioVision AI.'
     ];
 
     let phraseIdx = 0;
@@ -598,7 +598,7 @@ function initSkillProjectLinks() {
 
     function resolveTargetId(text) {
         const lower = text.toLowerCase();
-        if (lower.includes('raahi360')) return 'project-raahi360';
+        if (lower.includes('minigit')) return 'project-minigit';
         if (lower.includes('codelens')) return 'project-codelens';
         if (lower.includes('cardiovision')) return 'project-cardiovision';
         return null;
@@ -667,35 +667,35 @@ function initCaseStudyModal() {
     const demoPanel = document.getElementById('caseStudyDemoPanel');
 
     const CASE_STUDIES = {
-        raahi360: {
-            kicker: '/CASE_STUDY · AI TRAVEL INTELLIGENCE',
-            title: 'Raahi360',
-            arch: ['React 18 + TypeScript UI', 'FastAPI Async Router', 'Open-Meteo Telemetry API', 'Fog & Suitability Scorer'],
+        minigit: {
+            kicker: '/CASE_STUDY · VERSION CONTROL INTERNALS',
+            title: 'MiniGit v1.0',
+            arch: ['Working Directory', '.minigit/index Staging', 'SHA-1 + zlib Objects', 'FastAPI & Web X-Ray'],
             highlights: [
-                'Aggregates live weather, visibility, and elevation data across 40+ Indian destinations in 16 states.',
-                'Computes multi-profile travel suitability scores (solo, family, adventure) with dynamic fog-risk modeling.',
-                'In-memory TTL caching reduces redundant Open-Meteo API calls and keeps destination searches snappy.'
+                'Implements content-addressable blob, binary tree, and commit objects compressed with zlib under .minigit/objects.',
+                'Supports staging (add/reset/rm), unified line diffs, .minigitignore filtering, branch refs, and 3-way merging with conflict markers.',
+                'Paired with a FastAPI + interactive Web Object X-Ray sandbox showing how disk objects evolve in real time.'
             ],
             bug: {
-                problem: 'Rapid origin/destination filter changes fired overlapping weather requests, causing stale scores to overwrite newer results.',
-                cause: 'Async responses resolved out of order without request cancellation.',
-                fix: 'Added AbortController cancellation on superseded frontend fetches and normalized backend telemetry schemas.'
+                problem: 'Three-way merge occasionally overwrote untouched files or missed nested path conflicts across diverged branches.',
+                cause: 'Lowest common ancestor (LCA) commit lookup walked only the first parent instead of finding the true merge base.',
+                fix: 'Implemented BFS ancestor intersection across both branch histories and added deterministic 3-way diff conflict markers.'
             },
             metrics: [
-                { val: '40+', lbl: 'Destinations Covered' },
-                { val: '16 States', lbl: 'Live Telemetry Grid' },
-                { val: '<300ms', lbl: 'Cached API Response' }
+                { val: 'SHA-1 + zlib', lbl: 'Object Store' },
+                { val: '3-Way Merge', lbl: 'Conflict Resolution' },
+                { val: 'Object X-Ray', lbl: 'Live Web Sandbox' }
             ],
-            img: 'raahi360-ui.png',
+            img: 'minigit-ui.png',
             video: null,
             demoSteps: [
-                { label: '1. GPS & Origin', caption: 'Selects starting city or live GPS coordinates and calculates road distances across 40+ Indian destinations.', img: 'raahi360-ui.png', scale: '1', origin: '50% 50%' },
-                { label: '2. Live Telemetry', caption: 'Fetches Open-Meteo temperature, visibility, and elevation feeds to model real-time fog risk.', img: 'raahi360-ui.png', scale: '1.24', origin: '50% 35%' },
-                { label: '3. Raahi Score', caption: 'Computes 0-100 suitability scores tailored for solo, family, and adventure travel profiles.', img: 'raahi360-ui.png', scale: '1.26', origin: '50% 82%' }
+                { label: '1. Staging & Hashing', caption: 'Stages working directory files into .minigit/index and stores SHA-1 + zlib compressed blobs.', img: 'minigit-ui.png', scale: '1', origin: '50% 50%' },
+                { label: '2. Object Lattice', caption: 'Visualizes working tree, staged index, and main/feature branch pointers live in the browser.', img: 'minigit-ui.png', scale: '1.26', origin: '76% 52%' },
+                { label: '3. Commit & Merge', caption: 'Runs minigit commit, diff, branch, and 3-way merge commands directly from the live sandbox.', img: 'minigit-ui.png', scale: '1.24', origin: '30% 68%' }
             ],
-            caption: 'Raahi360 live travel intelligence dashboard with suitability scoring and interactive Leaflet map. (Render free-tier backend may take ~30s on cold start.)',
-            liveUrl: 'https://raahi360.parikshit07.tech',
-            repoUrl: 'https://github.com/parikshit-thakur25/raahi360'
+            caption: 'MiniGit v1.0 pure-Python VCS paired with an interactive browser Object X-Ray & CLI sandbox.',
+            liveUrl: 'https://minigit.parikshit07.tech',
+            repoUrl: 'https://github.com/parikshit-thakur25/Mini_git'
         },
         codelens: {
             kicker: '/CASE_STUDY · MULTI-LANGUAGE COMPILER IDE',
@@ -1054,7 +1054,7 @@ function initCommandPalette() {
         { label: 'Go to Home', hint: 'Section', run: () => document.getElementById('hero')?.scrollIntoView({ behavior: 'smooth' }) },
         { label: 'Go to About & Skills', hint: 'Section', run: () => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }) },
         { label: 'Go to Projects', hint: 'Section', run: () => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' }) },
-        { label: 'Open Case Study: Raahi360', hint: 'Architecture', run: () => document.querySelector('[data-case-study="raahi360"]')?.click() },
+        { label: 'Open Case Study: MiniGit v1.0', hint: 'Architecture', run: () => document.querySelector('[data-case-study="minigit"]')?.click() },
         { label: 'Open Case Study: CodeLens Studio', hint: 'Architecture', run: () => document.querySelector('[data-case-study="codelens"]')?.click() },
         { label: 'Open Case Study: CardioVision AI', hint: 'Architecture', run: () => document.querySelector('[data-case-study="cardiovision"]')?.click() },
         { label: 'Copy Email (work.parikshit07@gmail.com)', hint: 'Clipboard', run: () => document.getElementById('copyEmailBtn')?.click() },
