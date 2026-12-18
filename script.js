@@ -195,8 +195,8 @@ function initLiveAmbientBackground() {
         const dx = Math.sqrt(3) * r;
         const dy = 1.5 * r;
 
-        ctx.strokeStyle = 'rgba(108, 54, 156, 0.24)';
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = 'rgba(124, 62, 178, 0.42)';
+        ctx.lineWidth = 1.2;
 
         const cols = Math.ceil(width / dx) + 2;
         const rows = Math.ceil(height / dy) + 2;
