@@ -1551,6 +1551,51 @@ body {
     opacity: 1;
 }
 
+/* Featured Wide Rectangular Top Card (MiniGit on Top, 3 Projects Beneath) */
+.data-card.featured-wide-card {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: stretch;
+}
+
+.data-card.featured-wide-card .card-shot {
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    border-bottom: none;
+    border-right: 1px solid #1f2229;
+}
+
+.data-card.featured-wide-card .card-body {
+    padding: 1.75rem 2rem;
+    justify-content: center;
+}
+
+.data-card.featured-wide-card .card-title {
+    font-size: 1.45rem;
+}
+
+.data-card.featured-wide-card .card-desc {
+    font-size: 0.94rem;
+    line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+    .data-card.featured-wide-card {
+        grid-template-columns: 1fr;
+    }
+
+    .data-card.featured-wide-card .card-shot {
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid #1f2229;
+    }
+
+    .data-card.featured-wide-card .card-body {
+        padding: 1.25rem;
+    }
+}
+
 /* Screenshot Thumbnail Frame */
 .card-shot {
     position: relative;
