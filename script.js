@@ -176,56 +176,52 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-/* Static Matte Brinjal Architectural Grid Background (No Mouse Reaction, No Neon) */
+/* Static Crisp Honeycomb Background (No Mouse Motion) */
 function initLiveAmbientBackground() {
     const canvas = document.getElementById('ambientCanvas');
     if (!canvas) return;
 
+    const grid = document.querySelector('.grid-overlay');
+    if (grid) grid.style.display = 'none';
+
     const ctx = canvas.getContext('2d');
 
-    function drawStaticPattern() {
+    function drawHoneycomb() {
         const width = canvas.width = window.innerWidth;
         const height = canvas.height = window.innerHeight;
         ctx.clearRect(0, 0, width, height);
 
-        const step = 64;
-        // Solid, muted brinjal / eggplant tones (no neon violet)
-        const strokeMain = 'rgba(74, 37, 89, 0.28)';    // #4a2559
-        const strokeSub = 'rgba(59, 29, 74, 0.22)';     // #3b1d4a
-        const nodeDot = 'rgba(88, 44, 104, 0.42)';      // #582c68
+        const r = 34; // Hexagon radius
+        const dx = Math.sqrt(3) * r;
+        const dy = 1.5 * r;
 
+        ctx.strokeStyle = 'rgba(72, 132, 196, 0.24)';
         ctx.lineWidth = 1;
 
-        // Clean diagonal architectural weave
-        ctx.strokeStyle = strokeMain;
-        for (let x = -height; x < width + height; x += step) {
-            ctx.beginPath();
-            ctx.moveTo(x, 0);
-            ctx.lineTo(x + height * 0.65, height);
-            ctx.stroke();
-        }
+        const cols = Math.ceil(width / dx) + 2;
+        const rows = Math.ceil(height / dy) + 2;
 
-        ctx.strokeStyle = strokeSub;
-        for (let x = -height; x < width + height; x += step) {
-            ctx.beginPath();
-            ctx.moveTo(x + height * 0.65, 0);
-            ctx.lineTo(x, height);
-            ctx.stroke();
-        }
+        ctx.beginPath();
+        for (let row = -1; row < rows; row++) {
+            for (let col = -1; col < cols; col++) {
+                const cx = col * dx + (row % 2 === 0 ? 0 : dx / 2);
+                const cy = row * dy;
 
-        // Subtle matte brinjal intersection dots
-        ctx.fillStyle = nodeDot;
-        for (let y = 0; y <= height; y += step) {
-            for (let x = 0; x <= width; x += step) {
-                ctx.beginPath();
-                ctx.arc(x, y, 1.3, 0, Math.PI * 2);
-                ctx.fill();
+                for (let i = 0; i < 6; i++) {
+                    const angle = (Math.PI / 3) * i - Math.PI / 6; // pointy-top hex
+                    const px = cx + r * Math.cos(angle);
+                    const py = cy + r * Math.sin(angle);
+                    if (i === 0) ctx.moveTo(px, py);
+                    else ctx.lineTo(px, py);
+                }
+                ctx.closePath();
             }
         }
+        ctx.stroke();
     }
 
-    drawStaticPattern();
-    window.addEventListener('resize', drawStaticPattern);
+    drawHoneycomb();
+    window.addEventListener('resize', drawHoneycomb);
 }
 
 /* Cursive Handwriting Intro Splash Screen Sequence ("Hello" + Live Quote) */
