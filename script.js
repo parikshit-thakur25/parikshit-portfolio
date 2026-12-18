@@ -190,33 +190,38 @@ function initLiveAmbientBackground() {
     const orb3 = document.querySelector('.orb-3');
     const grid = document.querySelector('.grid-overlay');
 
-    const spacing = 44;
+    const spacing = 76;
     let nodes = [];
 
-    function buildVectorGrid() {
+    function buildDiamondLattice() {
         nodes = [];
-        const cols = Math.ceil(width / spacing) + 1;
-        const rows = Math.ceil(height / spacing) + 1;
+        const cols = Math.ceil(width / spacing) + 2;
+        const rows = Math.ceil(height / (spacing * 0.72)) + 2;
         for (let r = 0; r < rows; r++) {
             for (let c = 0; c < cols; c++) {
+                const mask = (r * 7 + c * 13) % 4; // open/incomplete diamond sides
                 nodes.push({
-                    x: c * spacing + (r % 2 === 0 ? 0 : spacing * 0.25),
-                    y: r * spacing,
-                    angle: 0
+                    baseX: c * spacing + (r % 2 === 0 ? 0 : spacing * 0.5),
+                    baseY: r * (spacing * 0.72),
+                    x: c * spacing + (r % 2 === 0 ? 0 : spacing * 0.5),
+                    y: r * (spacing * 0.72),
+                    skipSide: mask,
+                    phaseOffset: (r * 0.45) + (c * 0.35),
+                    scale: 1
                 });
             }
         }
     }
 
-    buildVectorGrid();
+    buildDiamondLattice();
 
     window.addEventListener('resize', () => {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
-        buildVectorGrid();
+        buildDiamondLattice();
     });
 
-    const mouse = { x: null, y: null, radius: 260 };
+    const mouse = { x: null, y: null, radius: 245 };
     let targetParallaxX = 0;
     let targetParallaxY = 0;
     let currentParallaxX = 0;
@@ -273,60 +278,92 @@ function initLiveAmbientBackground() {
             grid.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
         }
 
-        // Subtle cursor radial aura
+        // Subtle Brinjal Purple cursor aura
         if (mouse.x !== null && mouse.y !== null) {
-            const aura = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 260);
-            aura.addColorStop(0, 'rgba(0, 180, 255, 0.08)');
-            aura.addColorStop(0.55, 'rgba(0, 110, 220, 0.03)');
+            const aura = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 250);
+            aura.addColorStop(0, 'rgba(147, 51, 234, 0.12)');
+            aura.addColorStop(0.55, 'rgba(88, 28, 135, 0.05)');
             aura.addColorStop(1, 'transparent');
             ctx.fillStyle = aura;
             ctx.fillRect(0, 0, width, height);
         }
 
         ctx.lineCap = 'round';
+        const baseRadius = 18;
 
         for (let i = 0; i < nodes.length; i++) {
             const n = nodes[i];
-            const wavePhase = n.x * 0.0075 + n.y * 0.0055 - time * 0.0014;
-            const ambientAngle = Math.sin(wavePhase) * 0.85 + Math.cos(n.y * 0.008 - time * 0.0009) * 0.45;
-            const ambientGlow = Math.pow((Math.sin(wavePhase) + 1) * 0.5, 2) * 0.38;
+            const wavePhase = n.baseX * 0.0065 + n.baseY * 0.005 - time * 0.0013;
+            const ambientGlow = Math.pow((Math.sin(wavePhase) + 1) * 0.5, 2) * 0.42;
 
-            let targetAngle = ambientAngle;
             let influence = 0;
+            let shiftX = Math.sin(time * 0.0008 + n.phaseOffset) * 2.5;
+            let shiftY = Math.cos(time * 0.0007 + n.phaseOffset) * 2.5;
 
             if (mouse.x !== null && mouse.y !== null) {
-                const dx = mouse.x - n.x;
-                const dy = mouse.y - n.y;
+                const dx = mouse.x - n.baseX;
+                const dy = mouse.y - n.baseY;
                 const dist = Math.hypot(dx, dy);
                 if (dist < mouse.radius) {
                     influence = 1 - dist / mouse.radius;
-                    targetAngle = Math.atan2(dy, dx);
+                    shiftX += (dx / (dist || 1)) * influence * 9;
+                    shiftY += (dy / (dist || 1)) * influence * 9;
                 }
             }
 
-            // Smooth shortest-angle interpolation
-            let diff = targetAngle - n.angle;
-            while (diff > Math.PI) diff -= Math.PI * 2;
-            while (diff < -Math.PI) diff += Math.PI * 2;
-            n.angle += diff * (0.08 + influence * 0.14);
+            n.x += (n.baseX + shiftX - n.x) * 0.12;
+            n.y += (n.baseY + shiftY - n.y) * 0.12;
 
-            const visualEnergy = Math.max(ambientGlow, influence);
-            const len = 8.5 + visualEnergy * 8;
-            const half = len * 0.5;
-            const cos = Math.cos(n.angle);
-            const sin = Math.sin(n.angle);
+            const energy = Math.max(ambientGlow, influence);
+            const rSize = baseRadius + energy * 7;
 
-            const r = Math.round(70 + (0 - 70) * visualEnergy);
-            const g = Math.round(84 + (180 - 84) * visualEnergy);
-            const b = Math.round(104 + (255 - 104) * visualEnergy);
-            const alpha = 0.25 + visualEnergy * 0.6;
+            // Brinjal / Aubergine Purple palette (#581c87 -> #9333ea -> #c084fc)
+            const red = Math.round(92 + (168 - 92) * energy);
+            const green = Math.round(42 + (85 - 42) * energy);
+            const blue = Math.round(145 + (247 - 145) * energy);
+            const alpha = 0.16 + energy * 0.56;
 
-            ctx.beginPath();
-            ctx.moveTo(n.x - cos * half, n.y - sin * half);
-            ctx.lineTo(n.x + cos * half, n.y + sin * half);
-            ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = 1.15 + visualEnergy * 0.75;
-            ctx.stroke();
+            const top = [n.x, n.y - rSize];
+            const right = [n.x + rSize * 0.85, n.y];
+            const bottom = [n.x, n.y + rSize];
+            const left = [n.x - rSize * 0.85, n.y];
+            const sides = [
+                [top, right],
+                [right, bottom],
+                [bottom, left],
+                [left, top]
+            ];
+
+            ctx.strokeStyle = `rgba(${red}, ${green}, ${blue}, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 0.85 + energy * 0.85;
+
+            // Draw incomplete / open diamond facets (skip 1 or 2 sides for networking look)
+            for (let s = 0; s < 4; s++) {
+                if (s === n.skipSide || (energy < 0.25 && s === (n.skipSide + 2) % 4)) continue;
+                const [p1, p2] = sides[s];
+                ctx.beginPath();
+                ctx.moveTo(p1[0], p1[1]);
+                ctx.lineTo(p2[0], p2[1]);
+                ctx.stroke();
+            }
+
+            // Small diamond vertex node dot
+            if (energy > 0.18) {
+                ctx.beginPath();
+                ctx.arc(top[0], top[1], 1.2 + energy * 1.1, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(192, 132, 252, ${(0.25 + energy * 0.55).toFixed(3)})`;
+                ctx.fill();
+            }
+
+            // Live brinjal-purple network threads connecting nearby diamond nodes to cursor
+            if (influence > 0.18 && mouse.x !== null && mouse.y !== null) {
+                ctx.beginPath();
+                ctx.moveTo(n.x, n.y);
+                ctx.lineTo(mouse.x, mouse.y);
+                ctx.strokeStyle = `rgba(168, 85, 247, ${(influence * 0.32).toFixed(3)})`;
+                ctx.lineWidth = 0.75;
+                ctx.stroke();
+            }
         }
 
         if (!reduceMotion) {
