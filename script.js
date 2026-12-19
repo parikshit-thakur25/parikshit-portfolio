@@ -799,9 +799,9 @@ function initCommandPalette() {
             }
         },
         {
-            label: 'View Certificate — Full Stack Developer (PNG)',
-            hint: 'Certificate',
-            keywords: 'certificates cft simplilearn full stack',
+            label: 'View Certificate',
+            hint: 'PNG',
+            keywords: 'certificate certificates cft',
             run: () => window.open('cert-fullstack.png', '_blank', 'noopener,noreferrer')
         },
         { label: 'Open GitHub (@parikshit-thakur25)', hint: 'External ↗', run: () => window.open('https://github.com/parikshit-thakur25', '_blank', 'noopener,noreferrer') },
