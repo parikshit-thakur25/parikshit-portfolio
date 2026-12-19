@@ -798,6 +798,12 @@ function initCommandPalette() {
                 a.remove();
             }
         },
+        {
+            label: 'View Certificate — Full Stack Developer (PNG)',
+            hint: 'Certificate',
+            keywords: 'certificates cft simplilearn full stack',
+            run: () => window.open('cert-fullstack.png', '_blank', 'noopener,noreferrer')
+        },
         { label: 'Open GitHub (@parikshit-thakur25)', hint: 'External ↗', run: () => window.open('https://github.com/parikshit-thakur25', '_blank', 'noopener,noreferrer') },
         { label: 'Open LinkedIn', hint: 'External ↗', run: () => window.open('https://www.linkedin.com/in/parikshit-thakur-1a098a2a3', '_blank', 'noopener,noreferrer') }
     ];
@@ -849,7 +855,7 @@ function initCommandPalette() {
 
     input.addEventListener('input', () => {
         const q = input.value.trim().toLowerCase();
-        filtered = ACTIONS.filter(a => a.label.toLowerCase().includes(q) || a.hint.toLowerCase().includes(q));
+        filtered = ACTIONS.filter(a => a.label.toLowerCase().includes(q) || a.hint.toLowerCase().includes(q) || (a.keywords || '').toLowerCase().includes(q));
         activeIdx = 0;
         renderList();
     });
