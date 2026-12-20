@@ -709,36 +709,14 @@ function initGitHubContributionsGraph() {
         });
 }
 
-/* Warm Personal Touch: Live Dehradun IST Clock (HH:MM:SS) & Time-of-Day Greeting */
+/* Warm Personal Touch: Time-of-Day Greeting */
 function initWarmPersonalTouch() {
-    const heroClockEl = document.getElementById('heroDigitalClock');
     const greetingEl = document.getElementById('warmVisitorGreeting');
+    if (!greetingEl) return;
 
-    function updateTime() {
-        const now = new Date();
-        if (heroClockEl) {
-            try {
-                const fullIst = new Intl.DateTimeFormat('en-IN', {
-                    timeZone: 'Asia/Kolkata',
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit',
-                    hour12: true
-                }).format(now);
-                heroClockEl.textContent = `${fullIst} IST`;
-            } catch (_) {
-                heroClockEl.textContent = now.toLocaleTimeString();
-            }
-        }
-        if (greetingEl) {
-            const hr = now.getHours();
-            const part = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
-            greetingEl.textContent = `${part} — thanks for stopping by!`;
-        }
-    }
-
-    updateTime();
-    setInterval(updateTime, 1000);
+    const hr = new Date().getHours();
+    const part = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+    greetingEl.textContent = `${part} — thanks for stopping by!`;
 }
 
 /* Smooth Scroll-Reveal Transitions for Sections */
