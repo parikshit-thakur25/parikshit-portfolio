@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-/* Static 3D-Perspective Pin & Thread Network Background */
+/* Static Cyber Cyan-Blue Mesh Network Background on AMOLED Black */
 function initLiveAmbientBackground() {
     const canvas = document.getElementById('ambientCanvas');
     if (!canvas) return;
@@ -186,7 +186,6 @@ function initLiveAmbientBackground() {
 
     const ctx = canvas.getContext('2d');
 
-    // Deterministic pseudo-random generator for clean consistent pin placement
     function seededRandom(seed) {
         let s = seed % 2147483647;
         if (s <= 0) s += 2147483646;
@@ -196,101 +195,73 @@ function initLiveAmbientBackground() {
         };
     }
 
-    function drawPinNetwork() {
+    function drawCyanMeshNetwork() {
         const width = canvas.width = window.innerWidth;
         const height = canvas.height = window.innerHeight;
         ctx.clearRect(0, 0, width, height);
 
         const rand = seededRandom(4207);
-        const pins = [];
-        const cols = Math.max(6, Math.round(width / 170));
-        const rows = Math.max(5, Math.round(height / 150));
+        const nodes = [];
+        const cols = Math.max(7, Math.round(width / 150));
+        const rows = Math.max(5, Math.round(height / 140));
         const cellW = width / cols;
         const cellH = height / rows;
 
         for (let r = 0; r < rows; r++) {
             for (let c = 0; c < cols; c++) {
-                // Depth factor from top (far) to bottom (near)
-                const ny = (r + 0.2 + rand() * 0.65) / rows;
-                const depth = 0.35 + ny * 0.65;
-                const baseX = (c + 0.15 + rand() * 0.7) * cellW;
-                const baseY = ny * height;
-                const pinHeight = 16 + depth * 22;
-
-                pins.push({
-                    bx: baseX,
-                    by: baseY,
-                    hx: baseX,
-                    hy: baseY - pinHeight,
-                    depth
+                nodes.push({
+                    x: (c + 0.15 + rand() * 0.7) * cellW,
+                    y: (r + 0.15 + rand() * 0.7) * cellH,
+                    radius: 1.2 + rand() * 1.4,
+                    isBlue: rand() > 0.65
                 });
             }
         }
 
-        // Draw taut Amber-Gold threads connecting nearby pinheads
-        const maxLinkDist = Math.min(width, height) * 0.34;
+        // Clean Cyber Cyan-Blue mesh connections
+        const maxLinkDist = Math.min(width, height) * 0.28;
         ctx.lineCap = 'round';
-        for (let i = 0; i < pins.length; i++) {
+        for (let i = 0; i < nodes.length; i++) {
             let links = 0;
-            for (let j = i + 1; j < pins.length; j++) {
-                const dx = pins[i].hx - pins[j].hx;
-                const dy = pins[i].hy - pins[j].hy;
+            for (let j = i + 1; j < nodes.length; j++) {
+                const dx = nodes[i].x - nodes[j].x;
+                const dy = nodes[i].y - nodes[j].y;
                 const dist = Math.hypot(dx, dy);
                 if (dist < maxLinkDist && links < 4) {
-                    const avgDepth = (pins[i].depth + pins[j].depth) * 0.5;
-                    const distFade = 1 - dist / maxLinkDist;
-                    const alpha = Math.min(0.46, (0.12 + distFade * 0.34) * avgDepth);
-
+                    const fade = 1 - dist / maxLinkDist;
+                    const alpha = Math.min(0.32, 0.07 + fade * 0.25);
                     ctx.beginPath();
-                    ctx.moveTo(pins[i].hx, pins[i].hy);
-                    ctx.lineTo(pins[j].hx, pins[j].hy);
-                    ctx.strokeStyle = `rgba(245, 158, 11, ${alpha.toFixed(3)})`;
-                    ctx.lineWidth = 0.65 + avgDepth * 0.7;
+                    ctx.moveTo(nodes[i].x, nodes[i].y);
+                    ctx.lineTo(nodes[j].x, nodes[j].y);
+                    ctx.strokeStyle = nodes[i].isBlue
+                        ? `rgba(14, 165, 233, ${alpha.toFixed(3)})`
+                        : `rgba(6, 182, 212, ${alpha.toFixed(3)})`;
+                    ctx.lineWidth = 0.7 + fade * 0.6;
                     ctx.stroke();
                     links++;
                 }
             }
         }
 
-        // Draw standing metallic pins back-to-front
-        pins.sort((a, b) => a.by - b.by);
-        for (const p of pins) {
-            // Subtle shadow at pin base
-            const shadowGrad = ctx.createRadialGradient(p.bx, p.by, 0, p.bx, p.by, 10 * p.depth);
-            shadowGrad.addColorStop(0, `rgba(0, 0, 0, ${(0.55 * p.depth).toFixed(2)})`);
-            shadowGrad.addColorStop(1, 'transparent');
-            ctx.fillStyle = shadowGrad;
+        // Crisp glowing Cyber Cyan-Blue mesh nodes
+        for (const n of nodes) {
+            const halo = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.radius * 4.5);
+            halo.addColorStop(0, n.isBlue ? 'rgba(56, 189, 248, 0.32)' : 'rgba(34, 211, 238, 0.36)');
+            halo.addColorStop(1, 'transparent');
+            ctx.fillStyle = halo;
             ctx.beginPath();
-            ctx.arc(p.bx, p.by, 10 * p.depth, 0, Math.PI * 2);
+            ctx.arc(n.x, n.y, n.radius * 4.5, 0, Math.PI * 2);
             ctx.fill();
 
-            // Metallic vertical shaft
-            const shaftGrad = ctx.createLinearGradient(p.hx, p.hy, p.bx, p.by);
-            shaftGrad.addColorStop(0, `rgba(228, 228, 231, ${(0.45 + 0.4 * p.depth).toFixed(2)})`);
-            shaftGrad.addColorStop(1, `rgba(63, 63, 70, ${(0.25 + 0.3 * p.depth).toFixed(2)})`);
             ctx.beginPath();
-            ctx.moveTo(p.hx, p.hy);
-            ctx.lineTo(p.bx, p.by);
-            ctx.strokeStyle = shaftGrad;
-            ctx.lineWidth = 1 + p.depth * 0.9;
-            ctx.stroke();
-
-            // Amber thread knot wrap just below pinhead
-            ctx.beginPath();
-            ctx.arc(p.hx, p.hy + 2, 1.4 + p.depth * 0.9, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(245, 158, 11, ${(0.45 + 0.4 * p.depth).toFixed(2)})`;
-            ctx.fill();
-
-            // Bright silver pinhead
-            ctx.beginPath();
-            ctx.arc(p.hx, p.hy, 1.3 + p.depth * 1.1, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(250, 250, 250, ${(0.55 + 0.4 * p.depth).toFixed(2)})`;
+            ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+            ctx.fillStyle = n.isBlue ? 'rgba(56, 189, 248, 0.78)' : 'rgba(34, 211, 238, 0.85)';
             ctx.fill();
         }
     }
 
-    drawPinNetwork();
-    window.addEventListener('resize', drawPinNetwork);
+    drawCyanMeshNetwork();
+    window.addEventListener('resize', drawCyanMeshNetwork);
 }
 
 /* Cursive Handwriting Intro Splash Screen Sequence ("Hello" + Live Quote) */
