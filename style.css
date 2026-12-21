@@ -1210,7 +1210,7 @@ body {
 }
 
 .info-row .val.highlight {
-    color: #06b6d4;
+    color: #4e80ee;
     font-family: var(--font-mono);
     font-weight: 600;
 }
