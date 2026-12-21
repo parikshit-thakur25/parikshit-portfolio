@@ -1184,29 +1184,40 @@ body {
 .profile-grid-info {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    background: #111215;
-    border: 1px solid #23252a;
-    border-radius: 10px;
-    padding: 1.25rem;
+    gap: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0.25rem 0;
 }
 
 .info-row {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 1rem;
-    font-size: 0.92rem;
+    padding: 0.68rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.88rem;
+}
+
+.info-row:last-child {
+    border-bottom: none;
 }
 
 .info-row .label {
     color: #71717a;
     font-family: var(--font-mono);
-    font-size: 0.85rem;
+    font-size: 0.84rem;
+    white-space: nowrap;
 }
 
 .info-row .val {
-    color: #fafafa;
+    color: #4e80ee;
+    font-family: var(--font-mono);
     font-weight: 500;
+    font-size: 0.84rem;
+    text-align: right;
 }
 
 .info-row .val.highlight {
