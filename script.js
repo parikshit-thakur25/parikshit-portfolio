@@ -308,14 +308,7 @@ function initIntroSplash() {
         }
     });
 
-    const quotes = [
-        '"First, solve the problem. Then, write the code."',
-        '"Simplicity is the soul of efficiency."',
-        '"Make it work, make it right, make it fast."',
-        '"Build software that ships, not just ideas."',
-        '"Clean code always looks like it was written by someone who cares."'
-    ];
-    const selectedQuote = quotes[Math.floor(Math.random() * quotes.length)];
+    const selectedQuote = '"Think deeply. Build simply. Improve continuously."';
 
     let quoteIdx = 0;
     const quoteSpeed = 42;
