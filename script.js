@@ -79,6 +79,24 @@ document.addEventListener('DOMContentLoaded', () => {
                     }, 2000);
                 }
                 if (copyToast) {
+                    copyToast.textContent = `Copied ${email}!`;
+                    copyToast.classList.add('is-visible');
+                    setTimeout(() => {
+                        copyToast.classList.remove('is-visible');
+                    }, 2400);
+                }
+            });
+        });
+    }
+
+    // Copy Discord Username to Clipboard Handler
+    const discordDockBtn = document.getElementById('discordDockBtn');
+    if (discordDockBtn) {
+        discordDockBtn.addEventListener('click', () => {
+            const handle = discordDockBtn.getAttribute('data-discord') || 'parikshit_techiee';
+            navigator.clipboard.writeText(handle).then(() => {
+                if (copyToast) {
+                    copyToast.textContent = `Copied Discord: ${handle}!`;
                     copyToast.classList.add('is-visible');
                     setTimeout(() => {
                         copyToast.classList.remove('is-visible');
@@ -735,6 +753,7 @@ function initCommandPalette() {
 
 
         { label: 'Copy Email (work.parikshit07@gmail.com)', hint: 'Clipboard', run: () => document.getElementById('copyEmailBtn')?.click() },
+        { label: 'Copy Discord (@parikshit_techiee)', hint: 'Clipboard', run: () => document.getElementById('discordDockBtn')?.click() },
         {
             label: 'Download Resume (PDF)',
             hint: 'File',
