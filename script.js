@@ -233,7 +233,7 @@ function initLiveAmbientBackground() {
                 const dist = Math.hypot(dx, dy);
                 if (dist < maxLinkDist && links < 4) {
                     const fade = 1 - dist / maxLinkDist;
-                    const alpha = Math.min(0.32, 0.07 + fade * 0.25);
+                    const alpha = Math.min(0.20, 0.04 + fade * 0.16);
                     ctx.beginPath();
                     ctx.moveTo(nodes[i].x, nodes[i].y);
                     ctx.lineTo(nodes[j].x, nodes[j].y);
@@ -250,7 +250,7 @@ function initLiveAmbientBackground() {
         // Crisp glowing Cyber Cyan-Blue mesh nodes
         for (const n of nodes) {
             const halo = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.radius * 4.5);
-            halo.addColorStop(0, n.isBlue ? 'rgba(56, 189, 248, 0.32)' : 'rgba(34, 211, 238, 0.36)');
+            halo.addColorStop(0, n.isBlue ? 'rgba(56, 189, 248, 0.20)' : 'rgba(34, 211, 238, 0.22)');
             halo.addColorStop(1, 'transparent');
             ctx.fillStyle = halo;
             ctx.beginPath();
@@ -259,7 +259,7 @@ function initLiveAmbientBackground() {
 
             ctx.beginPath();
             ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
-            ctx.fillStyle = n.isBlue ? 'rgba(56, 189, 248, 0.78)' : 'rgba(34, 211, 238, 0.85)';
+            ctx.fillStyle = n.isBlue ? 'rgba(56, 189, 248, 0.50)' : 'rgba(34, 211, 238, 0.55)';
             ctx.fill();
         }
     }
@@ -880,7 +880,6 @@ function initCommandPalette() {
 
 
         { label: 'Copy Email (work.parikshit07@gmail.com)', hint: 'Clipboard', run: () => document.getElementById('copyEmailBtn')?.click() },
-        { label: 'Open Discord (@parikshit_techiee)', hint: 'External ↗', run: () => window.open('https://discord.com/users/1558366830475747490', '_blank', 'noopener,noreferrer') },
         {
             label: 'View Resume (PDF)',
             hint: 'File',

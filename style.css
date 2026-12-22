@@ -1121,6 +1121,13 @@ body {
 }
 
 /* Profile Card */
+.about-left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+}
+
 .profile-card {
     background: var(--card-bg);
     border: 1px solid var(--card-border);
@@ -1187,7 +1194,7 @@ body {
 }
 
 .info-row .label {
-    color: #71717a;
+    color: #94a3b8;
     font-family: var(--font-mono);
     font-size: 0.84rem;
     white-space: nowrap;
@@ -1258,8 +1265,8 @@ body {
 
 .timeline-year {
     font-family: var(--font-mono);
-    font-size: 0.8rem;
-    color: #71717a;
+    font-size: 0.82rem;
+    color: #94a3b8;
 }
 
 .timeline-title {
@@ -1270,7 +1277,7 @@ body {
 
 .timeline-desc {
     font-size: 0.9rem;
-    color: #a1a1aa;
+    color: #cbd5e1;
 }
 
 /* Section Header Row with Mono Watermark */
@@ -2760,6 +2767,18 @@ body {
     width: 12px;
     height: 12px;
     border-radius: 2.5px;
+}
+
+.about-left-col .gh-contrib-grid {
+    grid-template-rows: repeat(7, 8.5px);
+    grid-auto-columns: 8.5px;
+    gap: 2px;
+}
+
+.about-left-col .gh-cell {
+    width: 8.5px;
+    height: 8.5px;
+    border-radius: 2px;
 }
 
 .gh-contrib-grid .gh-cell:hover {

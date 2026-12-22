@@ -64,7 +64,7 @@
         integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <link rel="stylesheet" href="style.css?v=20261222h">
+    <link rel="stylesheet" href="style.css?v=20261222i">
 </head>
 
 <body>
@@ -216,22 +216,13 @@
                         </svg>
                     </a>
                     <a href="https://www.linkedin.com/in/parikshit-thakur-1a098a2a3" target="_blank"
-                        class="social-icon-btn" title="LinkedIn">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn" aria-label="LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path
                                 d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.74a1.62 1.62 0 1 0 0 3.24 1.62 1.62 0 0 0 0-3.24z" />
                         </svg>
                     </a>
-                    <a href="https://www.instagram.com/pump_manga.co" target="_blank" class="social-icon-btn"
-                        title="Instagram (@pump_manga.co)">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                        </svg>
-                    </a>
-                    <a href="mailto:work.parikshit07@gmail.com" class="social-icon-btn" title="Email">
+                    <a href="mailto:work.parikshit07@gmail.com" class="social-icon-btn" title="Email" aria-label="Email">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                             stroke-width="2">
                             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -285,18 +276,17 @@
             </div>
 
             <div class="about-split-grid">
-                <!-- Left Half: Profile & Career Timeline -->
-                <div class="profile-card">
-                    <div class="card-title-row">
-                        <span class="icon-cyan">⚙</span>
-                        <h3>PROFILE</h3>
-                    </div>
+                <!-- Left Column: Profile + Timeline + GitHub Contributions -->
+                <div class="about-left-col">
+                    <div class="profile-card">
+                        <div class="card-title-row">
+                            <span class="icon-cyan">⚙</span>
+                            <h3>PROFILE</h3>
+                        </div>
 
-                    <p class="profile-bio">
-                        I'm a B.Tech CSE (AI &amp; Data Science) student who builds production-ready software that
-                        ships. My work focuses on React &amp; TypeScript interfaces, Python (FastAPI / Flask) backends,
-                        SQLite/PostgreSQL data layers, and applied ML systems.
-                    </p>
+                        <p class="profile-bio">
+                            I'm a B.Tech CSE (AI &amp; Data Science) student at Graphic Era University with an interest in software engineering and full-stack development. I enjoy solving problems, exploring how software works, and building practical applications.
+                        </p>
 
                     <div class="profile-grid-info">
                         <div class="info-row">
@@ -371,6 +361,31 @@
                     </div>
                 </div>
 
+                    <!-- Live GitHub Contribution Graph -->
+                    <div class="gh-contrib-card" id="ghContribCard" aria-label="GitHub Contributions">
+                        <div class="gh-contrib-header">
+                            <span class="gh-contrib-kicker">GitHub contributions</span>
+                            <p class="gh-contrib-total" id="ghContribTotal">Loading live contributions for
+                                @parikshit-thakur25...</p>
+                        </div>
+                        <div class="gh-contrib-grid-scroll">
+                            <div class="gh-contrib-grid" id="ghContribGrid" aria-label="GitHub contribution heatmap"></div>
+                        </div>
+                        <div class="gh-contrib-footer">
+                            <span class="gh-contrib-range" id="ghContribRange">—</span>
+                            <div class="gh-contrib-legend">
+                                <span>less</span>
+                                <span class="gh-cell lvl-0"></span>
+                                <span class="gh-cell lvl-1"></span>
+                                <span class="gh-cell lvl-2"></span>
+                                <span class="gh-cell lvl-3"></span>
+                                <span class="gh-cell lvl-4"></span>
+                                <span>more</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Right Half: Skills — Where I Used Them (Categorized Project-Mapped Matrix) -->
                 <div id="skills" class="skills-usage-card">
                     <div class="card-title-row">
@@ -419,12 +434,6 @@
                                 </div>
                             </div>
                             <div class="skill-usage-row">
-                                <span class="skill-name-col">Java</span>
-                                <div class="skill-pills-col">
-                                    <span class="skill-pill">CodeLens Sandbox</span>
-                                </div>
-                            </div>
-                            <div class="skill-usage-row">
                                 <span class="skill-name-col">C</span>
                                 <div class="skill-pills-col">
                                     <span class="skill-pill">Core Foundations</span>
@@ -461,6 +470,61 @@
                         </div>
                     </div>
 
+                    <!-- Category: Backend & APIs -->
+                    <div class="skills-category-group">
+                        <div class="skills-cat-title">BACKEND &amp; APIS</div>
+                        <div class="skills-usage-table">
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">FastAPI</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">MiniGit v1.0</span>
+                                    <span class="skill-pill">Raahi360</span>
+                                    <span class="skill-pill">CodeLens</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">Flask</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">CardioVision AI</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">Node.js &amp; Express</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">CodeLens Studio</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">REST APIs</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">MiniGit</span>
+                                    <span class="skill-pill">Raahi360</span>
+                                    <span class="skill-pill">CodeLens</span>
+                                    <span class="skill-pill">CardioVision</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category: CS & Algorithmic Concepts -->
+                    <div class="skills-category-group">
+                        <div class="skills-cat-title">CS &amp; ALGORITHMIC CONCEPTS</div>
+                        <div class="skills-usage-table">
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">SHA-1 &amp; zlib Compression</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">MiniGit Object Store</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">AST Syntax Analysis</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">CodeLens Engine</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Category: AI / ML -->
                     <div class="skills-category-group">
                         <div class="skills-cat-title">AI / MACHINE LEARNING</div>
@@ -472,7 +536,7 @@
                                 </div>
                             </div>
                             <div class="skill-usage-row">
-                                <span class="skill-name-col">SVM &amp; Classifiers</span>
+                                <span class="skill-name-col">Classification Algorithms</span>
                                 <div class="skill-pills-col">
                                     <span class="skill-pill">CardioVision AI</span>
                                 </div>
@@ -498,57 +562,9 @@
                         </div>
                     </div>
 
-                    <!-- Category: Backend -->
+                    <!-- Category: Databases -->
                     <div class="skills-category-group">
-                        <div class="skills-cat-title">BACKEND &amp; ALGORITHMS</div>
-                        <div class="skills-usage-table">
-                            <div class="skill-usage-row">
-                                <span class="skill-name-col">FastAPI</span>
-                                <div class="skill-pills-col">
-                                    <span class="skill-pill">MiniGit v1.0</span>
-                                    <span class="skill-pill">Raahi360</span>
-                                    <span class="skill-pill">CodeLens</span>
-                                </div>
-                            </div>
-                            <div class="skill-usage-row">
-                                <span class="skill-name-col">Flask</span>
-                                <div class="skill-pills-col">
-                                    <span class="skill-pill">CardioVision AI</span>
-                                </div>
-                            </div>
-                            <div class="skill-usage-row">
-                                <span class="skill-name-col">Node.js &amp; Express</span>
-                                <div class="skill-pills-col">
-                                    <span class="skill-pill">CodeLens Studio</span>
-                                </div>
-                            </div>
-                            <div class="skill-usage-row">
-                                <span class="skill-name-col">SHA-1 &amp; zlib Compression</span>
-                                <div class="skill-pills-col">
-                                    <span class="skill-pill">MiniGit Object Store</span>
-                                </div>
-                            </div>
-                            <div class="skill-usage-row">
-                                <span class="skill-name-col">AST Syntax Analysis</span>
-                                <div class="skill-pills-col">
-                                    <span class="skill-pill">CodeLens Engine</span>
-                                </div>
-                            </div>
-                            <div class="skill-usage-row">
-                                <span class="skill-name-col">REST APIs</span>
-                                <div class="skill-pills-col">
-                                    <span class="skill-pill">MiniGit</span>
-                                    <span class="skill-pill">Raahi360</span>
-                                    <span class="skill-pill">CodeLens</span>
-                                    <span class="skill-pill">CardioVision</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Category: Database & Cloud -->
-                    <div class="skills-category-group">
-                        <div class="skills-cat-title">DATABASE &amp; DEPLOYMENT</div>
+                        <div class="skills-cat-title">DATABASES</div>
                         <div class="skills-usage-table">
                             <div class="skill-usage-row">
                                 <span class="skill-name-col">PostgreSQL</span>
@@ -568,18 +584,25 @@
                                     <span class="skill-pill">CodeLens Cloud</span>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+
+                    <!-- Category: Developer Tools & Deployment -->
+                    <div class="skills-category-group">
+                        <div class="skills-cat-title">DEVELOPER TOOLS &amp; DEPLOYMENT</div>
+                        <div class="skills-usage-table">
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">Git, GitHub &amp; VS Code</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">All Repos</span>
+                                </div>
+                            </div>
                             <div class="skill-usage-row">
                                 <span class="skill-name-col">Render &amp; Vercel</span>
                                 <div class="skill-pills-col">
                                     <span class="skill-pill">MiniGit</span>
                                     <span class="skill-pill">Raahi360</span>
                                     <span class="skill-pill">CardioVision AI</span>
-                                </div>
-                            </div>
-                            <div class="skill-usage-row">
-                                <span class="skill-name-col">Git, GitHub &amp; VS Code</span>
-                                <div class="skill-pills-col">
-                                    <span class="skill-pill">All Repos</span>
                                 </div>
                             </div>
                             <div class="skill-usage-row">
@@ -596,47 +619,24 @@
                         <div class="skills-cat-title">CURRENTLY LEARNING</div>
                         <div class="skills-usage-table">
                             <div class="skill-usage-row">
-                                <span class="skill-name-col">Redis</span>
+                                <span class="skill-name-col">Data Structures &amp; Algorithms</span>
                                 <div class="skill-pills-col">
-                                    <span class="skill-pill">In-Memory Caching</span>
+                                    <span class="skill-pill">Problem Solving</span>
                                 </div>
                             </div>
                             <div class="skill-usage-row">
-                                <span class="skill-name-col">Docker</span>
+                                <span class="skill-name-col">Full-Stack Development</span>
                                 <div class="skill-pills-col">
-                                    <span class="skill-pill">Containerization</span>
+                                    <span class="skill-pill">System Architecture</span>
+                                </div>
+                            </div>
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">Java</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">OOP &amp; DSA</span>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-            <p id="projectEmptyState" class="project-empty-state" hidden>No matching projects found.</p>
-        </section>
-
-        <!-- GitHub Contributions Section -->
-        <section id="engineering-activity" class="cyber-section activity-strip-section"
-            aria-label="GitHub Contributions">
-            <!-- Live GitHub Contribution Graph -->
-            <div class="gh-contrib-card" id="ghContribCard">
-                <div class="gh-contrib-header">
-                    <span class="gh-contrib-kicker">GitHub contributions</span>
-                    <p class="gh-contrib-total" id="ghContribTotal">Loading live contributions for
-                        @parikshit-thakur25...</p>
-                </div>
-                <div class="gh-contrib-grid-scroll">
-                    <div class="gh-contrib-grid" id="ghContribGrid" aria-label="GitHub contribution heatmap"></div>
-                </div>
-                <div class="gh-contrib-footer">
-                    <span class="gh-contrib-range" id="ghContribRange">—</span>
-                    <div class="gh-contrib-legend">
-                        <span>less</span>
-                        <span class="gh-cell lvl-0"></span>
-                        <span class="gh-cell lvl-1"></span>
-                        <span class="gh-cell lvl-2"></span>
-                        <span class="gh-cell lvl-3"></span>
-                        <span class="gh-cell lvl-4"></span>
-                        <span>more</span>
                     </div>
                 </div>
             </div>
@@ -898,7 +898,7 @@
                 <p id="warmVisitorGreeting" class="contact-warm-greeting">Thanks for stopping by!</p>
                 <h2 class="contact-heading">Let's build something.</h2>
                 <p class="contact-subtext">
-                    I'm open to Full-Stack, AI / ML &amp; software engineering internships for Summer 2027.<br
+                    I'm seeking Software Engineering and Full-Stack Development internships for Summer 2027.<br
                         class="hidden-mobile">
                     The fastest way to reach me is email.
                 </p>
@@ -968,26 +968,10 @@
                         </svg>
                     </a>
                     <a href="https://www.linkedin.com/in/parikshit-thakur-1a098a2a3" target="_blank"
-                        class="dock-icon-btn" title="LinkedIn" aria-label="LinkedIn">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                        rel="noopener noreferrer" class="dock-icon-btn" title="LinkedIn" aria-label="LinkedIn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path
                                 d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.74a1.62 1.62 0 1 0 0 3.24 1.62 1.62 0 0 0 0-3.24z" />
-                        </svg>
-                    </a>
-                    <a href="https://www.instagram.com/pump_manga.co" target="_blank" class="dock-icon-btn"
-                        title="Instagram" aria-label="Instagram">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                        </svg>
-                    </a>
-                    <a href="https://discord.com/users/1558366830475747490" target="_blank" rel="noopener noreferrer"
-                        class="dock-icon-btn" title="Discord (@parikshit_techiee)" aria-label="Discord">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
                         </svg>
                     </a>
                     <a href="mailto:work.parikshit07@gmail.com" class="dock-icon-btn" title="Email" aria-label="Email">
@@ -1021,7 +1005,7 @@
         </div>
     </div>
 
-    <script src="script.js?v=20261222i"></script>
+    <script src="script.js?v=20261222j"></script>
 </body>
 
 </html>
