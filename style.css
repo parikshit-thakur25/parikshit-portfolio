@@ -293,7 +293,7 @@ body {
     position: sticky;
     top: 0;
     z-index: 99;
-    background: rgba(8, 9, 10, 0.85);
+    background: rgba(2, 4, 8, 0.94);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid #23252a;
@@ -338,7 +338,7 @@ body {
 }
 
 .nav-links a {
-    color: #a1a1aa;
+    color: #cbd5e1;
     text-decoration: none;
     font-family: var(--font-mono);
     font-size: 0.88rem;
@@ -351,7 +351,7 @@ body {
 
 .nav-links a i {
     font-size: 0.82rem;
-    color: #71717a;
+    color: #94a3b8;
     transition: all 0.2s ease;
 }
 
@@ -1194,7 +1194,7 @@ body {
 }
 
 .info-row .label {
-    color: #94a3b8;
+    color: #cbd5e1;
     font-family: var(--font-mono);
     font-size: 0.84rem;
     white-space: nowrap;
@@ -1324,11 +1324,11 @@ body {
     background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 14px;
-    padding: 2rem;
+    padding: 1.65rem;
     backdrop-filter: blur(14px);
     display: flex;
     flex-direction: column;
-    gap: 1.4rem;
+    gap: 1rem;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
     transition: border-color 0.25s ease;
 }
@@ -1349,17 +1349,17 @@ body {
 .skills-category-group {
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
+    gap: 0.45rem;
 }
 
 .skills-cat-title {
     font-family: var(--font-mono);
     font-size: 0.72rem;
     letter-spacing: 1.5px;
-    color: #71717a;
+    color: #a1a1aa;
     font-weight: 700;
     text-transform: uppercase;
-    padding-bottom: 0.35rem;
+    padding-bottom: 0.3rem;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -1374,7 +1374,7 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.52rem 0;
+    padding: 0.36rem 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -1707,7 +1707,7 @@ body {
 }
 
 .card-metrics {
-    color: #71717a;
+    color: #a1a1aa;
     font-size: 0.7rem;
     display: flex;
     align-items: center;
@@ -2770,14 +2770,16 @@ body {
 }
 
 .about-left-col .gh-contrib-grid {
-    grid-template-rows: repeat(7, 8.5px);
-    grid-auto-columns: 8.5px;
+    width: 100%;
+    grid-template-rows: repeat(7, auto);
+    grid-auto-columns: minmax(4.5px, 1fr);
     gap: 2px;
 }
 
 .about-left-col .gh-cell {
-    width: 8.5px;
-    height: 8.5px;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
     border-radius: 2px;
 }
 
