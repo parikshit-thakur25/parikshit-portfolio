@@ -64,7 +64,7 @@
         integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <link rel="stylesheet" href="style.css?v=20261222g">
+    <link rel="stylesheet" href="style.css?v=20261222h">
 </head>
 
 <body>
@@ -83,13 +83,19 @@
         <div class="splash-content">
             <div class="splash-text-wrapper">
                 <svg id="splashHelloSvg" class="splash-hello-svg" viewBox="0 0 540 190" role="img" aria-label="Hello">
-                    <path class="hello-stroke" data-dur="460" data-delay="120" d="M 48 64 C 52 40, 86 30, 94 42 C 96 58, 76 115, 62 146 C 54 156, 38 152, 42 140" />
+                    <path class="hello-stroke" data-dur="460" data-delay="120"
+                        d="M 48 64 C 52 40, 86 30, 94 42 C 96 58, 76 115, 62 146 C 54 156, 38 152, 42 140" />
                     <path class="hello-stroke" data-dur="260" data-delay="40" d="M 52 96 C 90 92, 130 86, 166 90" />
-                    <path class="hello-stroke" data-dur="420" data-delay="40" d="M 164 38 C 156 72, 142 116, 134 144 C 130 154, 158 144, 186 124" />
-                    <path class="hello-stroke" data-dur="420" data-delay="0" d="M 186 124 C 206 114, 226 104, 222 94 C 218 86, 198 94, 192 116 C 186 136, 204 150, 224 144 C 240 139, 254 124, 266 108" />
-                    <path class="hello-stroke" data-dur="440" data-delay="0" d="M 266 108 C 284 82, 308 50, 302 36 C 296 28, 282 42, 278 86 C 275 124, 282 146, 300 145 C 316 144, 328 126, 340 108" />
-                    <path class="hello-stroke" data-dur="440" data-delay="0" d="M 340 108 C 358 82, 382 50, 376 36 C 370 28, 356 42, 352 86 C 349 124, 356 146, 374 145 C 390 144, 402 126, 412 116" />
-                    <path class="hello-stroke" data-dur="520" data-delay="0" d="M 412 116 C 424 102, 440 94, 452 98 C 434 94, 414 108, 414 128 C 414 146, 438 150, 454 136 C 468 122, 464 100, 450 98 C 446 108, 458 122, 494 112" />
+                    <path class="hello-stroke" data-dur="420" data-delay="40"
+                        d="M 164 38 C 156 72, 142 116, 134 144 C 130 154, 158 144, 186 124" />
+                    <path class="hello-stroke" data-dur="420" data-delay="0"
+                        d="M 186 124 C 206 114, 226 104, 222 94 C 218 86, 198 94, 192 116 C 186 136, 204 150, 224 144 C 240 139, 254 124, 266 108" />
+                    <path class="hello-stroke" data-dur="440" data-delay="0"
+                        d="M 266 108 C 284 82, 308 50, 302 36 C 296 28, 282 42, 278 86 C 275 124, 282 146, 300 145 C 316 144, 328 126, 340 108" />
+                    <path class="hello-stroke" data-dur="440" data-delay="0"
+                        d="M 340 108 C 358 82, 382 50, 376 36 C 370 28, 356 42, 352 86 C 349 124, 356 146, 374 145 C 390 144, 402 126, 412 116" />
+                    <path class="hello-stroke" data-dur="520" data-delay="0"
+                        d="M 412 116 C 424 102, 440 94, 452 98 C 434 94, 414 108, 414 128 C 414 146, 438 150, 454 136 C 468 122, 464 100, 450 98 C 446 108, 458 122, 494 112" />
                 </svg>
             </div>
             <p class="splash-subtitle" id="splashSubtitle"></p>
@@ -100,18 +106,24 @@
 
 
     <!-- Navigation Bar -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary Navigation">
         <div class="nav-container">
-            <a href="#" class="nav-brand">
+            <a href="#hero" class="nav-brand">
                 <span class="brand-code">&lt;</span>Parikshit07<span class="gradient-text">.tech</span><span
                     class="brand-code">/&gt;</span>
             </a>
 
-            <div class="nav-links">
-                <a href="#hero"><i class="fa-solid fa-house"></i> <span>Home</span></a>
-                <a href="#about"><i class="fa-solid fa-user"></i> <span>About</span></a>
-                <a href="#projects"><i class="fa-solid fa-cubes"></i> <span>Projects</span></a>
-                <a href="#contact"><i class="fa-solid fa-envelope"></i> <span>Contact</span></a>
+            <button type="button" id="navMenuBtn" class="nav-menu-btn" aria-label="Toggle navigation menu"
+                aria-expanded="false" aria-controls="navLinks">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#hero" data-nav-section="hero"><i class="fa-solid fa-house" aria-hidden="true"></i> <span>Home</span></a>
+                <a href="#about" data-nav-section="about"><i class="fa-solid fa-user" aria-hidden="true"></i> <span>About</span></a>
+                <a href="#projects" data-nav-section="projects"><i class="fa-solid fa-cubes" aria-hidden="true"></i> <span>Projects</span></a>
+                <a href="#contact" data-nav-section="contact"><i class="fa-solid fa-envelope" aria-hidden="true"></i> <span>Contact</span></a>
+                <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-resume-link"><span>Resume</span></a>
                 <button type="button" id="cmdKBtn" class="cmdk-trigger-btn"
                     title="Quick Command Palette (Cmd+K / Ctrl+K)" aria-label="Open Command Palette">
                     <kbd>⌘K</kbd>
@@ -129,7 +141,7 @@
                 <div class="hero-top-pills">
                     <div class="hero-status-pill">
                         <span class="status-pulse-dot" aria-hidden="true"></span>
-                        <span>Available for Summer 2027 SWE / Full-Stack Internships</span>
+                        <span>Seeking Summer 2027 Internships</span>
                     </div>
                 </div>
 
@@ -137,6 +149,7 @@
                     <span class="hero-shuffle-word" data-text="Parikshit">Parikshit</span><br>
                     <span class="hero-shuffle-word" data-text="Thakur">Thakur</span><span class="dot-accent">.</span>
                 </h1>
+                <p class="hero-role-title">Aspiring Software Engineer <span class="role-sep" aria-hidden="true">|</span> Full-Stack Development</p>
 
                 <!-- Sleek Top-Accent Interactive Terminal -->
                 <div class="cyber-terminal-card sleek-accent-terminal">
@@ -147,59 +160,48 @@
                         <p class="term-line"><span class="term-prompt">parikshit@local:~$</span> <span
                                 class="term-cmd-text">execute --profile</span></p>
                         <div class="term-live-row">
-                            <p class="term-response blue"><span id="liveTerminalResp">Full-Stack Developer &amp; Applied
-                                    AI Builder.</span><span class="term-block-cursor" aria-hidden="true"></span></p>
+                            <p class="term-response blue"><span id="liveTerminalResp">Aspiring Software Engineer | Full-Stack Development.</span><span class="term-block-cursor" aria-hidden="true"></span></p>
                             <button type="button" id="termPauseBtn" class="term-pause-btn"
                                 aria-label="Pause terminal typing">[x] pause</button>
                         </div>
                     </div>
                     <div class="terminal-input-row">
                         <span class="term-prompt">parikshit@local:~$</span>
-                        <input type="text" id="terminalInput" placeholder="type help" autocomplete="off">
+                        <input type="text" id="terminalInput" placeholder="type help" autocomplete="off" aria-label="Interactive terminal command input">
                     </div>
                 </div>
 
-                <!-- Action Buttons Row with Live Animated Borders -->
+                <!-- Action Buttons Row -->
                 <div class="hero-actions-row">
                     <a href="#projects" class="btn-live-border btn-live-primary">
                         <span class="btn-inner">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2.5">
+                                stroke-width="2.5" aria-hidden="true">
                                 <polygon points="5 3 19 12 5 21 5 3" />
                             </svg>
                             <span>View Projects</span>
                         </span>
                     </a>
+                    <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-live-border btn-live-primary-outline">
+                        <span class="btn-inner">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="16" y1="13" x2="8" y2="13" />
+                                <line x1="16" y1="17" x2="8" y2="17" />
+                            </svg>
+                            <span>View Resume</span>
+                        </span>
+                    </a>
                     <a href="#contact" class="btn-live-border">
                         <span class="btn-inner">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
+                                stroke-width="2" aria-hidden="true">
                                 <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                                 <polyline points="22,6 12,13 2,6" />
                             </svg>
                             <span>Contact Me</span>
-                        </span>
-                    </a>
-                    <a href="resume.pdf" download="Parikshit_Thakur_Resume.pdf" class="btn-live-border">
-                        <span class="btn-inner">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                                <polyline points="14 2 14 8 20 8" />
-                                <line x1="12" y1="18" x2="12" y2="12" />
-                                <polyline points="9 15 12 18 15 15" />
-                            </svg>
-                            <span>Download Resume</span>
-                        </span>
-                    </a>
-                    <a href="cert-fullstack.png" target="_blank" rel="noopener noreferrer" class="btn-live-border">
-                        <span class="btn-inner">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <circle cx="12" cy="8" r="7" />
-                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
-                            </svg>
-                            <span>Certificate</span>
                         </span>
                     </a>
                 </div>
@@ -315,7 +317,7 @@
                         </div>
                         <div class="info-row">
                             <span class="label">Location</span>
-                            <span class="val">Dehradun, India (UTC+5:30)</span>
+                            <span class="val">India (UTC+5:30)</span>
                         </div>
                         <div class="info-row">
                             <span class="label">Projects</span>
@@ -373,8 +375,8 @@
                 <div id="skills" class="skills-usage-card">
                     <div class="card-title-row">
                         <span class="icon-cyan"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-                                stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
-                                style="vertical-align: -2px;">
+                                stroke="#06b6d4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                                style="vertical-align: -2px;" aria-hidden="true">
                                 <line x1="18" y1="20" x2="18" y2="10" />
                                 <line x1="12" y1="20" x2="12" y2="4" />
                                 <line x1="6" y1="20" x2="6" y2="14" />
@@ -425,7 +427,21 @@
                             <div class="skill-usage-row">
                                 <span class="skill-name-col">C</span>
                                 <div class="skill-pills-col">
-                                    <span class="skill-pill">C Programming Mastery</span>
+                                    <span class="skill-pill">Core Foundations</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category: Frontend & UI -->
+                    <div class="skills-category-group">
+                        <div class="skills-cat-title">FRONTEND &amp; UI</div>
+                        <div class="skills-usage-table">
+                            <div class="skill-usage-row">
+                                <span class="skill-name-col">React.js</span>
+                                <div class="skill-pills-col">
+                                    <span class="skill-pill">Raahi360</span>
+                                    <span class="skill-pill">CodeLens Studio</span>
                                 </div>
                             </div>
                             <div class="skill-usage-row">
@@ -433,13 +449,6 @@
                                 <div class="skill-pills-col">
                                     <span class="skill-pill">Responsive UI</span>
                                     <span class="skill-pill">All Projects</span>
-                                </div>
-                            </div>
-                            <div class="skill-usage-row">
-                                <span class="skill-name-col">React.js</span>
-                                <div class="skill-pills-col">
-                                    <span class="skill-pill">Raahi360</span>
-                                    <span class="skill-pill">CodeLens Studio</span>
                                 </div>
                             </div>
                             <div class="skill-usage-row">
@@ -664,7 +673,8 @@
             <div class="project-grid" id="project-grid">
 
                 <!-- Project 1: MiniGit v1.0 (Top Wide Featured Card) -->
-                <article id="project-minigit" class="data-card pinned cat-tool featured-wide-card" data-category="tool webapp">
+                <article id="project-minigit" class="data-card pinned cat-tool featured-wide-card"
+                    data-category="tool webapp">
                     <div class="card-shot">
                         <img src="minigit-ui.png?v=3" alt="MiniGit v1.0 — Git Internals Visible From Disk to Browser"
                             width="1920" height="1080" loading="lazy">
@@ -912,28 +922,33 @@
                         </svg>
                         <span>Copy Email</span>
                     </button>
-                    <a href="resume.pdf" download="Parikshit_Thakur_Resume.pdf" class="btn-contact-resume">
+                    <a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-contact-resume">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
+                            stroke-width="2" aria-hidden="true">
                             <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                             <polyline points="14 2 14 8 20 8" />
-                            <line x1="12" y1="18" x2="12" y2="12" />
-                            <polyline points="9 15 12 18 15 15" />
+                            <line x1="16" y1="13" x2="8" y2="13" />
+                            <line x1="16" y1="17" x2="8" y2="17" />
                         </svg>
-                        <span>Download Resume</span>
+                        <span>View Resume</span>
                     </a>
                 </div>
                 <div id="copyToast" class="copy-toast" role="status" aria-live="polite">Copied
                     work.parikshit07@gmail.com!</div>
 
-                <!-- Secondary Action Row: LinkedIn & GitHub -->
+                <!-- Secondary Action Row: LinkedIn, GitHub & Certificate -->
                 <div class="contact-secondary-actions">
                     <a href="https://www.linkedin.com/in/parikshit-thakur-1a098a2a3" target="_blank"
-                        class="btn-contact-pill">
-                        <span>LinkedIn</span> <span class="pill-arrow">↗</span>
+                        rel="noopener noreferrer" class="btn-contact-pill">
+                        <span>LinkedIn</span> <span class="pill-arrow" aria-hidden="true">↗</span>
                     </a>
-                    <a href="https://github.com/parikshit-thakur25" target="_blank" class="btn-contact-pill">
-                        <span>GitHub</span> <span class="pill-arrow">↗</span>
+                    <a href="https://github.com/parikshit-thakur25" target="_blank" rel="noopener noreferrer"
+                        class="btn-contact-pill">
+                        <span>GitHub</span> <span class="pill-arrow" aria-hidden="true">↗</span>
+                    </a>
+                    <a href="cert-fullstack.png" target="_blank" rel="noopener noreferrer"
+                        class="btn-contact-pill">
+                        <span>Certificate</span> <span class="pill-arrow" aria-hidden="true">↗</span>
                     </a>
                 </div>
             </div>
@@ -983,9 +998,11 @@
                         </svg>
                     </a>
                 </div>
-                <p class="footer-deploy-text">© 2026 Parikshit Thakur - Deployed to Production.</p>
+                <footer class="site-footer">
+                    <p class="footer-quote">"Think deeply. Build simply. Improve continuously."</p>
+                    <p class="footer-deploy-text">Parikshit Thakur • parikshit07.tech</p>
+                </footer>
             </div>
-            <p id="projectEmptyState" class="project-empty-state" hidden>No matching projects found.</p>
         </section>
 
     </main>
@@ -1004,7 +1021,7 @@
         </div>
     </div>
 
-    <script src="script.js?v=20261222h"></script>
+    <script src="script.js?v=20261222i"></script>
 </body>
 
 </html>

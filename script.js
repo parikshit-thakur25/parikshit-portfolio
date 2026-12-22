@@ -21,6 +21,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Smooth Scroll-Reveal Transitions
     initScrollReveal();
 
+    // Responsive Mobile Nav & Active Section Highlighting
+    initNavbarUX();
+
     // Cmd+K Quick Command Palette
     initCommandPalette();
 
@@ -513,10 +516,16 @@ function initLiveTerminalLoop() {
     if (!respEl) return;
 
     const phrases = [
-        'Full-Stack Developer & Applied AI Builder.',
-        'Shipping fast React interfaces & Python APIs.',
-        'Building MiniGit v1.0, CodeLens Studio & CardioVision AI.'
+        'Aspiring Software Engineer | Full-Stack Development.',
+        'Building clean React interfaces & Python APIs.',
+        'Shipping MiniGit v1.0, CodeLens Studio & CardioVision AI.'
     ];
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        respEl.textContent = phrases[0];
+        if (pauseBtn) pauseBtn.style.display = 'none';
+        return;
+    }
 
     let phraseIdx = 0;
     let charIdx = phrases[0].length;
@@ -657,7 +666,7 @@ function initRepoLastActive() {
                     return;
                 }
             }
-        } catch (_) {}
+        } catch (_) { }
 
         fetch(`https://api.github.com/repos/${repo}`, {
             headers: { 'Accept': 'application/vnd.github+json' }
@@ -670,7 +679,7 @@ function initRepoLastActive() {
                 if (!data || !data.pushed_at) throw new Error('Missing pushed_at');
                 try {
                     localStorage.setItem(cacheKey, JSON.stringify({ pushed_at: data.pushed_at, fetchedAt: Date.now() }));
-                } catch (_) {}
+                } catch (_) { }
                 const label = formatDaysAgo(data.pushed_at);
                 if (label) badge.textContent = label;
             })
@@ -786,6 +795,46 @@ function initWarmPersonalTouch() {
     greetingEl.textContent = `${part} — thanks for stopping by!`;
 }
 
+/* Responsive Mobile Nav Toggle & Active Section Highlighting */
+function initNavbarUX() {
+    const menuBtn = document.getElementById('navMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const sectionLinks = Array.from(document.querySelectorAll('.nav-links a[data-nav-section]'));
+
+    if (menuBtn && navLinks) {
+        menuBtn.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('is-open');
+            menuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        navLinks.querySelectorAll('a, button').forEach(item => {
+            item.addEventListener('click', () => {
+                navLinks.classList.remove('is-open');
+                menuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+    }
+
+    if (sectionLinks.length && 'IntersectionObserver' in window) {
+        const sections = sectionLinks
+            .map(link => document.getElementById(link.getAttribute('data-nav-section')))
+            .filter(Boolean);
+
+        const navObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    sectionLinks.forEach(link => {
+                        link.classList.toggle('is-active', link.getAttribute('data-nav-section') === id);
+                    });
+                }
+            });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+
+        sections.forEach(sec => navObserver.observe(sec));
+    }
+}
+
 /* Smooth Scroll-Reveal Transitions for Sections */
 function initScrollReveal() {
     const sections = document.querySelectorAll('.cyber-section');
@@ -833,16 +882,10 @@ function initCommandPalette() {
         { label: 'Copy Email (work.parikshit07@gmail.com)', hint: 'Clipboard', run: () => document.getElementById('copyEmailBtn')?.click() },
         { label: 'Open Discord (@parikshit_techiee)', hint: 'External ↗', run: () => window.open('https://discord.com/users/1558366830475747490', '_blank', 'noopener,noreferrer') },
         {
-            label: 'Download Resume (PDF)',
+            label: 'View Resume (PDF)',
             hint: 'File',
-            run: () => {
-                const a = document.createElement('a');
-                a.href = 'resume.pdf';
-                a.download = 'Parikshit_Thakur_Resume.pdf';
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-            }
+            keywords: 'download resume cv pdf',
+            run: () => window.open('resume.pdf', '_blank', 'noopener,noreferrer')
         },
         {
             label: 'View Certificate',

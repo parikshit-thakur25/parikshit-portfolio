@@ -33,6 +33,11 @@
     scroll-behavior: smooth;
 }
 
+:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 3px;
+}
+
 body {
     background-color: var(--bg-dark);
     color: var(--text-main);
@@ -40,7 +45,7 @@ body {
     font-size: 0.9375rem;
     /* Standard 15px body typography */
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-x: clip;
     min-height: 100vh;
     position: relative;
     -webkit-font-smoothing: antialiased;
@@ -350,8 +355,59 @@ body {
     transition: all 0.2s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.is-active {
     color: #fafafa;
+}
+
+.nav-links a.is-active i {
+    color: #22d3ee;
+}
+
+.nav-resume-link {
+    padding: 5px 12px;
+    border: 1px solid rgba(6, 182, 212, 0.35);
+    border-radius: 7px;
+    color: #e4e4e7 !important;
+    background: rgba(6, 182, 212, 0.06);
+}
+
+.nav-resume-link:hover {
+    border-color: #22d3ee;
+    background: rgba(6, 182, 212, 0.14);
+}
+
+.nav-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    border: 1px solid #27272a;
+    background: rgba(15, 17, 22, 0.85);
+    color: #e4e4e7;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-menu-btn:hover {
+    border-color: #06b6d4;
+    color: #ffffff;
+}
+
+.hero-role-title {
+    font-family: var(--font-mono);
+    font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+    color: #cbd5e1;
+    letter-spacing: 0.01em;
+    margin-top: -0.35rem;
+}
+
+.hero-role-title .role-sep {
+    color: #06b6d4;
+    margin: 0 0.25rem;
 }
 
 .nav-links a:hover i {
@@ -1949,12 +2005,27 @@ body {
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
 }
 
+.site-footer {
+    margin-top: 2.25rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.footer-quote {
+    font-size: 0.94rem;
+    color: #e4e4e7;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
 .footer-deploy-text {
     font-family: var(--font-mono);
     font-size: 0.8rem;
-    color: #71717a;
+    color: #94a3b8;
     letter-spacing: 0.4px;
-    margin-top: 1.5rem;
     text-align: center;
 }
 
@@ -1963,9 +2034,45 @@ body {
 }
 
 /* Responsive */
-@media (max-width: 650px) {
+@media (max-width: 720px) {
+    .nav-menu-btn {
+        display: inline-flex;
+    }
+
     .nav-links {
         display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.35rem;
+        padding: 0.85rem 1.25rem 1.1rem;
+        background: rgba(5, 7, 10, 0.97);
+        border-bottom: 1px solid #1f2229;
+        backdrop-filter: blur(14px);
+    }
+
+    .nav-links.is-open {
+        display: flex;
+    }
+
+    .nav-links a,
+    .nav-links .cmdk-trigger-btn {
+        padding: 0.55rem 0.75rem;
+        border-radius: 8px;
+        justify-content: flex-start;
+    }
+
+    .skill-usage-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .skill-pills-col {
+        justify-content: flex-start;
     }
 
     .hero-actions-row {
