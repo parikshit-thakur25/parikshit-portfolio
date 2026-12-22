@@ -2594,7 +2594,7 @@ body {
     color: #fafafa;
     font-family: var(--font-mono);
     font-size: 0.8rem;
-    width: 175px;
+    width: 215px;
 }
 
 .project-search-box input::placeholder {
