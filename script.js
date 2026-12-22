@@ -268,11 +268,11 @@ function initLiveAmbientBackground() {
 /* Cursive Handwriting Intro Splash Screen Sequence ("Hello" + Live Quote) */
 function initIntroSplash() {
     const splashOverlay = document.getElementById('introSplash');
-    const splashText = document.getElementById('splashText');
+    const splashSvg = document.getElementById('splashHelloSvg');
     const splashSubtitle = document.getElementById('splashSubtitle');
     const skipSplashBtn = document.getElementById('skipSplashBtn');
 
-    if (!splashOverlay || !splashText) return;
+    if (!splashOverlay || !splashSvg) return;
 
     let hasExited = false;
 
@@ -285,12 +285,12 @@ function initIntroSplash() {
         }, 1100);
     }
 
-    // Safety timeout: dismisses automatically after Hello + quote finish
+    // Safety timeout: dismisses automatically after Hello stroke-draw + quote finish
     setTimeout(() => {
         if (!hasExited) {
             exitSplash();
         }
-    }, 6800);
+    }, 8200);
 
     if (skipSplashBtn) {
         skipSplashBtn.addEventListener('click', (e) => {
@@ -317,18 +317,7 @@ function initIntroSplash() {
     ];
     const selectedQuote = quotes[Math.floor(Math.random() * quotes.length)];
 
-    const phrase = "Hello";
-    const helloChars = phrase.split('').map(ch => {
-        const span = document.createElement('span');
-        span.className = 'hello-char';
-        span.textContent = ch;
-        splashText.appendChild(span);
-        return span;
-    });
-
-    let charIdx = 0;
     let quoteIdx = 0;
-    const strokeStepMs = 280;
     const quoteSpeed = 42;
 
     function typeQuote() {
@@ -342,18 +331,38 @@ function initIntroSplash() {
         }
     }
 
-    function writeNextChar() {
+    const strokes = Array.from(splashSvg.querySelectorAll('.hello-stroke'));
+    strokes.forEach(path => {
+        const len = path.getTotalLength();
+        path.style.strokeDasharray = `${len}`;
+        path.style.strokeDashoffset = `${len}`;
+    });
+
+    function drawStrokeAt(idx) {
         if (hasExited) return;
-        if (charIdx < helloChars.length) {
-            helloChars[charIdx].classList.add('is-written');
-            charIdx++;
-            setTimeout(writeNextChar, strokeStepMs);
-        } else {
-            setTimeout(typeQuote, 380);
+        if (idx >= strokes.length) {
+            setTimeout(typeQuote, 300);
+            return;
         }
+        const path = strokes[idx];
+        const len = path.getTotalLength();
+        const dur = Number(path.getAttribute('data-dur') || 420);
+        const delay = Number(path.getAttribute('data-delay') || 0);
+
+        setTimeout(() => {
+            if (hasExited) return;
+            const anim = path.animate(
+                [{ strokeDashoffset: len }, { strokeDashoffset: 0 }],
+                { duration: dur, easing: 'cubic-bezier(0.37, 0, 0.63, 1)', fill: 'forwards' }
+            );
+            anim.onfinish = () => {
+                path.style.strokeDashoffset = '0';
+                drawStrokeAt(idx + 1);
+            };
+        }, delay);
     }
 
-    setTimeout(writeNextChar, 320);
+    setTimeout(() => drawStrokeAt(0), 220);
 }
 
 /* Skills Proficiency Matrix Meter Animation on Scroll */

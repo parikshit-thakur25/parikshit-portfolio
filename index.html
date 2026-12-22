@@ -64,7 +64,7 @@
         integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-    <link rel="stylesheet" href="style.css?v=20261222g">
+    <link rel="stylesheet" href="style.css?v=20261222f">
 </head>
 
 <body>
@@ -84,7 +84,15 @@
         <div class="splash-ambient-glow"></div>
         <div class="splash-content">
             <div class="splash-text-wrapper">
-                <span id="splashText" class="splash-handwriting-text"></span>
+                <svg id="splashHelloSvg" class="splash-hello-svg" viewBox="0 0 540 190" role="img" aria-label="Hello">
+                    <path class="hello-stroke" data-dur="460" data-delay="120" d="M 48 64 C 52 40, 86 30, 94 42 C 96 58, 76 115, 62 146 C 54 156, 38 152, 42 140" />
+                    <path class="hello-stroke" data-dur="260" data-delay="40" d="M 52 96 C 90 92, 130 86, 166 90" />
+                    <path class="hello-stroke" data-dur="420" data-delay="40" d="M 164 38 C 156 72, 142 116, 134 144 C 130 154, 158 144, 186 124" />
+                    <path class="hello-stroke" data-dur="420" data-delay="0" d="M 186 124 C 206 114, 226 104, 222 94 C 218 86, 198 94, 192 116 C 186 136, 204 150, 224 144 C 240 139, 254 124, 266 108" />
+                    <path class="hello-stroke" data-dur="440" data-delay="0" d="M 266 108 C 284 82, 308 50, 302 36 C 296 28, 282 42, 278 86 C 275 124, 282 146, 300 145 C 316 144, 328 126, 340 108" />
+                    <path class="hello-stroke" data-dur="440" data-delay="0" d="M 340 108 C 358 82, 382 50, 376 36 C 370 28, 356 42, 352 86 C 349 124, 356 146, 374 145 C 390 144, 402 126, 412 116" />
+                    <path class="hello-stroke" data-dur="520" data-delay="0" d="M 412 116 C 424 102, 440 94, 452 98 C 434 94, 414 108, 414 128 C 414 146, 438 150, 454 136 C 468 122, 464 100, 450 98 C 446 108, 458 122, 494 112" />
+                </svg>
             </div>
             <p class="splash-subtitle" id="splashSubtitle"></p>
             <p class="splash-signature">Parikshit Thakur • parikshit07.tech</p>
@@ -642,8 +650,8 @@
                             <circle cx="11" cy="11" r="8" />
                             <line x1="21" y1="21" x2="16.65" y2="16.65" />
                         </svg>
-                        <input type="search" id="projectSearchInput" placeholder="Search repos & stack..."
-                            aria-label="Search repos and stack">
+                        <input type="search" id="projectSearchInput" placeholder="Search repo or projects..."
+                            aria-label="Search repo or projects">
                     </div>
                     <div class="filters-bar" id="filter-bar">
                         <button class="filter-btn active" data-filter="all">All</button>
