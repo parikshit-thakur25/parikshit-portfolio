@@ -1218,6 +1218,8 @@ body {
     font-weight: 500;
     font-size: 0.84rem;
     text-align: right;
+    overflow-wrap: break-word;
+    min-width: 0;
 }
 
 .info-row .val.highlight {
@@ -2034,7 +2036,12 @@ body {
 
     .info-row {
         flex-direction: column;
-        gap: 2px;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .info-row .val {
+        text-align: left;
     }
 
     .contact-card-box {
