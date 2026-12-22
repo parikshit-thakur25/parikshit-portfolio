@@ -318,9 +318,17 @@ function initIntroSplash() {
     const selectedQuote = quotes[Math.floor(Math.random() * quotes.length)];
 
     const phrase = "Hello";
+    const helloChars = phrase.split('').map(ch => {
+        const span = document.createElement('span');
+        span.className = 'hello-char';
+        span.textContent = ch;
+        splashText.appendChild(span);
+        return span;
+    });
+
     let charIdx = 0;
     let quoteIdx = 0;
-    const typeSpeed = 220;
+    const strokeStepMs = 280;
     const quoteSpeed = 42;
 
     function typeQuote() {
@@ -334,18 +342,18 @@ function initIntroSplash() {
         }
     }
 
-    function typeHello() {
+    function writeNextChar() {
         if (hasExited) return;
-        if (charIdx < phrase.length) {
-            splashText.textContent += phrase.charAt(charIdx);
+        if (charIdx < helloChars.length) {
+            helloChars[charIdx].classList.add('is-written');
             charIdx++;
-            setTimeout(typeHello, typeSpeed);
+            setTimeout(writeNextChar, strokeStepMs);
         } else {
-            setTimeout(typeQuote, 350);
+            setTimeout(typeQuote, 380);
         }
     }
 
-    setTimeout(typeHello, 360);
+    setTimeout(writeNextChar, 320);
 }
 
 /* Skills Proficiency Matrix Meter Animation on Scroll */
