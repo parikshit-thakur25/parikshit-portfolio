@@ -2,8 +2,8 @@ name: Keep Render Demos Warm
 
 on:
   schedule:
-    # Every 14 minutes during daytime IST (08:30 AM – 11:30 PM IST = 03:00–17:59 UTC)
-    - cron: '*/14 3-17 * * *'
+    # Every 14 minutes 24/7 (free unlimited minutes on public repos)
+    - cron: '*/14 * * * *'
   workflow_dispatch:
 
 jobs:
