@@ -282,7 +282,7 @@ function initIntroSplash() {
         splashOverlay.classList.add('splash-exit-anim');
         setTimeout(() => {
             splashOverlay.style.display = 'none';
-        }, 1100);
+        }, 650);
     }
 
     // Safety timeout: dismisses automatically after Hello stroke-draw + quote finish
