@@ -420,12 +420,51 @@ function initProjectFilters() {
     let activeFilter = 'all';
     let searchQuery = '';
 
+    // Cache original plain text for safe live highlighting of letters, words & digits
+    const highlightTargets = [];
+    cards.forEach(card => {
+        card.querySelectorAll('.card-title, .card-desc, .card-tag').forEach(el => {
+            el.setAttribute('data-orig-text', el.textContent);
+            highlightTargets.push(el);
+        });
+    });
+
+    function escapeHtml(str) {
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function escapeRegex(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function updateHighlights(query) {
+        const regex = query ? new RegExp(`(${escapeRegex(query)})`, 'gi') : null;
+        highlightTargets.forEach(el => {
+            const orig = el.getAttribute('data-orig-text') || '';
+            if (!regex) {
+                el.textContent = orig;
+                return;
+            }
+            const parts = orig.split(regex);
+            el.innerHTML = parts
+                .map((part, idx) => (idx % 2 === 1
+                    ? `<mark class="search-match-highlight">${escapeHtml(part)}</mark>`
+                    : escapeHtml(part)))
+                .join('');
+        });
+    }
+
     function applyFilters() {
         let visibleCount = 0;
+        updateHighlights(searchQuery);
+
         cards.forEach(card => {
-            const cat = card.getAttribute('data-category');
-            const matchesCat = activeFilter === 'all' || cat === activeFilter;
-            const text = card.textContent.toLowerCase();
+            const cats = (card.getAttribute('data-category') || '').split(/\s+/);
+            const matchesCat = activeFilter === 'all' || cats.includes(activeFilter);
+            const repoNames = Array.from(card.querySelectorAll('[data-repo]'))
+                .map(el => el.getAttribute('data-repo') || '')
+                .join(' ');
+            const text = `${card.textContent} ${repoNames}`.toLowerCase();
             const matchesSearch = !searchQuery || text.includes(searchQuery);
 
             if (matchesCat && matchesSearch) {
