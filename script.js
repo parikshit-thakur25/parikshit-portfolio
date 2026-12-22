@@ -89,23 +89,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Copy Discord Username to Clipboard Handler
-    const discordDockBtn = document.getElementById('discordDockBtn');
-    if (discordDockBtn) {
-        discordDockBtn.addEventListener('click', () => {
-            const handle = discordDockBtn.getAttribute('data-discord') || 'parikshit_techiee';
-            navigator.clipboard.writeText(handle).then(() => {
-                if (copyToast) {
-                    copyToast.textContent = `Copied Discord: ${handle}!`;
-                    copyToast.classList.add('is-visible');
-                    setTimeout(() => {
-                        copyToast.classList.remove('is-visible');
-                    }, 2400);
-                }
-            });
-        });
-    }
-
     // Interactive Cyber Terminal Logic (Developer CLI)
     if (terminalInput && terminalOutput) {
         terminalInput.addEventListener('keydown', (e) => {
@@ -753,7 +736,7 @@ function initCommandPalette() {
 
 
         { label: 'Copy Email (work.parikshit07@gmail.com)', hint: 'Clipboard', run: () => document.getElementById('copyEmailBtn')?.click() },
-        { label: 'Copy Discord (@parikshit_techiee)', hint: 'Clipboard', run: () => document.getElementById('discordDockBtn')?.click() },
+        { label: 'Open Discord (@parikshit_techiee)', hint: 'External ↗', run: () => window.open('https://discord.com/users/1558366830475747490', '_blank', 'noopener,noreferrer') },
         {
             label: 'Download Resume (PDF)',
             hint: 'File',
