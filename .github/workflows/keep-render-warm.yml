@@ -1,0 +1,23 @@
+name: Keep Render Demos Warm
+
+on:
+  schedule:
+    # Every 14 minutes during daytime IST (08:30 AM – 11:30 PM IST = 03:00–17:59 UTC)
+    - cron: '*/14 3-17 * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render backends
+        run: |
+          for url in \
+            "https://heart-disease-prediction-f37g.onrender.com/" \
+            "https://codelens-ijv2.onrender.com/docs" \
+            "https://minigit.parikshit07.tech/" \
+            "https://raahi360.parikshit07.tech/"
+          do
+            echo "Pinging $url"
+            curl -sS -o /dev/null -w "%{http_code}\n" -m 20 "$url" || true
+          done
