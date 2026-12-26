@@ -161,6 +161,39 @@ https://github.com/parikshit-thakur25/heart-disease-prediction
 
 ---
 
+<div align="center">
+
+### 💳 PocketLedger
+**Student Allowance & Daily Spending Pace Tracker**
+
+<p align="center">
+  <a href="https://pocketledger.parikshit07.tech/" target="_blank">
+    <img src="pocketledger-ui.png" alt="PocketLedger — Make your pocket money last" width="100%" style="border-radius: 12px; border: 1px solid #23252a;" />
+  </a>
+</p>
+
+[![Frontend](https://img.shields.io/badge/React_18-TypeScript-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://pocketledger.parikshit07.tech/)
+[![Backend](https://img.shields.io/badge/Express-Prisma-000000?style=for-the-badge&logo=express&logoColor=white)](https://pocketledger.parikshit07.tech/)
+[![Database](https://img.shields.io/badge/PostgreSQL-Supabase-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://pocketledger.parikshit07.tech/)
+[![Deployment](https://img.shields.io/badge/Cloud-Vercel_%2B_Render-06B6D4?style=for-the-badge)](https://pocketledger.parikshit07.tech/)
+
+</div>
+
+### 🔬 Architecture & Problem Context
+* **Problem**: College students living away from home don't need bloated accounting tools — they need one fast screen answering how much pocket money is left and how much they can spend today.
+* **Full-Stack Solution**: Built with **React 18, TypeScript, Tailwind CSS, Express, Zod, Prisma, and PostgreSQL** (same-origin `/api/*` rewrite from Vercel to Render with `HttpOnly` cookie sessions).
+* **On-Demand Ledger Math**: Computes remaining balance, suggested daily budget pace, and historical cycle trends directly from receipts and daily spending records.
+
+```bash
+# Live App Endpoint
+https://pocketledger.parikshit07.tech/
+
+# Public Source Code
+https://github.com/parikshit-thakur25/Pocket-Ledger
+```
+
+---
+
 ## 📊 Technical Skills Proficiency Matrix
 
 | Domain & Competency | Focus Areas & Libraries | Meter |
@@ -197,6 +230,7 @@ parikshit-portfolio/
 ├── ⚡ script.js                      # Particle canvas, matrix shuffler, CLI, & scroll meters
 ├── 🖼️ cardiovision-ui.png            # High-definition CardioVision AI browser mockup showcase
 ├── 🖼️ codelens-ui.png                # High-definition CodeLens Studio IDE browser mockup showcase
+├── 🖼️ pocketledger-ui.png            # High-definition PocketLedger web app showcase
 ├── 📑 resume.pdf                     # Software Engineering resume
 ├── 📱 site.webmanifest               # PWA configuration for mobile & desktop
 ├── 🔍 google08e48beaca67be1c.html    # Google Search Console domain ownership verification
