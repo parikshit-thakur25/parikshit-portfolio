@@ -16,7 +16,8 @@ jobs:
             "https://heart-disease-prediction-f37g.onrender.com/" \
             "https://codelens-ijv2.onrender.com/docs" \
             "https://minigit.parikshit07.tech/" \
-            "https://raahi360.parikshit07.tech/"
+            "https://raahi360.parikshit07.tech/" \
+            "https://pocketledger.parikshit07.tech/api/health"
           do
             echo "Pinging $url"
             curl -sS -o /dev/null -w "%{http_code}\n" -m 20 "$url" || true
